@@ -139,18 +139,6 @@ const Header = () => {
           <NavLink to="/blog" className={navLinkClass}>Blogs</NavLink>
           <NavLink to="/student-os" className={navLinkClass}>Workspace</NavLink>
           <NavLink to="/contact" className={navLinkClass}>Contact</NavLink>
-          <NavLink
-            to="/housework-ai"
-            className={({ isActive }) =>
-              `flex items-center gap-1.5 text-[11px] uppercase tracking-widest transition-colors duration-200 ${
-                isActive ? 'text-blue-400 font-bold' : 'text-blue-400/60 font-semibold hover:text-blue-400'
-              }`
-            }
-          >
-            <Cpu size={11} />
-            HouseWork AI
-            <span className="text-[8px] px-1 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/25 leading-none font-bold">NEW</span>
-          </NavLink>
         </nav>
 
         {/* Right: Actions */}
@@ -285,16 +273,6 @@ const Header = () => {
           <NavLink to="/blog" className={navLinkClass} onClick={() => setMobileOpen(false)}>Blogs</NavLink>
           <NavLink to="/student-os" className={navLinkClass} onClick={() => setMobileOpen(false)}>Workspace</NavLink>
           <NavLink to="/contact" className={navLinkClass} onClick={() => setMobileOpen(false)}>Contact</NavLink>
-          <NavLink to="/housework-ai" onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `flex items-center gap-1.5 text-[11px] uppercase tracking-widest transition-colors duration-200 ${
-                isActive ? 'text-blue-400 font-bold' : 'text-blue-400/60 font-semibold hover:text-blue-400'
-              }`
-            }
-          >
-            <Cpu size={11} /> HouseWork AI
-            <span className="text-[8px] px-1 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/25 leading-none">NEW</span>
-          </NavLink>
           {!user && (
             <div className="pt-2">
               <GoogleSignInButton />
