@@ -872,10 +872,10 @@ if (!res.ok) {
   },
 
   // ──────────────────────────────────────────────────────────────────────────
-  // Topic 11: Phase 0 Checkpoint Quiz & Mini-Project
+  // Topic 11: JavaScript Checkpoint & Capstone Project
   // ──────────────────────────────────────────────────────────────────────────
   {
-    name: 'Phase 0 Checkpoint: Quiz & Capstone Project',
+    name: 'JavaScript Prerequisites: Assessment & Capstone',
     description: 'Test your JavaScript prerequisites with 10 comprehensive MCQs and build the Async Multi-Source Data Dashboard.',
     order: 12,
     difficulty: 'intermediate',
@@ -885,7 +885,7 @@ if (!res.ok) {
         name: 'Deep Analysis',
         chapters: [
           {
-            title: 'Phase 0 Checkpoint Quiz and Capstone Project: Async Data Dashboard',
+            title: 'JavaScript Checkpoint & Async Dashboard Capstone',
             isFreePreview: true,
             estimatedMinutes: 45,
             content: `> **Target:** Cement JavaScript fluency before advancing to Phase 1 (React Fundamentals)

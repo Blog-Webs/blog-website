@@ -969,10 +969,10 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
   },
 
   // ──────────────────────────────────────────────────────────────────────────
-  // Topic 25: Phase 1 Checkpoint Quiz & Mini-Project
+  // Topic 25: React Fundamentals Checkpoint & Capstone
   // ──────────────────────────────────────────────────────────────────────────
   {
-    name: 'Phase 1 Checkpoint: Quiz & Capstone Project',
+    name: 'React Fundamentals: Assessment & Capstone',
     description: 'Test your React fundamentals with 10 comprehensive MCQs and build TaskMaster: The Interactive Project & Todo Hub.',
     order: 26,
     difficulty: 'intermediate',
@@ -982,7 +982,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
         name: 'Deep Analysis',
         chapters: [
           {
-            title: 'Phase 1 Checkpoint Quiz and Capstone Project: TaskMaster',
+            title: 'React Fundamentals Checkpoint & TaskMaster Capstone',
             isFreePreview: true,
             estimatedMinutes: 45,
             content: `> **Target:** Master all React Fundamentals before proceeding to Hooks in Depth (Phase 2)

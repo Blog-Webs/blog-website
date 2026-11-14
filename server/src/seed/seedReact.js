@@ -107,6 +107,7 @@ async function seedReact() {
     console.log(`✅ React Roadmap Domain Config Upserted: ${domain.displayName} (${domain.key})`);
     console.log('\n🎉 React Content & Roadmap seeding complete!');
     await mongoose.disconnect();
+    process.exit(0);
   } else {
     console.log(`[DRY RUN] Would upsert DomainConfig: ${REACT_ROADMAP_DOMAIN.displayName}`);
     console.log('\n🎉 Dry-run validation passed without errors!');
