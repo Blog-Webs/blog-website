@@ -17,9 +17,7 @@ const phase0_part2 = [
             title: 'Closures, Lexical Scoping and the React Hook Mental Model',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# Closures, Lexical Scoping and the React Hook Mental Model
-
-> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** JavaScript Functions & Variables
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** JavaScript Functions & Variables
 
 ---
 
@@ -50,7 +48,7 @@ Imagine a secret agent dispatched on a covert mission:
 | **Closure** | The combination of a function bundled with references to its surrounding state (**Lexical Environment**). | How \`useState\` and \`useRef\` retain values across renders. |
 | **Stale Closure** | When a closure captures an old snapshot of state and never gets updated because dependencies were omitted. | The classic \`useEffect\` / \`setInterval\` bug where count remains stuck at 0. |
 
-### How Closures Power React Hooks
+**How Closures Power React Hooks**
 Behind the scenes, React maintains a hidden fiber node with a linked list of hook states. When your component re-runs, \`useState\` returns the value preserved in React's closure index:
 
 \`\`\`javascript
@@ -132,7 +130,7 @@ function simulateStaleClosure() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Memory Leaks through Unintended Large Closures
+**Mistake 1: Memory Leaks through Unintended Large Closures**
 \`\`\`javascript
 function setupEventListener() {
   const hugeDataPayload = new Array(1000000).fill('Heavy Data');
@@ -145,7 +143,7 @@ function setupEventListener() {
 }
 \`\`\`
 
-### Mistake 2: Stale Closures in React \`useEffect\`
+**Mistake 2: Stale Closures in React \`useEffect\`**
 \`\`\`javascript
 // ❌ WRONG: Missing dependency causes count to be frozen at 0 inside the interval:
 useEffect(() => {
@@ -168,19 +166,19 @@ useEffect(() => {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is a closure in JavaScript, and what problem does it solve?
+**Q1: What is a closure in JavaScript, and what problem does it solve?**
 **Level:** Beginner  
 **Model Answer:** A closure is a function bundled together with references to its surrounding lexical environment. It allows an inner function to access variables from an outer function even after the outer function has returned and exited the call stack. Closures solve problems such as data encapsulation (private variables), function factories, and state persistence in React hooks.
 
-### Q2: What is a "stale closure" in the context of React?
+**Q2: What is a "stale closure" in the context of React?**
 **Level:** Intermediate  
 **Model Answer:** A stale closure occurs when a callback function (e.g. inside \`useEffect\`, \`useCallback\`, or an asynchronous handler) captures a snapshot of state or props from an earlier render cycle. If the effect’s dependency array is empty or missing that variable, the callback continues executing with the outdated values instead of the latest component state.
 
-### Q3: How do functional updates (\`setCount(c => c + 1)\`) fix stale closures?
+**Q3: How do functional updates (\`setCount(c => c + 1)\`) fix stale closures?**
 **Level:** Intermediate  
 **Model Answer:** Functional updates pass a callback function to the state updater instead of a static value. React queues this callback and, during processing, passes the exact latest, freshly resolved state value as the argument. This eliminates reliance on the variable captured by the surrounding closure.
 
-### Q4: Do closures consume extra memory, and can they cause memory leaks?
+**Q4: Do closures consume extra memory, and can they cause memory leaks?**
 **Level:** Advanced  
 **Model Answer:** Yes. Because closures maintain references to variables in their outer lexical environment, the JavaScript Garbage Collector (GC) cannot reclaim that memory as long as the closure itself is reachable (e.g., attached to a global event listener, timer, or long-lived React component). If closures hold large objects and are not cleaned up (e.g. in \`useEffect\` cleanup returns), memory leaks occur.
 
@@ -225,9 +223,7 @@ useEffect(() => {
             title: 'The this Keyword, Execution Context, Call, Apply and Bind',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# The this Keyword, Execution Context, Call, Apply and Bind
-
-> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Functions & Objects
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Functions & Objects
 
 ---
 
@@ -258,7 +254,7 @@ Imagine the word **"here"**:
 | **3. Explicit Binding** | Manually specifying \`this\` using \`.call()\`, \`.apply()\`, or \`.bind()\`. | \`greet.call(admin);\` |
 | **4. \`new\` Binding** | Function invoked as a constructor with \`new\`; \`this\` is the newly created instance. | \`new Component();\` |
 
-### Explicit Binding: \`call\` vs \`apply\` vs \`bind\`
+**Explicit Binding: \`call\` vs \`apply\` vs \`bind\`**
 
 - **\`.call(thisArg, arg1, arg2)\`**: Invokes the function immediately, passing arguments individually.
 - **\`.apply(thisArg, [argsArray])\`**: Invokes the function immediately, passing arguments as an array.
@@ -314,7 +310,7 @@ clickCallback(); // Successfully prints: "Clicked button: Submit Form"
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Trying to re-bind an Arrow Function
+**Mistake: Trying to re-bind an Arrow Function**
 \`\`\`javascript
 const greetArrow = () => console.log(this);
 const customObj = { id: 99 };
@@ -327,15 +323,15 @@ greetArrow.call(customObj); // Still logs global window or module scope!
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What are the differences between \`call()\`, \`apply()\`, and \`bind()\`?
+**Q1: What are the differences between \`call()\`, \`apply()\`, and \`bind()\`?**
 **Level:** Beginner  
 **Model Answer:** \`call\` and \`apply\` immediately invoke the function with a custom \`this\` context; \`call\` accepts arguments as a comma-separated list, whereas \`apply\` takes them as an array. \`bind\` does not execute the function immediately; it returns a new function with \`this\` and optional preset arguments permanently locked.
 
-### Q2: Why did React class components require \`this.handleClick = this.handleClick.bind(this)\`?
+**Q2: Why did React class components require \`this.handleClick = this.handleClick.bind(this)\`?**
 **Level:** Intermediate  
 **Model Answer:** When a method from a class is passed as a callback prop to JSX (e.g. \`<button onClick={this.handleClick}>\`), the method is passed as a bare function reference. When the browser triggers the click event, the function is invoked without its parent object reference, causing \`this\` to become \`undefined\` in JavaScript strict mode. Binding it in the constructor guarantees \`this\` always references the component instance.
 
-### Q3: What is the precedence order among the 4 rules of \`this\`?
+**Q3: What is the precedence order among the 4 rules of \`this\`?**
 **Level:** Advanced  
 **Model Answer:** In order from highest to lowest precedence:
 1. \`new\` binding (constructor invocation)
@@ -384,9 +380,7 @@ greetArrow.call(customObj); // Still logs global window or module scope!
             title: 'Asynchronous JavaScript: Promises and Async/Await',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# Asynchronous JavaScript: Promises and Async/Await
-
-> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** JavaScript Functions & Callbacks
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** JavaScript Functions & Callbacks
 
 ---
 
@@ -414,7 +408,7 @@ A Promise has three mutually exclusive states:
 2. **\`fulfilled\`**: The operation completed successfully; produces a **resolved value**.
 3. **\`rejected\`**: The operation failed; produces a **rejection reason (error)**.
 
-### Promise Combinators for Multiple Requests
+**Promise Combinators for Multiple Requests**
 
 | Combinator | Behavior | When to Use in React |
 | :--- | :--- | :--- |
@@ -477,7 +471,7 @@ async function fetchCompleteDashboardData() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Making \`useEffect\` callback directly \`async\`
+**Mistake 1: Making \`useEffect\` callback directly \`async\`**
 \`\`\`javascript
 // ❌ WRONG: useEffect callback must return either nothing or a cleanup function!
 // An async function returns a Promise, not a cleanup function!
@@ -497,7 +491,7 @@ useEffect(() => {
 }, []);
 \`\`\`
 
-### Mistake 2: The Waterfall Fetching anti-pattern
+**Mistake 2: The Waterfall Fetching anti-pattern**
 \`\`\`javascript
 // ❌ Slow sequential waterfall: Total time = 1s + 1s = 2 seconds!
 const user = await fetchUser();
@@ -511,19 +505,19 @@ const [user, settings] = await Promise.all([fetchUser(), fetchSettings()]);
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the difference between \`Promise.all()\` and \`Promise.allSettled()\`?
+**Q1: What is the difference between \`Promise.all()\` and \`Promise.allSettled()\`?**
 **Level:** Intermediate  
 **Model Answer:** \`Promise.all()\` rejects immediately as soon as any single promise in the iterable rejects (short-circuit on failure). \`Promise.allSettled()\` never short-circuits; it waits for every promise to either fulfill or reject and returns an array of outcome objects describing whether each individual promise succeeded or failed.
 
-### Q2: Can you cancel a Promise in standard JavaScript?
+**Q2: Can you cancel a Promise in standard JavaScript?**
 **Level:** Intermediate  
 **Model Answer:** Native JavaScript Promises cannot be canceled once initiated; they will run to completion. However, in modern web development, network requests initiated with the \`fetch\` API can be canceled using the **\`AbortController\`** API by passing its \`signal\` to the fetch configuration.
 
-### Q3: What happens if an error is thrown inside an \`async\` function without a \`try/catch\` block?
+**Q3: What happens if an error is thrown inside an \`async\` function without a \`try/catch\` block?**
 **Level:** Beginner  
 **Model Answer:** The \`async\` function automatically returns a rejected Promise containing the thrown error. If the calling code does not catch this rejection with \`.catch()\` or an outer \`try/catch\`, the runtime triggers an \`UnhandledPromiseRejection\` event.
 
-### Q4: Why can't you use \`await\` outside of an \`async\` function in older scripts?
+**Q4: Why can't you use \`await\` outside of an \`async\` function in older scripts?**
 **Level:** Beginner  
 **Model Answer:** \`await\` pauses the execution of its surrounding function until the promise settles. In older scripts, allowing this at the top level would freeze the entire script parsing. In modern ES Modules (ES2022+ and Vite), **Top-Level Await** is officially supported at the module root.
 
@@ -568,9 +562,7 @@ const [user, settings] = await Promise.all([fetchUser(), fetchSettings()]);
             title: 'The JavaScript Event Loop, Call Stack and Task Queues',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# The JavaScript Event Loop, Call Stack and Task Queues
-
-> **Level:** Advanced | **Estimated Reading Time:** 30 mins | **Prerequisites:** Asynchronous JavaScript
+            content: `> **Level:** Advanced | **Estimated Reading Time:** 30 mins | **Prerequisites:** Asynchronous JavaScript
 
 ---
 
@@ -656,7 +648,7 @@ console.log('6: Synchronous Script End');
 // 2: Macrotask (setTimeout)
 \`\`\`
 
-### Why this exact output order occurs:
+**Why this exact output order occurs:**
 1. \`'1'\` logs synchronously.
 2. \`setTimeout(..., 0)\` is offloaded to the browser timer Web API. When completed, its callback is placed in the **Macrotask Queue**.
 3. \`Promise.resolve().then(...)\` enqueues its callback into the **Microtask Queue**.
@@ -671,7 +663,7 @@ console.log('6: Synchronous Script End');
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Starving the Event Loop with Infinite Microtasks
+**Mistake: Starving the Event Loop with Infinite Microtasks**
 \`\`\`javascript
 // ❌ DANGEROUS: Recursively enqueuing microtasks freezes the browser tab!
 // The macrotask queue and UI rendering will NEVER run because microtasks never drain!
@@ -685,15 +677,15 @@ function infiniteMicrotasks() {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the priority difference between the Microtask Queue and the Macrotask Queue?
+**Q1: What is the priority difference between the Microtask Queue and the Macrotask Queue?**
 **Level:** Intermediate  
 **Model Answer:** Microtasks (Promises, \`queueMicrotask\`) have strictly higher priority than macrotasks (\`setTimeout\`, \`setInterval\`). When the synchronous call stack empties, the event loop drains the **entire** microtask queue until it is completely empty before executing the next macrotask or performing a browser paint.
 
-### Q2: Why does \`setTimeout(fn, 0)\` not execute in zero milliseconds?
+**Q2: Why does \`setTimeout(fn, 0)\` not execute in zero milliseconds?**
 **Level:** Beginner  
 **Model Answer:** \`setTimeout(fn, 0)\` does not guarantee immediate execution; it guarantees that the callback will not execute *before* 0ms. In reality, HTML5 specifies a minimum 4ms clamp for nested timers. More importantly, the callback must wait in the macrotask queue until the current call stack clears and all pending microtasks have finished executing.
 
-### Q3: How does React 18 automatic batching leverage the event loop?
+**Q3: How does React 18 automatic batching leverage the event loop?**
 **Level:** Advanced  
 **Model Answer:** In React 18 & 19, multiple state updates are batched together into a single render pass regardless of where they originate (inside promises, \`setTimeout\`, or native handlers). React coordinates this by queuing the render pass as a microtask at the end of the current JavaScript execution frame, ensuring intermediate state changes do not cause multiple wasteful browser layout recalculations.
 
@@ -738,9 +730,7 @@ function infiniteMicrotasks() {
             title: 'DOM Tree Basics, Fetch API and JSON Handling',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# DOM Tree Basics, Fetch API and JSON Handling
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Asynchronous JavaScript
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Asynchronous JavaScript
 
 ---
 
@@ -824,7 +814,7 @@ createNewPost({ title: 'Mastering React 19', body: 'Deep dive track', userId: 1 
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Assuming \`fetch()\` rejects on HTTP 404 or 500
+**Mistake 1: Assuming \`fetch()\` rejects on HTTP 404 or 500**
 \`\`\`javascript
 // ❌ WRONG: A 404 Not Found or 500 Server Error will NOT jump to the catch block!
 try {
@@ -845,15 +835,15 @@ if (!res.ok) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the difference between Reflow and Repaint in browser rendering?
+**Q1: What is the difference between Reflow and Repaint in browser rendering?**
 **Level:** Intermediate  
 **Model Answer:** A **reflow** (layout phase) occurs when changes affect the geometry, size, or structural position of elements on the page, forcing the browser to recalculate the layout tree for all affected elements. A **repaint** occurs when visual appearances (such as background color or outline) change without altering geometry. Reflow is significantly more computationally expensive than repaint.
 
-### Q2: Why does \`fetch()\` require two \`await\` statements to read JSON data?
+**Q2: Why does \`fetch()\` require two \`await\` statements to read JSON data?**
 **Level:** Beginner  
 **Model Answer:** The first \`await fetch(url)\` resolves as soon as the server sends back HTTP response headers, allowing you to inspect \`res.status\` and headers before downloading the payload. The second \`await res.json()\` asynchronously reads and streams the response body to completion and parses the incoming text stream into a JavaScript object.
 
-### Q3: How do you cancel an in-flight \`fetch()\` request when a React component unmounts?
+**Q3: How do you cancel an in-flight \`fetch()\` request when a React component unmounts?**
 **Level:** Intermediate  
 **Model Answer:** Create an instance of \`AbortController\` (\`const controller = new AbortController()\`) and pass its signal into the fetch options: \`fetch(url, { signal: controller.signal })\`. In the cleanup return function of \`useEffect\`, call \`controller.abort()\`. This immediately terminates the network connection and prevents memory leaks and state updates on unmounted components.
 
@@ -898,15 +888,13 @@ if (!res.ok) {
             title: 'Phase 0 Checkpoint Quiz and Capstone Project: Async Data Dashboard',
             isFreePreview: true,
             estimatedMinutes: 45,
-            content: `# Phase 0 Checkpoint: 10-Question Knowledge Exam & Mini-Project
-
-> **Target:** Cement JavaScript fluency before advancing to Phase 1 (React Fundamentals)
+            content: `> **Target:** Cement JavaScript fluency before advancing to Phase 1 (React Fundamentals)
 
 ---
 
-## Part A: 10 Comprehensive Checkpoint Questions with Explanations
+## 1. Checkpoint Knowledge Examination (10 MCQs)
 
-### Question 1: Temporal Dead Zone
+**Question 1: Temporal Dead Zone**
 **What is the logged output of the following code?**
 \`\`\`javascript
 var x = 10;
@@ -925,7 +913,7 @@ test();
 
 ---
 
-### Question 2: Object Spread & Shallow Mutability
+**Question 2: Object Spread & Shallow Mutability**
 **Given the code below, what is \`personA.skills[0]\`?**
 \`\`\`javascript
 const personA = { name: 'Dev', skills: ['JavaScript'] };
@@ -942,7 +930,7 @@ console.log(personA.skills[0]);
 
 ---
 
-### Question 3: Array Method Return Types
+**Question 3: Array Method Return Types**
 **Which array method returns \`undefined\` if no element satisfies the condition?**
 - **A)** \`filter()\`
 - **B)** \`map()\`
@@ -953,7 +941,7 @@ console.log(personA.skills[0]);
 
 ---
 
-### Question 4: Closures in Event Loops
+**Question 4: Closures in Event Loops**
 **What does this loop print to the console?**
 \`\`\`javascript
 for (var i = 1; i <= 3; i++) {
@@ -969,7 +957,7 @@ for (var i = 1; i <= 3; i++) {
 
 ---
 
-### Question 5: Promise Settling
+**Question 5: Promise Settling**
 **Which Promise combinator rejects immediately if ANY of the input promises reject?**
 - **A)** \`Promise.allSettled\`
 - **B)** \`Promise.all\`
@@ -980,7 +968,7 @@ for (var i = 1; i <= 3; i++) {
 
 ---
 
-### Question 6: Arrow Function Context
+**Question 6: Arrow Function Context**
 **What does \`user.getAge()\` return?**
 \`\`\`javascript
 const user = {
@@ -997,7 +985,7 @@ const user = {
 
 ---
 
-### Question 7: Destructuring Fallbacks
+**Question 7: Destructuring Fallbacks**
 **What is the value of \`theme\` after destructuring?**
 \`\`\`javascript
 const settings = { theme: null };
@@ -1012,7 +1000,7 @@ const { theme = 'dark' } = settings;
 
 ---
 
-### Question 8: Event Loop Priority
+**Question 8: Event Loop Priority**
 **In what order are the numbers logged?**
 \`\`\`javascript
 console.log(1);
@@ -1029,7 +1017,7 @@ console.log(4);
 
 ---
 
-### Question 9: Fetch Response Checking
+**Question 9: Fetch Response Checking**
 **How does the native \`fetch()\` API report an HTTP 500 Internal Server Error?**
 - **A)** It automatically throws a network rejection caught by \`.catch()\`.
 - **B)** It resolves normally with \`response.ok === false\` and \`response.status === 500\`.
@@ -1040,7 +1028,7 @@ console.log(4);
 
 ---
 
-### Question 10: Array Immutability in State
+**Question 10: Array Immutability in State**
 **Which of the following operations mutates an array in place?**
 - **A)** \`array.concat([newItem])\`
 - **B)** \`array.slice(1)\`
@@ -1051,12 +1039,12 @@ console.log(4);
 
 ---
 
-## Part B: Capstone Mini-Project Brief: Async Multi-Source Data Dashboard
+## 2. Capstone Mini-Project Brief & Acceptance Criteria
 
-### Objective
+**Objective**
 Before writing JSX in Phase 1, prove your JavaScript mastery by building a pure JavaScript asynchronous data dashboard that fetches data from multiple external endpoints and updates the DOM cleanly.
 
-### Project Requirements & Acceptance Criteria
+**Project Requirements & Acceptance Criteria**
 1. **Parallel Data Fetching:** Fetch data simultaneously from two public REST endpoints (e.g. \`https://jsonplaceholder.typicode.com/users\` and \`https://jsonplaceholder.typicode.com/posts\`) using \`Promise.all()\`.
 2. **Data Transformation Pipeline:**
    - Combine each user with their corresponding list of posts.
@@ -1076,3 +1064,4 @@ Before writing JSX in Phase 1, prove your JavaScript mastery by building a pure 
 ];
 
 module.exports = phase0_part2;
+

@@ -17,9 +17,7 @@ const phase0_part1 = [
             title: 'ES6+ Variable Declarations: var vs let vs const & The Temporal Dead Zone',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# ES6+ Variable Declarations: var vs let vs const & The Temporal Dead Zone
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Basic programming syntax
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Basic programming syntax
 
 ---
 
@@ -52,7 +50,7 @@ Imagine three types of storage lockers in a university library:
 | **Global Window Attachment** | Attaches to \`window\` in browsers | Does **not** attach to \`window\` | Does **not** attach to \`window\` |
 | **Initial Value Required?** | No (defaults to \`undefined\`) | No (defaults to \`undefined\`) | **Yes** (must be initialized on declaration) |
 
-### What is the Temporal Dead Zone (TDZ)?
+**What is the Temporal Dead Zone (TDZ)?**
 The **Temporal Dead Zone** is the period of execution between entering a block scope and the actual line where a \`let\` or \`const\` variable is declared. Accessing the variable during this window throws a \`ReferenceError\`.
 
 \`\`\`javascript
@@ -120,7 +118,7 @@ console.log(userConfig); // { theme: 'midnight', version: '1.0.0', language: 'en
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Assuming \`const\` makes objects immutable
+**Mistake 1: Assuming \`const\` makes objects immutable**
 \`\`\`javascript
 // ❌ Dangerous assumption:
 const state = { count: 0 };
@@ -131,7 +129,7 @@ const frozenState = Object.freeze({ count: 0 });
 // frozenState.count = 1; // Throws error in strict mode; silently fails otherwise
 \`\`\`
 
-### Mistake 2: Accidentally relying on hoisting in React helper functions
+**Mistake 2: Accidentally relying on hoisting in React helper functions**
 \`\`\`javascript
 // ❌ Will crash at runtime if invoked before declaration:
 console.log(formatCurrency(50)); // ReferenceError in TDZ!
@@ -148,26 +146,26 @@ function formatScore(score) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the Temporal Dead Zone (TDZ) and why does it exist in JavaScript?
+**Q1: What is the Temporal Dead Zone (TDZ) and why does it exist in JavaScript?**
 **Level:** Intermediate  
 **Model Answer:** The TDZ is the region of code from the start of a block until a \`let\` or \`const\` variable is declared. Accessing the variable within this zone throws a \`ReferenceError\`. It was introduced in ES6 to prevent bugs caused by accessing uninitialized variables (which \`var\` permits by returning \`undefined\`), encouraging cleaner, top-to-bottom variable initialization.  
 *Follow-up:* Does hoisting still happen for \`let\` and \`const\`? (*Yes, JavaScript engine hoists the identifier into lexical memory during the creation phase, but does not initialize it until execution hits the declaration.*)
 
-### Q2: Why did \`for (var i = 0; i < 3; i++)\` print \`3, 3, 3\` in the setTimeout example?
+**Q2: Why did \`for (var i = 0; i < 3; i++)\` print \`3, 3, 3\` in the setTimeout example?**
 **Level:** Beginner  
 **Model Answer:** Because \`var\` is function-scoped (or globally scoped), only a single variable \`i\` exists in memory across all iterations. When the asynchronous \`setTimeout\` callbacks finally execute from the macrotask queue, the loop has already completed and \`i\` has incremented to 3. Replacing \`var\` with \`let\` creates a new block-scoped binding of \`i\` for each iteration.  
 *Follow-up:* How could you fix this using ES5 without \`let\`? (*By wrapping \`setTimeout\` in an IIFE—Immediately Invoked Function Expression—to create a closure capturing each value.*)
 
-### Q3: What is the difference between \`Object.freeze()\` and \`const\`?
+**Q3: What is the difference between \`Object.freeze()\` and \`const\`?**
 **Level:** Intermediate  
 **Model Answer:** \`const\` applies to variable bindings; it prevents the variable name from being reassigned to a new memory address. However, it does not prevent mutation of the object's properties. \`Object.freeze()\` applies to the object values in memory; it makes the properties read-only and prevents new properties from being added (shallow freeze).  
 *Follow-up:* Is \`Object.freeze()\` deep or shallow? (*It is shallow. Nested objects inside a frozen object can still be mutated unless recursively frozen.*)
 
-### Q4: When should you use \`let\` vs \`const\` in a React component?
+**Q4: When should you use \`let\` vs \`const\` in a React component?**
 **Level:** Beginner  
 **Model Answer:** Use \`const\` for 95%+ of declarations: components, props, hooks, imported modules, and derived calculations. Use \`let\` only when you have a local variable that must be reassigned, such as an accumulator in an imperative algorithm or a loop counter. For values that trigger UI re-renders, neither should be used alone—use \`useState\` instead.
 
-### Q5: What happens if you declare a variable with neither \`var\`, \`let\`, nor \`const\`?
+**Q5: What happens if you declare a variable with neither \`var\`, \`let\`, nor \`const\`?**
 **Level:** Beginner  
 **Model Answer:** In non-strict mode, assigning to an undeclared variable creates an accidental global property on the \`window\` object, causing pollution and silent bugs. In modern strict mode (\`'use strict'\`, standard in React and ES modules), it throws a \`ReferenceError\`.
 
@@ -212,9 +210,7 @@ function formatScore(score) {
             title: 'Arrow Functions, Lexical this, Parameters & Template Literals',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Arrow Functions, Lexical this, Parameters & Template Literals
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Variables & Scoping
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Variables & Scoping
 
 ---
 
@@ -245,7 +241,7 @@ Imagine traveling abroad with an automatic language translator earpiece:
 | **Implicit Return** | Requires explicit \`return\` statement | Supports implicit return for single expressions: \`x => x * 2\` |
 | **Hoisting** | Function declarations are fully hoisted | Assigned to variables (\`const\`), thus governed by TDZ |
 
-### Default Parameters & Rest Parameters
+**Default Parameters & Rest Parameters**
 - **Default Parameters:** Automatically supply a fallback when an argument is \`undefined\`.
 - **Rest Parameters (\`...rest\`):** Gathers all remaining arguments into a true JavaScript array (unlike the archaic \`arguments\` object).
 
@@ -301,7 +297,7 @@ console.log(badge);
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Forgetting parentheses when returning an object literal
+**Mistake 1: Forgetting parentheses when returning an object literal**
 \`\`\`javascript
 // ❌ Bug: JavaScript treats curly braces as a function body block, returning undefined!
 const getUser = id => { id: id, active: true };
@@ -312,7 +308,7 @@ const getUserFixed = id => ({ id: id, active: true });
 console.log(getUserFixed(101)); // { id: 101, active: true }
 \`\`\`
 
-### Mistake 2: Using arrow functions as object methods when \`this\` is needed
+**Mistake 2: Using arrow functions as object methods when \`this\` is needed**
 \`\`\`javascript
 const userProfile = {
   username: 'neha_dev',
@@ -329,23 +325,23 @@ const userProfile = {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why can't arrow functions be used as constructors in JavaScript?
+**Q1: Why can't arrow functions be used as constructors in JavaScript?**
 **Level:** Intermediate  
 **Model Answer:** Arrow functions lack the internal \`[[Construct]]\` method and do not have a \`prototype\` property. If you attempt to invoke an arrow function with the \`new\` keyword (e.g. \`new MyArrowFunc()\`), JavaScript will throw a \`TypeError: MyArrowFunc is not a constructor\`.
 
-### Q2: How does \`this\` behave differently between regular functions and arrow functions?
+**Q2: How does \`this\` behave differently between regular functions and arrow functions?**
 **Level:** Beginner  
 **Model Answer:** In a regular function, \`this\` is dynamically bound at call time depending on the caller (the object before the dot, the global object, or undefined in strict mode). In an arrow function, \`this\` is lexically bound: it permanently captures the \`this\` value of the enclosing execution context where the arrow function was defined.
 
-### Q3: What is the difference between Rest parameters and the ES5 \`arguments\` object?
+**Q3: What is the difference between Rest parameters and the ES5 \`arguments\` object?**
 **Level:** Intermediate  
 **Model Answer:** Rest parameters (\`...args\`) collect arguments into an actual JavaScript \`Array\` instance, allowing immediate use of methods like \`.map()\`, \`.filter()\`, and \`.reduce()\`. The ES5 \`arguments\` object is an array-like object that lacks array methods, cannot be used inside arrow functions, and includes all passed arguments rather than just the remaining ones.
 
-### Q4: When might creating inline arrow functions inside JSX cause a performance issue?
+**Q4: When might creating inline arrow functions inside JSX cause a performance issue?**
 **Level:** Intermediate  
 **Model Answer:** Every time a parent component re-renders, any inline arrow function (e.g., \`onClick={() => doSomething()}\`) creates a brand-new function instance in memory. If this function is passed as a prop to a child component wrapped in \`React.memo\`, the child will detect a new reference and re-render unnecessarily, defeating the memoization.
 
-### Q5: What is a Tagged Template Literal and where is it used in the React ecosystem?
+**Q5: What is a Tagged Template Literal and where is it used in the React ecosystem?**
 **Level:** Advanced  
 **Model Answer:** A tagged template literal allows you to parse template literals with a custom function. The tag function receives an array of string literals followed by the evaluated interpolation values. This syntax is the backbone of popular CSS-in-JS libraries like \`styled-components\` (e.g., \`styled.button\`css rules here\`\`).
 
@@ -390,9 +386,7 @@ const userProfile = {
             title: 'Destructuring in Depth: Arrays, Objects, Renaming & Defaults',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Destructuring in Depth: Arrays, Objects, Renaming & Defaults
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Objects & Arrays
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Objects & Arrays
 
 ---
 
@@ -482,7 +476,7 @@ console.log(renderCandidateCard(profile));
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Destructuring \`undefined\` or \`null\`
+**Mistake 1: Destructuring \`undefined\` or \`null\`**
 \`\`\`javascript
 // ❌ Crashes with TypeError: Cannot destructure property 'name' of undefined
 const fetchUser = () => null;
@@ -493,7 +487,7 @@ const { name = 'Anonymous' } = fetchUser() || {};
 console.log(name); // 'Anonymous'
 \`\`\`
 
-### Mistake 2: Confusing renaming syntax with key-value assignment
+**Mistake 2: Confusing renaming syntax with key-value assignment**
 \`\`\`javascript
 const options = { timeout: 3000 };
 // ❌ WRONG INTENTION: You might think you are assigning default value 5000:
@@ -511,19 +505,19 @@ const { timeout: requestTimeout = 5000 } = options;
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why did the React team choose array destructuring instead of object destructuring for \`useState\`?
+**Q1: Why did the React team choose array destructuring instead of object destructuring for \`useState\`?**
 **Level:** Beginner  
 **Model Answer:** Array destructuring is positional, which means developers can freely name their state variable and setter function without having to rename properties (e.g. \`const [count, setCount] = useState(0)\` and \`const [name, setName] = useState('')\`). If \`useState\` returned an object \`{ state, setState }\`, every call would require awkward renaming syntax: \`const { state: count, setState: setCount } = useState(0)\`.
 
-### Q2: How do default values work during destructuring when a property is explicitly \`null\`?
+**Q2: How do default values work during destructuring when a property is explicitly \`null\`?**
 **Level:** Intermediate  
 **Model Answer:** Default values in destructuring are applied **only** when the property is strictly \`undefined\`. If a property contains \`null\`, \`false\`, \`0\`, or \`""\` (empty string), the default value is **not** used because \`null\` is considered an intentionally assigned value.
 
-### Q3: How do you swap two variables in JavaScript without using a temporary variable?
+**Q3: How do you swap two variables in JavaScript without using a temporary variable?**
 **Level:** Beginner  
 **Model Answer:** By using array destructuring: \`[a, b] = [b, a];\`. The right side evaluates to a temporary array containing the current values of \`b\` and \`a\`, and the left side unpacks them into \`a\` and \`b\` respectively.
 
-### Q4: How does nested destructuring impact code readability in large React components?
+**Q4: How does nested destructuring impact code readability in large React components?**
 **Level:** Intermediate  
 **Model Answer:** Deeply nested destructuring (such as \`const { user: { profile: { address: { street } } } } = data;\`) can make code brittle and hard to read. Furthermore, if any intermediate object in the chain is \`null\` or \`undefined\`, the entire destructuring operation will throw a runtime error. It is often safer to use optional chaining (\`data?.user?.profile?.address?.street\`) or shallow destructuring at each layer.
 
@@ -568,9 +562,7 @@ const { timeout: requestTimeout = 5000 } = options;
             title: 'Objects, Memory References and Immutability in JavaScript',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Objects, Memory References and Immutability in JavaScript
-
-> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Objects
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Objects
 
 ---
 
@@ -600,7 +592,7 @@ Imagine a shared Google Doc versus a printed photocopy:
 | **Copy Behavior** | Copying creates an independent value | Copying creates a second pointer to the **same heap location** |
 | **Mutability** | Completely immutable (cannot modify a number in place) | Mutable by default unless cloned or frozen |
 
-### Comparison of Cloning Techniques
+**Comparison of Cloning Techniques**
 
 | Technique | Type of Copy | Handles Nested Objects? | Handles Functions & Dates? | Performance |
 | :--- | :--- | :---: | :---: | :---: |
@@ -662,7 +654,7 @@ console.log(complexData.metrics.views); // 4500 (Untouched!)
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Mutating React state array via push or splice
+**Mistake 1: Mutating React state array via push or splice**
 \`\`\`javascript
 // ❌ WRONG in React:
 const [items, setItems] = useState(['Item 1', 'Item 2']);
@@ -677,7 +669,7 @@ function addItemFixed() {
 }
 \`\`\`
 
-### Mistake 2: Attempting to deep-clone objects containing functions with JSON methods
+**Mistake 2: Attempting to deep-clone objects containing functions with JSON methods**
 \`\`\`javascript
 const userActions = {
   id: 10,
@@ -691,19 +683,19 @@ console.log(brokenCopy.logIn); // undefined! JSON serialization completely strip
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why does React require state to be treated as immutable?
+**Q1: Why does React require state to be treated as immutable?**
 **Level:** Intermediate  
 **Model Answer:** React relies on shallow reference equality checks (\`Object.is(prev, next)\`) for performance. If developers mutate objects in place, the reference address does not change, meaning React cannot detect that an update occurred and will skip re-rendering. Furthermore, immutability enables predictable time-travel debugging, concurrency, and undo/redo capabilities.
 
-### Q2: What is the difference between shallow copy and deep copy?
+**Q2: What is the difference between shallow copy and deep copy?**
 **Level:** Beginner  
 **Model Answer:** A shallow copy duplicates only the top-level properties of an object; any nested objects or arrays retain their original memory references and are shared between the copies. A deep copy recursively duplicates every nested object, ensuring complete memory isolation across all levels.
 
-### Q3: Why does \`{} === {}\` evaluate to \`false\` in JavaScript?
+**Q3: Why does \`{} === {}\` evaluate to \`false\` in JavaScript?**
 **Level:** Beginner  
 **Model Answer:** In JavaScript, objects are reference types. The strict equality operator (\`===\`) compares the memory addresses (pointers) of objects, not their internal properties. Since each object literal \`{}\` allocates a unique block in Heap memory with its own distinct memory address, the comparison evaluates to \`false\`.
 
-### Q4: When should you use \`structuredClone()\` vs the spread operator \`{ ...obj }\`?
+**Q4: When should you use \`structuredClone()\` vs the spread operator \`{ ...obj }\`?**
 **Level:** Intermediate  
 **Model Answer:** Use the spread operator for standard, shallow state updates (top-level properties or 1-level deep updates), which is faster and idiomatic in React. Use \`structuredClone()\` when dealing with complex, deeply nested data structures (such as tree structures or objects containing Sets, Maps, and Dates) that require true memory isolation.
 
@@ -748,9 +740,7 @@ console.log(brokenCopy.logIn); // undefined! JSON serialization completely strip
             title: 'Array Methods for UI Pipelines: map, filter, reduce, find, some & every',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Array Methods for UI Pipelines: map, filter, reduce, find, some & every
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Arrays & Arrow Functions
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript Arrays & Arrow Functions
 
 ---
 
@@ -836,7 +826,7 @@ console.log('Are all items priced?', areAllItemsPriced); // true
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Forgetting to return a value inside \`map()\`
+**Mistake 1: Forgetting to return a value inside \`map()\`**
 \`\`\`javascript
 // ❌ Bug: Arrow function with curly braces requires explicit return!
 const titles = catalog.map(item => {
@@ -848,7 +838,7 @@ console.log(titles); // [undefined, undefined, undefined, undefined]
 const titlesFixed = catalog.map(item => item.title);
 \`\`\`
 
-### Mistake 2: Forgetting the initial accumulator in \`reduce()\`
+**Mistake 2: Forgetting the initial accumulator in \`reduce()\`**
 \`\`\`javascript
 // ❌ Bug: If initial value is omitted, reduce uses the FIRST element as initial accumulator!
 const expenses = [{ amt: 50 }, { amt: 100 }];
@@ -864,19 +854,19 @@ console.log(totalFixed); // 150
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the difference between \`map()\` and \`forEach()\`?
+**Q1: What is the difference between \`map()\` and \`forEach()\`?**
 **Level:** Beginner  
 **Model Answer:** \`map()\` is a pure function that returns a brand-new array containing the transformed results of calling a callback on each element, leaving the original array intact. \`forEach()\` executes a callback on each element for side effects and always returns \`undefined\`. In React JSX, \`map()\` is used to render elements because JSX requires an expression that evaluates to a value.
 
-### Q2: Why must functions passed to \`map()\` in React be pure?
+**Q2: Why must functions passed to \`map()\` in React be pure?**
 **Level:** Intermediate  
 **Model Answer:** In React, rendering must be a pure calculation with no side effects. If a \`map()\` callback mutates external variables or modifies data objects in place, concurrent rendering in React 18/19 or double-invocations in \`StrictMode\` will trigger race conditions, stale UI snapshots, and hard-to-reproduce bugs.
 
-### Q3: How do you group an array of objects by a property using \`reduce()\`?
+**Q3: How do you group an array of objects by a property using \`reduce()\`?**
 **Level:** Intermediate  
 **Model Answer:** By initializing the accumulator as an empty object \`{}\`. Inside the reducer callback, check if the key exists on the accumulator; if not, initialize it to an empty array \`[]\`, then push the current element into that key's array, and return the accumulator.
 
-### Q4: What happens if you call \`filter()\` on an empty array?
+**Q4: What happens if you call \`filter()\` on an empty array?**
 **Level:** Beginner  
 **Model Answer:** It returns a brand-new, empty array \`[]\`. It does not throw an error, and the callback function is never invoked.
 
@@ -906,3 +896,4 @@ console.log(totalFixed); // 150
 ];
 
 module.exports = phase0_part1;
+

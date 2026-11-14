@@ -17,9 +17,7 @@ const phasesPreview = [
             title: 'Phase 2 Preview: Complete Hooks Architecture & React 19 Additions',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Phase 2 Preview: Complete Hooks Architecture & React 19 Additions
-
-> **Level:** Intermediate to Advanced | **Estimated Phase Duration:** 16 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Intermediate to Advanced | **Estimated Phase Duration:** 16 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -30,7 +28,7 @@ In Phase 2, you transition from basic components to mastering React's built-in h
 
 ## 2. Detailed Topic Syllabus for Phase 2
 
-### Part 1: The Core Hooks
+**Part 1: The Core Hooks**
 - **Rules of Hooks:** Why hooks must only be called at the top level and why conditional hooks crash React.
 - **\`useEffect\` in Depth:**
   - The synchronization mental model (synchronizing with external systems, not lifecycle events).
@@ -42,7 +40,7 @@ In Phase 2, you transition from basic components to mastering React's built-in h
   - Direct DOM node access (focus, scroll, measurements).
   - Storing mutable timer IDs and previous prop values.
 
-### Part 2: State Scaling & Memoization
+**Part 2: State Scaling & Memoization**
 - **\`useContext\`:**
   - When to reach for Context (theming, auth, localization).
   - Preventing the "Context Re-render Cascade" performance bug.
@@ -54,7 +52,7 @@ In Phase 2, you transition from basic components to mastering React's built-in h
   - When memoization helps vs when it adds pure overhead.
   - Teaming memoization with \`React.memo\`.
 
-### Part 3: Custom Hooks Engineering
+**Part 3: Custom Hooks Engineering**
 - Extracting reusable business logic:
   - \`useDebounce\`
   - \`useLocalStorage\`
@@ -62,7 +60,7 @@ In Phase 2, you transition from basic components to mastering React's built-in h
   - \`useFetch\` with AbortController
   - \`useOnClickOutside\`
 
-### Part 4: React 19 Hooks & Concurrent Additions
+**Part 4: React 19 Hooks & Concurrent Additions**
 - **\`use\` Hook:** Reading Promises and Context conditionally inside loops and branches.
 - **\`useActionState\` & \`useFormStatus\`:** Simplified async form handling.
 - **\`useOptimistic\`:** Updating UI immediately while background server actions resolve.
@@ -96,9 +94,7 @@ In Phase 2, you transition from basic components to mastering React's built-in h
             title: 'Phase 3 Preview: Client-Side Routing with React Router v6 & v7',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 3 Preview: Client-Side Routing with React Router v6 & v7
-
-> **Level:** Intermediate | **Estimated Phase Duration:** 10 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Intermediate | **Estimated Phase Duration:** 10 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -146,9 +142,7 @@ Modern web applications need multiple views with bookmarkable URLs, back/forward
             title: 'Phase 4 Preview: TanStack Query and Enterprise Server State',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 4 Preview: TanStack Query and Enterprise Server State
-
-> **Level:** Advanced | **Estimated Phase Duration:** 14 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Advanced | **Estimated Phase Duration:** 14 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -195,9 +189,7 @@ Handling server data with raw \`useEffect\` leads to race conditions, boilerplat
             title: 'Phase 5 Preview: Context API, Redux Toolkit and Zustand',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 5 Preview: Context API, Redux Toolkit and Zustand
-
-> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -247,9 +239,7 @@ When an application grows to dozens of components, passing props through 5 level
             title: 'Phase 6 Preview: React Profiling, Memoization and List Virtualization',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 6 Preview: React Profiling, Memoization and List Virtualization
-
-> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -295,9 +285,7 @@ Slow React apps are almost always caused by wasteful re-renders and massive un-v
             title: 'Phase 7 Preview: Advanced Component Patterns and React Server Components',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 7 Preview: Advanced Component Patterns and React Server Components
-
-> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Advanced | **Estimated Phase Duration:** 12 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -342,9 +330,7 @@ Senior engineers design extensible component systems. In Phase 7, you master eli
             title: 'Phase 8 Preview: Production TypeScript, Vitest and React Testing Library',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Phase 8 Preview: Production TypeScript, Vitest and React Testing Library
-
-> **Level:** Advanced | **Estimated Phase Duration:** 10 Hours | **Status:** Roadmap Preview
+            content: `> **Level:** Advanced | **Estimated Phase Duration:** 10 Hours | **Status:** Roadmap Preview
 
 ---
 
@@ -394,9 +380,7 @@ Writing React in production without TypeScript and automated tests is a liabilit
             title: 'Phase 9 Preview: Front-End System Design and 14 Machine-Coding Implementations',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# Phase 9 Preview: Front-End System Design and 14 Machine-Coding Implementations
-
-> **Level:** Senior / Interview Ready | **Estimated Phase Duration:** 18 Hours | **Target:** Clearing L4/L5 Frontend Rounds
+            content: `> **Level:** Senior / Interview Ready | **Estimated Phase Duration:** 18 Hours | **Target:** Clearing L4/L5 Frontend Rounds
 
 ---
 
@@ -442,3 +426,4 @@ Machine-coding rounds at companies like Flipkart, Swiggy, Zepto, Uber, and Atlas
 ];
 
 module.exports = phasesPreview;
+

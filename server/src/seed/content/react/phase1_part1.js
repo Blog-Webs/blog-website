@@ -17,9 +17,7 @@ const phase1_part1 = [
             title: 'Why React Exists: SPA vs MPA Architecture and Declarative Mental Models',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Why React Exists: SPA vs MPA Architecture and Declarative Mental Models
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** HTML, CSS & JavaScript fundamentals
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** HTML, CSS & JavaScript fundamentals
 
 ---
 
@@ -49,7 +47,7 @@ Imagine ordering food at a restaurant:
 | **Initial Page Load** | Faster initial paint because the server sends pre-rendered HTML. | Slightly slower initial load because the JavaScript bundle must download and parse. |
 | **State Management** | Hard to maintain state across pages without server sessions or cookies. | State easily persists in memory across client-side page transitions. |
 
-### Imperative vs Declarative Comparison
+**Imperative vs Declarative Comparison**
 
 \`\`\`javascript
 // IMPERATIVE (Vanilla JS): How to do it step-by-step
@@ -138,7 +136,7 @@ export function AppNotification() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Trying to manually touch DOM elements inside React
+**Mistake: Trying to manually touch DOM elements inside React**
 \`\`\`jsx
 // ❌ WRONG: Mixing imperative DOM calls inside React components:
 function BrokenComponent() {
@@ -167,15 +165,15 @@ function CorrectComponent() {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What does it mean that React is "declarative"?
+**Q1: What does it mean that React is "declarative"?**
 **Level:** Beginner  
 **Model Answer:** Declarative means you describe *what* the user interface should look like for any given state, rather than prescribing the step-by-step DOM manipulation instructions (*how*) to get there. You write JSX based on state and props, and React’s reconciliation engine automatically determines and executes the minimal DOM mutations required to match that description.
 
-### Q2: What are the primary trade-offs of Single-Page Applications (SPAs)?
+**Q2: What are the primary trade-offs of Single-Page Applications (SPAs)?**
 **Level:** Intermediate  
 **Model Answer:** The primary advantages of SPAs are fluid, responsive user experiences without jarring full-page refreshes, persistent client-side state, and clear separation between frontend and backend APIs. The main drawbacks include larger initial JavaScript bundle sizes (which can slow initial page loads) and SEO indexing challenges, both of which are addressed in modern ecosystems by Server-Side Rendering (SSR) frameworks like Next.js.
 
-### Q3: Why is manual DOM manipulation discouraged in React applications?
+**Q3: Why is manual DOM manipulation discouraged in React applications?**
 **Level:** Intermediate  
 **Model Answer:** React maintains an internal representation of the UI (the Virtual DOM / Fiber tree). If you manually mutate real DOM nodes using native methods like \`document.getElementById\` or \`appendChild\`, you create an out-of-sync state between React’s internal tree and the browser DOM. When React next reconciles, it may overwrite your changes or crash with node-not-found errors.
 
@@ -220,9 +218,7 @@ function CorrectComponent() {
             title: 'The Virtual DOM, Reconciliation and React Fiber Architecture',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# The Virtual DOM, Reconciliation and React Fiber Architecture
-
-> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Why React Exists & JavaScript Objects
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Why React Exists & JavaScript Objects
 
 ---
 
@@ -247,7 +243,7 @@ Imagine renovating a room in your house:
 
 ## 4. Key Concepts: Virtual DOM & Diffing Heuristics
 
-### 1. What is a Virtual DOM Element?
+**1. What is a Virtual DOM Element?**
 A React Element is **not** a real HTML node. It is a lightweight, plain JavaScript object:
 
 \`\`\`javascript
@@ -264,12 +260,12 @@ A React Element is **not** a real HTML node. It is a lightweight, plain JavaScri
 }
 \`\`\`
 
-### 2. The Heuristic Diffing Algorithm
+**2. The Heuristic Diffing Algorithm**
 Finding the minimum number of operations to transform one arbitrary tree into another has a general complexity of $O(n^3)$ (for 1,000 elements, that is 1 billion comparisons!). React reduces this to **$O(n)$** using two pragmatic heuristic assumptions:
 1. **Elements of different types produce different trees:** If a \`<div>\` changes to a \`<span>\`, React tears down the entire subtree and mounts a new one from scratch.
 2. **Keys are stable across renders:** Developers can hint which child elements remain stable across different render passes using the \`key\` prop.
 
-### 3. React Fiber & The Two-Phase Pipeline
+**3. React Fiber & The Two-Phase Pipeline**
 
 \`\`\`
        STATE / PROPS CHANGE
@@ -336,7 +332,7 @@ export function DiffingDemo() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Assuming the Virtual DOM is faster than raw, hand-tuned DOM manipulation
+**Mistake: Assuming the Virtual DOM is faster than raw, hand-tuned DOM manipulation**
 \`\`\`markdown
 > [!NOTE]
 > The Virtual DOM is NOT faster than writing manual, hand-crafted, optimal native DOM updates for a single element.
@@ -347,15 +343,15 @@ export function DiffingDemo() {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is Reconciliation in React?
+**Q1: What is Reconciliation in React?**
 **Level:** Intermediate  
 **Model Answer:** Reconciliation is the algorithmic process by which React compares two Virtual DOM trees (the previous tree vs the newly rendered tree) to determine the exact set of DOM mutations needed. It uses a heuristic $O(n)$ diffing algorithm based on component types and \`key\` attributes to ensure updates are minimal and efficient.
 
-### Q2: What is React Fiber and why was it introduced?
+**Q2: What is React Fiber and why was it introduced?**
 **Level:** Advanced  
 **Model Answer:** React Fiber is the complete rewrite of React's core reconciliation engine introduced in React 16. The legacy reconciler was synchronous (the "Stack Reconciler"), meaning a deep tree render could block the main JavaScript thread and cause animation frame drops. Fiber reimplemented the call stack as a doubly-linked list of fiber nodes, enabling **incremental rendering**: the ability to pause work, assign priorities to different updates (like user input over background data), and resume or abort work. This enabled React 18's concurrent features like \`useTransition\`.
 
-### Q3: What is the difference between the Render phase and the Commit phase?
+**Q3: What is the difference between the Render phase and the Commit phase?**
 **Level:** Intermediate  
 **Model Answer:** The **Render phase** is asynchronous and interruptible. React traverses the component tree, invokes render functions, diffs the new Virtual DOM against the old Fiber tree, and calculates the necessary side effects without touching the real DOM. The **Commit phase** is synchronous and uninterruptible: React applies all calculated mutations to the actual browser DOM, triggers layout effects, and paints the screen.
 
@@ -400,9 +396,7 @@ export function DiffingDemo() {
             title: 'Modern React Setup with Vite and Essential Tooling',
             isFreePreview: true,
             estimatedMinutes: 20,
-            content: `# Modern React Setup with Vite and Essential Tooling
-
-> **Level:** Beginner | **Estimated Reading Time:** 20 mins | **Prerequisites:** Node.js & npm basics
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 20 mins | **Prerequisites:** Node.js & npm basics
 
 ---
 
@@ -433,7 +427,7 @@ Imagine writing a book with 500 chapters:
 | **Build Optimization** | Heavy Webpack config | Clean Rollup output with automated code-splitting |
 | **Status** | Deprecated by React Core team | **Industry standard recommendation** |
 
-### Key Files in a Vite React Project
+**Key Files in a Vite React Project**
 - **\`index.html\`**: The true entry point (lives in the project root, not in \`public/\`). Contains \`<script type="module" src="/src/main.jsx"></script>\`.
 - **\`vite.config.js\`**: Configuration file for plugins (like \`@vitejs/plugin-react\`), build aliases, and proxy servers.
 - **\`src/main.jsx\`**: The JavaScript entrypoint that mounts React to the root DOM node via \`ReactDOM.createRoot()\`.
@@ -457,7 +451,7 @@ npm run dev
 npm run build
 \`\`\`
 
-### Typical \`vite.config.js\` Configuration
+**Typical \`vite.config.js\` Configuration**
 \`\`\`javascript
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -479,7 +473,7 @@ export default defineConfig({
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Leaving index.html inside the \`public\` folder in Vite
+**Mistake: Leaving index.html inside the \`public\` folder in Vite**
 \`\`\`markdown
 > [!WARNING]
 > In CRA, \`index.html\` lived inside the \`public/\` directory.
@@ -490,11 +484,11 @@ export default defineConfig({
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why is Vite's development server so much faster than Webpack-based tools like CRA?
+**Q1: Why is Vite's development server so much faster than Webpack-based tools like CRA?**
 **Level:** Intermediate  
 **Model Answer:** Vite splits application modules into two categories: dependencies and source code. It pre-bundles external dependencies using \`esbuild\` (written in Go, which is 10–100x faster than JavaScript-based bundlers). For application source code, Vite does not bundle ahead of time; it serves source files over native browser ES Modules on demand, meaning only the exact file requested by the browser is transformed.
 
-### Q2: What is Hot Module Replacement (HMR)?
+**Q2: What is Hot Module Replacement (HMR)?**
 **Level:** Beginner  
 **Model Answer:** HMR is a dev tool feature that exchanges, adds, or removes modules in a running application without triggering a full page reload. This allows developers to edit component markup, styles, or logic and see immediate updates while preserving the application’s current state (e.g., preserving form inputs or modal visibility).
 
@@ -539,9 +533,7 @@ export default defineConfig({
             title: 'JSX Syntax Rules, Compilation and Fragments',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# JSX Syntax Rules, Compilation and Fragments
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript & HTML basics
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JavaScript & HTML basics
 
 ---
 
@@ -572,7 +564,7 @@ Imagine an international courier shipment:
 | **4. JavaScript Expressions in \`{}\`** | Any valid JS expression can be placed between single curly braces. | Allows dynamic values, conditionals, and array mapping inline. |
 | **5. Automatic String Sanitization** | React escapes strings before rendering them to the DOM. | Automatically prevents Cross-Site Scripting (XSS) attacks! |
 
-### What JSX Compiles to (React 17+ Modern Transform)
+**What JSX Compiles to (React 17+ Modern Transform)**
 
 \`\`\`jsx
 // What you write:
@@ -621,7 +613,7 @@ export function UserBadge({ user }) {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Trying to pass a statement instead of an expression inside \`{}\`
+**Mistake 1: Trying to pass a statement instead of an expression inside \`{}\`**
 \`\`\`jsx
 // ❌ WRONG: 'if' is a statement, not an expression!
 function Bad() {
@@ -634,7 +626,7 @@ function Good() {
 }
 \`\`\`
 
-### Mistake 2: Missing key on a Fragment inside a loop
+**Mistake 2: Missing key on a Fragment inside a loop**
 \`\`\`jsx
 // ❌ Short syntax <> does NOT accept a key attribute:
 // items.map(item => < key={item.id}>...</>); // SyntaxError!
@@ -652,15 +644,15 @@ items.map(item => (
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why do we have to use \`className\` instead of \`class\` in JSX?
+**Q1: Why do we have to use \`className\` instead of \`class\` in JSX?**
 **Level:** Beginner  
 **Model Answer:** JSX is an extension of JavaScript, not HTML. Because \`class\` is a reserved keyword in JavaScript (used for class declarations), JSX adopted the DOM property name \`className\`. Similarly, the \`for\` attribute on \`<label>\` elements is written as \`htmlFor\`.
 
-### Q2: What is a React Fragment and why should you use it?
+**Q2: What is a React Fragment and why should you use it?**
 **Level:** Beginner  
 **Model Answer:** A React Fragment (\`<>...</>\` or \`<React.Fragment>\`) lets you group a list of multiple child elements without rendering an extra wrapping node (like an unnecessary \`<div>\`) in the actual browser DOM tree. This keeps the DOM clean and prevents accidental breakage of CSS Flexbox, Grid, or table structures.
 
-### Q3: How does React protect against Cross-Site Scripting (XSS) attacks in JSX?
+**Q3: How does React protect against Cross-Site Scripting (XSS) attacks in JSX?**
 **Level:** Intermediate  
 **Model Answer:** By default, React automatically escapes all values embedded inside JSX expressions before rendering them to the screen. Everything is converted to a string before being inserted, meaning malicious HTML or \`<script>\` tags are rendered as plain text rather than executed. To intentionally render raw HTML, developers must explicitly use the \`dangerouslySetInnerHTML\` prop.
 
@@ -705,9 +697,7 @@ items.map(item => (
             title: 'Functional Components, Props and the Children Prop',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Functional Components, Props and the Children Prop
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX Syntax & Destructuring
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX Syntax & Destructuring
 
 ---
 
@@ -803,7 +793,7 @@ export function Dashboard() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Mutating props directly inside a component
+**Mistake: Mutating props directly inside a component**
 \`\`\`jsx
 // ❌ WRONG: Violates React's core principle of pure rendering!
 function UserCard(props) {
@@ -822,15 +812,15 @@ function UserCard({ title }) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What are props in React, and can a child component modify them?
+**Q1: What are props in React, and can a child component modify them?**
 **Level:** Beginner  
 **Model Answer:** Props (short for properties) are read-only inputs passed from a parent component down to a child component to configure its behavior and presentation. A child component must **never** modify its props; React enforces a strict unidirectional data flow, ensuring that components behave as pure functions with respect to their inputs.
 
-### Q2: What is the special \`children\` prop and how does it enable composition?
+**Q2: What is the special \`children\` prop and how does it enable composition?**
 **Level:** Beginner  
 **Model Answer:** The \`children\` prop is a built-in prop automatically populated with whatever content is placed between a component’s opening and closing JSX tags (\`<Modal>content here</Modal>\`). It enables the "Containment" composition pattern, allowing general container components (such as Cards, Dialogs, and Layouts) to render arbitrary nested content without needing to know what that content is ahead of time.
 
-### Q3: What is the difference between props and state?
+**Q3: What is the difference between props and state?**
 **Level:** Beginner  
 **Model Answer:** **Props** are external configurations passed *into* a component by its parent, which the receiving component cannot change. **State** is internal data managed *within* the component that can change over time in response to user events, triggering a re-render.
 
@@ -875,9 +865,7 @@ function UserCard({ title }) {
             title: 'Conditional Rendering Patterns in React',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Conditional Rendering Patterns in React
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX & Functional Components
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX & Functional Components
 
 ---
 
@@ -977,7 +965,7 @@ export function OrderStatusBadge({ status }) {
 
 ## 6. Common Mistakes & Gotchas: The Infamous \`0 && <Component />\` Bug!
 
-### The Trap:
+**The Trap:**
 \`\`\`jsx
 // ❌ DANGEROUS: If messages.length is 0, JavaScript evaluates 0 && <Badge />,
 // which evaluates to 0! React renders the number 0 directly onto the screen!
@@ -991,7 +979,7 @@ function MessagesCount({ messages }) {
 // Rendered output in browser when messages is []: <div>0</div> (Ugly visual bug!)
 \`\`\`
 
-### The Fix:
+**The Fix:**
 \`\`\`jsx
 // ✅ FIX Option A: Explicit boolean comparison:
 {messages.length > 0 && <span className="badge">{messages.length}</span>}
@@ -1007,15 +995,15 @@ function MessagesCount({ messages }) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why does \`0 && <Component />\` render the number 0 on the screen in React?
+**Q1: Why does \`0 && <Component />\` render the number 0 on the screen in React?**
 **Level:** Intermediate  
 **Model Answer:** In JavaScript, the logical AND operator (\`&&\`) does not return a boolean; it returns the value of the left operand if it is falsy. When \`messages.length\` is \`0\`, the expression evaluates directly to \`0\`. Because numbers (even 0) are considered valid renderable values in React JSX, React renders the character \`"0"\` onto the DOM. To prevent this, always ensure the left-hand side is a strict boolean (\`count > 0\`).
 
-### Q2: What falsy values does React ignore when rendering JSX?
+**Q2: What falsy values does React ignore when rendering JSX?**
 **Level:** Beginner  
 **Model Answer:** React completely ignores \`false\`, \`null\`, \`undefined\`, and \`""\` (empty strings) when rendering. They produce no output in the DOM. However, the number \`0\` and \`NaN\` are **not** ignored and will be rendered as text.
 
-### Q3: When should you use Early Returns vs Nested Ternaries in React components?
+**Q3: When should you use Early Returns vs Nested Ternaries in React components?**
 **Level:** Intermediate  
 **Model Answer:** Early returns should be used for guard clauses at the beginning of a component (such as loading spinners, network errors, or missing required data), preventing deep nesting. Nested ternaries (\`a ? b : c ? d : e\`) should generally be avoided because they harm readability; multi-condition branch logic is better handled via separate helper functions, switch statements, or object dictionary lookups.
 
@@ -1060,9 +1048,7 @@ function MessagesCount({ messages }) {
             title: 'Rendering Lists and the Critical Role of Key',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# Rendering Lists and the Critical Role of Key
-
-> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Array Methods & JSX
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Array Methods & JSX
 
 ---
 
@@ -1174,18 +1160,18 @@ export function TaskList() {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why does React need the \`key\` prop when rendering lists?
+**Q1: Why does React need the \`key\` prop when rendering lists?**
 **Level:** Beginner  
 **Model Answer:** React uses the \`key\` prop during reconciliation to identify which items in a list have changed, been added, or been removed. Keys give elements a stable identity between renders, allowing React to match children across trees efficiently and determine whether an existing DOM node can be preserved and repositioned or if it must be destroyed and recreated.
 
-### Q2: Under what specific conditions is it acceptable to use array index as a \`key\`?
+**Q2: Under what specific conditions is it acceptable to use array index as a \`key\`?**
 **Level:** Intermediate  
 **Model Answer:** Using array index as a key is acceptable **only** if all three criteria are met:
 1. The list and items are completely static (the list will never be re-ordered, filtered, or sorted).
 2. Items are never added to or deleted from the beginning or middle of the list.
 3. The list items have no internal state (like inputs or active checkboxes) and do not contain uncontrolled child components.
 
-### Q3: How can you use the \`key\` prop to reset a component's state?
+**Q3: How can you use the \`key\` prop to reset a component's state?**
 **Level:** Advanced  
 **Model Answer:** By changing the \`key\` prop on a component instance (e.g. \`<UserProfile key={userId} />\`), React treats the component as an entirely new entity rather than an update to the previous one. React unmounts the old component instance—completely wiping its internal state and running cleanup effects—and mounts a fresh instance with initial state.
 
@@ -1215,3 +1201,4 @@ export function TaskList() {
 ];
 
 module.exports = phase1_part1;
+

@@ -13,9 +13,7 @@ const roadmapOverview = {
           title: 'The Complete 10-Phase React Developer Roadmap (React 18 & 19)',
           isFreePreview: true,
           estimatedMinutes: 25,
-          content: `# The Complete 10-Phase React Developer Roadmap (React 18 & 19)
-
-> **Level:** Beginner to Advanced | **Estimated Total Duration:** ~120 Hours | **Target:** Production Readiness & Interview Machine-Coding Mastery
+          content: `> **Level:** Beginner to Advanced | **Estimated Total Duration:** ~120 Hours | **Target:** Production Readiness & Interview Machine-Coding Mastery
 
 Welcome to the **HttpTechNex React Track**. This curriculum is engineered specifically for software engineers preparing for technical interviews and production-level frontend engineering. Rather than treating React as an isolated set of syntax tricks, this roadmap builds a cohesive mental model: from JavaScript memory mechanics to React Fiber reconciliation, concurrent rendering, and real-world frontend system design.
 
@@ -116,3 +114,4 @@ root.render(
 };
 
 module.exports = roadmapOverview;
+

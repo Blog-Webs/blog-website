@@ -17,9 +17,7 @@ const phase1_part2 = [
             title: 'SyntheticEvent System and Event Handling in React',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# SyntheticEvent System and Event Handling in React
-
-> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX & Functional Components
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** JSX & Functional Components
 
 ---
 
@@ -101,7 +99,7 @@ export function EventDemo() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Invoking the function immediately inside JSX instead of passing reference
+**Mistake 1: Invoking the function immediately inside JSX instead of passing reference**
 \`\`\`jsx
 // ❌ WRONG: Invokes deleteUser() immediately during RENDER, causing infinite re-render loops!
 <button onClick={deleteUser(user.id)}>Delete</button>
@@ -117,15 +115,15 @@ export function EventDemo() {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is a SyntheticEvent in React?
+**Q1: What is a SyntheticEvent in React?**
 **Level:** Beginner  
 **Model Answer:** A SyntheticEvent is a cross-browser wrapper around the browser’s native event object. It adheres to the W3C event specification and normalizes event properties and behaviors across different browsers and operating systems, ensuring consistent event handling regardless of where the application runs.
 
-### Q2: Where does React attach event listeners in the DOM tree?
+**Q2: Where does React attach event listeners in the DOM tree?**
 **Level:** Advanced  
 **Model Answer:** Prior to React 17, React attached event listeners to the global \`document\` node. Since React 17 (and continuing through React 18 & 19), React attaches all delegated event listeners to the **root DOM container node** where your React tree is mounted (e.g. \`document.getElementById('root')\`). This change made it safe to nest multiple React roots or embed React inside non-React host pages without event collisions.
 
-### Q3: What was "Event Pooling" in React, and why was it removed in React 17?
+**Q3: What was "Event Pooling" in React, and why was it removed in React 17?**
 **Level:** Intermediate  
 **Model Answer:** In React 16 and earlier, React reused (pooled) SyntheticEvent objects across different events to minimize garbage collection overhead. Once an event handler executed, the event object’s properties were wiped to \`null\`, meaning accessing \`e.target\` inside an asynchronous callback (\`setTimeout\`) threw an error unless you called \`e.persist()\`. React 17 completely removed event pooling because modern JavaScript engines optimize garbage collection efficiently, eliminating the confusion.
 
@@ -170,9 +168,7 @@ export function EventDemo() {
             title: 'State Management with useState and Automatic Batching',
             isFreePreview: true,
             estimatedMinutes: 30,
-            content: `# State Management with useState and Automatic Batching
-
-> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Functional Components & Closures
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 30 mins | **Prerequisites:** Functional Components & Closures
 
 ---
 
@@ -200,7 +196,7 @@ Imagine placing an order at a drive-thru window:
 const [state, setState] = useState(initialValue);
 \`\`\`
 
-### 1. State is a Snapshot
+**1. State is a Snapshot**
 A component’s render is a photograph of the UI at a specific point in time. Props, event handlers, and state variables are calculated using the state values from **that specific snapshot**.
 
 \`\`\`javascript
@@ -212,14 +208,14 @@ function handleClick() {
 }
 \`\`\`
 
-### 2. Functional State Updates
+**2. Functional State Updates**
 If an update depends on the previous state value, you must pass an updater function:
 
 \`\`\`javascript
 setCount(prevCount => prevCount + 1);
 \`\`\`
 
-### 3. Automatic Batching (React 18 & 19)
+**3. Automatic Batching (React 18 & 19)**
 
 | Environment | React 17 & Earlier | React 18 & 19 |
 | :--- | :--- | :--- |
@@ -286,7 +282,7 @@ export function CounterDemo() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Passing an expensive calculation directly into useState
+**Mistake 1: Passing an expensive calculation directly into useState**
 \`\`\`javascript
 // ❌ WRONG: recalculateHeavyList() executes on EVERY single component re-render!
 const [list, setList] = useState(recalculateHeavyList());
@@ -299,15 +295,15 @@ const [list, setList] = useState(() => recalculateHeavyList());
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the output of three consecutive \`setCount(count + 1)\` calls within the same event handler?
+**Q1: What is the output of three consecutive \`setCount(count + 1)\` calls within the same event handler?**
 **Level:** Beginner  
 **Model Answer:** The count increases by only **1**, not 3. In that render snapshot, the value of \`count\` is fixed (e.g. \`0\`). Each \`setCount(count + 1)\` call requests React to set state to \`0 + 1 = 1\`. Because React batches these requests, the component re-renders once with \`count = 1\`. To increment by 3, you must use functional updates: \`setCount(c => c + 1)\`.
 
-### Q2: What is Automatic Batching in React 18 and 19?
+**Q2: What is Automatic Batching in React 18 and 19?**
 **Level:** Intermediate  
 **Model Answer:** Automatic batching is React's optimization where multiple state updates are grouped into a single re-render pass to prevent unnecessary visual layout calculations. In React 17, batching only occurred inside React synthetic event handlers. In React 18 & 19, automatic batching is universal, applying to asynchronous operations, Promises, \`setTimeout\`, and native event listeners out of the box.
 
-### Q3: When should you use a function as the initial value in \`useState\`?
+**Q3: When should you use a function as the initial value in \`useState\`?**
 **Level:** Intermediate  
 **Model Answer:** You should pass a function (\`useState(() => compute())\`) when the initial state calculation is computationally expensive (such as parsing large JSON files from \`localStorage\` or running complex mathematical algorithms). Passing a function ensures the calculation is executed **lazily only once** during the initial component mount, rather than on every subsequent re-render.
 
@@ -352,9 +348,7 @@ const [list, setList] = useState(() => recalculateHeavyList());
             title: 'Controlled vs Uncontrolled Components in React',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Controlled vs Uncontrolled Components in React
-
-> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** useState Hook & JSX
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** useState Hook & JSX
 
 ---
 
@@ -480,7 +474,7 @@ export function UncontrolledFileInput() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Switching an input from Uncontrolled to Controlled at runtime
+**Mistake: Switching an input from Uncontrolled to Controlled at runtime**
 \`\`\`jsx
 // ❌ WRONG: initial state is undefined, causing React warning:
 // "A component is changing an uncontrolled input to be controlled."
@@ -495,15 +489,15 @@ const [userTextFixed, setUserTextFixed] = useState('');
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What is the primary difference between a controlled and uncontrolled component?
+**Q1: What is the primary difference between a controlled and uncontrolled component?**
 **Level:** Beginner  
 **Model Answer:** In a controlled component, form input data is handled directly by React state (\`value\` and \`onChange\`), making React the single source of truth for the input's current value. In an uncontrolled component, form data is handled directly by the browser DOM itself, and values are queried on demand using a React ref (\`useRef\`) or native form submission.
 
-### Q2: Why is \`<input type="file" />\` always an uncontrolled component in React?
+**Q2: Why is \`<input type="file" />\` always an uncontrolled component in React?**
 **Level:** Intermediate  
 **Model Answer:** Because file inputs are read-only in the browser for security reasons: JavaScript cannot programmatically set the \`value\` attribute of a file input to an arbitrary local file path. Therefore, React cannot control its value via state, making it inherently an uncontrolled component accessed via \`useRef\`.
 
-### Q3: How do you handle multiple input fields in a controlled form without writing separate \`useState\` hooks for each field?
+**Q3: How do you handle multiple input fields in a controlled form without writing separate \`useState\` hooks for each field?**
 **Level:** Intermediate  
 **Model Answer:** By storing form data in a single state object (e.g. \`{ username: '', email: '', password: '' }\`) and attaching a single change handler that uses ES6 computed property names based on the input's \`name\` attribute: \`setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))\`.
 
@@ -548,9 +542,7 @@ const [userTextFixed, setUserTextFixed] = useState('');
             title: 'Lifting State Up and One-Way Data Flow',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Lifting State Up and One-Way Data Flow
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Props & useState
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** Props & useState
 
 ---
 
@@ -647,7 +639,7 @@ export function TemperatureConverter() {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Duplicating state in both child and parent
+**Mistake: Duplicating state in both child and parent**
 \`\`\`jsx
 // ❌ WRONG: Child copies prop into local state; changes in parent will not sync!
 function Child({ count }) {
@@ -665,11 +657,11 @@ function ChildFixed({ count }) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What does "lifting state up" mean in React?
+**Q1: What does "lifting state up" mean in React?**
 **Level:** Beginner  
 **Model Answer:** Lifting state up refers to moving the shared state from individual child components to their closest common ancestor in the component hierarchy. This ensures there is a single source of truth for the shared data, with the parent passing the state down as props and passing state updater callback functions down so children can request changes.
 
-### Q2: What is "Prop Drilling" and how do you solve it?
+**Q2: What is "Prop Drilling" and how do you solve it?**
 **Level:** Intermediate  
 **Model Answer:** Prop drilling is the process of passing props down through multiple layers of intermediate components that do not need the data themselves, merely to reach a deeply nested child component. While acceptable for 2–3 levels, severe prop drilling can be resolved using **Component Composition** (passing elements as \`children\` or slots) or global state solutions like the **React Context API**, **Zustand**, or **Redux**.
 
@@ -714,9 +706,7 @@ function ChildFixed({ count }) {
             title: 'Component Composition vs Inheritance in React',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Component Composition vs Inheritance in React
-
-> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** Functional Components & Props
+            content: `> **Level:** Intermediate | **Estimated Reading Time:** 25 mins | **Prerequisites:** Functional Components & Props
 
 ---
 
@@ -800,7 +790,7 @@ export function ConfirmDeleteDialog({ itemName, onConfirm, onCancel }) {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake: Using inheritance to extend component logic
+**Mistake: Using inheritance to extend component logic**
 \`\`\`javascript
 // ❌ WRONG: Do NOT do this in React!
 // class CustomTable extends BaseTable { ... }
@@ -815,11 +805,11 @@ function CustomTable(props) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: Why does React favor Composition over Inheritance?
+**Q1: Why does React favor Composition over Inheritance?**
 **Level:** Intermediate  
 **Model Answer:** Composition provides greater flexibility, cleaner separation of concerns, and prevents the rigid coupling typical of deep inheritance hierarchies. Props and the \`children\` prop provide all the necessary tools to customize a component's appearance and behavior cleanly. In functional React, inheritance is not even an option since components are plain functions.
 
-### Q2: What is the "Slots" pattern in React composition?
+**Q2: What is the "Slots" pattern in React composition?**
 **Level:** Intermediate  
 **Model Answer:** The slots pattern involves passing complete React elements into designated props (e.g. \`header\`, \`sidebar\`, \`actions\`) rather than just relying on \`children\`. This allows a parent layout component to position arbitrary child subtrees into distinct designated regions without prescribing what those subtrees must contain.
 
@@ -864,9 +854,7 @@ function CustomTable(props) {
             title: 'Modern Styling Approaches: Tailwind CSS, CSS Modules and Inline Styles',
             isFreePreview: true,
             estimatedMinutes: 25,
-            content: `# Modern Styling Approaches: Tailwind CSS, CSS Modules and Inline Styles
-
-> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** CSS Basics & JSX
+            content: `> **Level:** Beginner | **Estimated Reading Time:** 25 mins | **Prerequisites:** CSS Basics & JSX
 
 ---
 
@@ -935,7 +923,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ## 6. Common Mistakes & Gotchas
 
-### Mistake 1: Using kebab-case in inline style objects
+**Mistake 1: Using kebab-case in inline style objects**
 \`\`\`jsx
 // ❌ WRONG: Invalid JavaScript syntax:
 <div style={{ background-color: 'blue', font-size: '14px' }}>Text</div>
@@ -948,11 +936,11 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ## 7. Interview Questions & Model Answers
 
-### Q1: What are CSS Modules and how do they prevent styling conflicts?
+**Q1: What are CSS Modules and how do they prevent styling conflicts?**
 **Level:** Beginner  
 **Model Answer:** CSS Modules are CSS files where class names and animation names are scoped locally by default. During the build process, bundlers like Vite or Webpack automatically transform local class names (like \`.button\`) into globally unique hashed identifiers (such as \`Button_button__x7k9q\`). This eliminates global namespace pollution and accidental style collisions.
 
-### Q2: Why is the React ecosystem shifting toward Tailwind CSS and static styling over runtime CSS-in-JS?
+**Q2: Why is the React ecosystem shifting toward Tailwind CSS and static styling over runtime CSS-in-JS?**
 **Level:** Intermediate  
 **Model Answer:** Runtime CSS-in-JS libraries (such as \`styled-components\` and \`emotion\`) serialize and inject CSS style tags into the document head at runtime on the JavaScript main thread, adding CPU overhead on frequent re-renders. Furthermore, runtime CSS-in-JS is incompatible with React Server Components (RSC) and streaming SSR in React 18/19. Zero-runtime utility frameworks like Tailwind CSS generate pure static CSS at build time, providing superior performance.
 
@@ -997,15 +985,13 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
             title: 'Phase 1 Checkpoint Quiz and Capstone Project: TaskMaster',
             isFreePreview: true,
             estimatedMinutes: 45,
-            content: `# Phase 1 Checkpoint: 10-Question Knowledge Exam & Mini-Project
-
-> **Target:** Master all React Fundamentals before proceeding to Hooks in Depth (Phase 2)
+            content: `> **Target:** Master all React Fundamentals before proceeding to Hooks in Depth (Phase 2)
 
 ---
 
-## Part A: 10 Comprehensive Checkpoint Questions with Explanations
+## 1. Checkpoint Knowledge Examination (10 MCQs)
 
-### Question 1: Declarative Mental Model
+**Question 1: Declarative Mental Model**
 **What does it mean that React is "declarative"?**
 - **A)** Developers must manually bind DOM events to \`window\`.
 - **B)** You describe what the UI should look like for a given state; React handles DOM updates.
@@ -1016,7 +1002,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 2: Reconciliation Complexity
+**Question 2: Reconciliation Complexity**
 **What is the time complexity of React's heuristic diffing algorithm?**
 - **A)** $O(n^3)$
 - **B)** $O(n^2)$
@@ -1027,7 +1013,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 3: Automatic Batching
+**Question 3: Automatic Batching**
 **In React 18 and 19, which of the following will be automatically batched into a single re-render?**
 - **A)** Multiple \`setState\` calls inside \`setTimeout\`
 - **B)** Multiple \`setState\` calls inside a Promise \`.then\`
@@ -1038,7 +1024,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 4: The 0 in Short-Circuit Rendering
+**Question 4: The 0 in Short-Circuit Rendering**
 **What will the following JSX render if \`items\` is an empty array \`[]\`?**
 \`\`\`jsx
 <div>{items.length && <span>Has items</span>}</div>
@@ -1052,7 +1038,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 5: List Keys
+**Question 5: List Keys**
 **Why is using array index as a \`key\` dangerous for dynamic lists?**
 - **A)** It causes React to crash with a SyntaxError.
 - **B)** When items are sorted, added, or deleted, indices change, causing internal input state to attach to the wrong item.
@@ -1063,7 +1049,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 6: Props Immutability
+**Question 6: Props Immutability**
 **What happens if a child component tries to assign \`props.title = 'New Title'\`?**
 - **A)** The parent component re-renders with the new title.
 - **B)** The props object is frozen, throwing a TypeError in strict mode.
@@ -1074,7 +1060,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 7: SyntheticEvents
+**Question 7: SyntheticEvents**
 **What happened to Event Pooling in React 17, 18, and 19?**
 - **A)** It was enabled by default on all mobile devices.
 - **B)** It was completely removed because modern JS engines handle garbage collection efficiently.
@@ -1085,7 +1071,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 8: Controlled Components
+**Question 8: Controlled Components**
 **Which prop combination makes an \`<input>\` element controlled in React?**
 - **A)** \`defaultValue\` and \`ref\`
 - **B)** \`value\` and \`onChange\`
@@ -1096,7 +1082,7 @@ export function StylingShowcase({ dynamicWidth = 75 }) {
 
 ---
 
-### Question 9: Functional State Updates
+**Question 9: Functional State Updates**
 **What will be the final value of \`count\` after clicking the button?**
 \`\`\`jsx
 const [count, setCount] = useState(10);
@@ -1114,7 +1100,7 @@ const handleClick = () => {
 
 ---
 
-### Question 10: Composition
+**Question 10: Composition**
 **Which built-in prop allows container components to render arbitrary nested content?**
 - **A)** \`props.nested\`
 - **B)** \`props.children\`
@@ -1125,12 +1111,12 @@ const handleClick = () => {
 
 ---
 
-## Part B: Capstone Mini-Project Brief: TaskMaster Interactive Hub
+## 2. Capstone Mini-Project Brief & Acceptance Criteria
 
-### Objective
+**Objective**
 Consolidate all Phase 1 competencies by building **TaskMaster**, a production-grade, stateful task management application.
 
-### Project Requirements & Acceptance Criteria
+**Project Requirements & Acceptance Criteria**
 1. **Stateful CRUD Operations:**
    - Add new tasks with title, category (Work, Personal, Study), and priority (High, Medium, Low).
    - Toggle task completion status immutably.
@@ -1158,3 +1144,4 @@ Consolidate all Phase 1 competencies by building **TaskMaster**, a production-gr
 ];
 
 module.exports = phase1_part2;
+
