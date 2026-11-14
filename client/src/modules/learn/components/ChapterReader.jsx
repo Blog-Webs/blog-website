@@ -6,6 +6,7 @@ import GoogleSignInButton from '../../core/components/ui/GoogleSignInButton';
 import BlockNoteRenderer from '../../core/components/ui/BlockNoteRenderer';
 import CodeBlock from '../../core/components/ui/CodeBlock';
 import { Link } from 'react-router-dom';
+import ChapterQuiz from './ChapterQuiz';
 
 const SOURCE_LABEL = {
   geeksforgeeks: 'GeeksforGeeks',
@@ -168,6 +169,9 @@ const ChapterReader = ({ chapterData, subjectName, topicName, locked, onToggleSt
           ))}
         </div>
       )}
+
+      {/* AI Knowledge Check / Chapter Quiz */}
+      <ChapterQuiz chapter={chapter} subjectName={subjectName} />
 
     </article>
   );

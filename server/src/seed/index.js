@@ -7,8 +7,9 @@ const { Subject, Chapter, Blog, User } = require('../models');
 const dsa = require('./content/dsa');
 const java = require('./content/java');
 const aptitude = require('./content/aptitude');
+const react = require('./content/react');
 
-const SUBJECTS = [dsa, java, aptitude];
+const SUBJECTS = [dsa, java, aptitude, react];
 
 const seedSubjectTree = async (subjectData) => {
   const slug = mkSlug(subjectData.subject.name);
