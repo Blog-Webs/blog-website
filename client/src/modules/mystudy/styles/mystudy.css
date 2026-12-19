@@ -221,39 +221,6 @@
   overflow: visible;
 }
 
-.ms-panda-close {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  pointer-events: auto;
-  background: var(--glass-bg);
-  color: var(--text);
-  font-size: 16px;
-  line-height: 26px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-sm);
-}
-
-.ms-greeting:hover .ms-panda-close,
-.ms-panda-close:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .ms-panda-close {
-    opacity: 0.85;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ms-panda-pop {
     transition: opacity 0.3s ease;

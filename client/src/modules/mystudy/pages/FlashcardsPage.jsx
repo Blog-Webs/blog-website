@@ -9,6 +9,7 @@ import {
   RotateCcw,
   RotateCw,
   Search,
+  Shuffle,
   Sparkles,
   Trash2,
   Upload,
@@ -28,6 +29,7 @@ import Button from '../components/ui/Button';
 import SegmentedControl from '../components/ui/SegmentedControl';
 import Sheet from '../components/ui/Sheet';
 import { ProgressRing } from '../components/ui/ProgressRing';
+import { TelegramEmoji } from '../components/ui/TelegramEmoji';
 import { useToast } from '../components/ui/Toast';
 
 const RATINGS = [
@@ -294,9 +296,17 @@ export function FlashcardsPage() {
     showToast({ type: 'success', message: 'Exported flashcards to Markdown!' });
   };
 
-  const startPracticeAhead = () => {
+  const startPracticeAhead = (shuffle = false) => {
     if (!deckCards.length) return;
-    setPracticeQueue(deckCards.map((c) => c.id));
+    const ids = deckCards.map((c) => c.id);
+    if (shuffle) {
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+    }
+    setPracticeQueue(ids);
+    setSessionDone([]);
     setPracticeAhead(true);
     setFlipped(false);
     setMode('review');
@@ -427,13 +437,14 @@ export function FlashcardsPage() {
                   setPracticeAhead(false);
                   setFlipped(false);
                 }}
-                className="px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer transition-colors"
                 style={{
                   background: active ? c.color : 'var(--fill)',
                   color: active ? '#fff' : 'var(--text-secondary)',
                 }}
               >
-                {c.emoji} {c.title.split(' ')[0]} ({count})
+                <TelegramEmoji char={c.emoji} size={15} animated={false} interactive={false} />
+                <span>{c.title.split(' ')[0]} ({count})</span>
               </button>
             );
           })}
@@ -444,13 +455,37 @@ export function FlashcardsPage() {
       {mode === 'review' ? (
         currentCard ? (
           <div className="max-w-2xl mx-auto space-y-5">
-            {/* Session progress bar */}
-            <div className="flex items-center justify-between text-[12px] ms-tabular px-1" style={{ color: 'var(--text-secondary)' }}>
+            {/* Session progress bar + quick Edit & Shuffle actions */}
+            <div className="flex items-center justify-between gap-2 text-[12px] ms-tabular px-1" style={{ color: 'var(--text-secondary)' }}>
               <span>
-                {practiceAhead ? 'Practice Ahead Mode · ' : ''}
+                {practiceAhead ? 'Practice Ahead · ' : ''}
                 {activeQueue.length} remaining · {sessionDone.length} reviewed
               </span>
-              <span>{elapsedSec}s elapsed</span>
+              <div className="flex items-center gap-2">
+                <span>{elapsedSec}s</span>
+                <button
+                  type="button"
+                  onClick={() => openEdit(currentCard)}
+                  title="Edit this flashcard"
+                  aria-label="Edit current flashcard"
+                  className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[var(--fill)] cursor-pointer"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <Pencil size={13} />
+                </button>
+                {deckCards.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => startPracticeAhead(true)}
+                    title="Shuffle deck"
+                    aria-label="Shuffle flashcards"
+                    className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[var(--fill)] cursor-pointer"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    <Shuffle size={13} />
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--fill)' }}>
@@ -494,14 +529,14 @@ export function FlashcardsPage() {
                     </span>
                     {currentCard.courseId && courseMap.get(currentCard.courseId) && (
                       <span
-                        className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full"
                         style={{
                           background: `color-mix(in srgb, ${courseMap.get(currentCard.courseId).color} 14%, transparent)`,
                           color: courseMap.get(currentCard.courseId).color,
                         }}
                       >
-                        {courseMap.get(currentCard.courseId).emoji}{' '}
-                        {courseMap.get(currentCard.courseId).title}
+                        <TelegramEmoji char={courseMap.get(currentCard.courseId).emoji} size={14} animated={false} interactive={false} />
+                        <span>{courseMap.get(currentCard.courseId).title}</span>
                       </span>
                     )}
                   </div>
@@ -532,6 +567,9 @@ export function FlashcardsPage() {
                   </span>
                   <p className="text-[17px] sm:text-[20px] leading-relaxed max-w-lg" style={{ color: 'var(--text)' }}>
                     {currentCard.back}
+                  </p>
+                  <p className="text-[11px] ms-tabular pt-1" style={{ color: 'var(--text-tertiary)' }}>
+                    SM-2 · Rep {currentCard.repetitions || 0} · Interval {currentCard.intervalDays || 0}d · Ease {Number(currentCard.ease || 2.5).toFixed(2)}
                   </p>
                 </div>
               </motion.button>
@@ -611,9 +649,14 @@ export function FlashcardsPage() {
 
             <div className="flex flex-wrap justify-center gap-2 pt-1">
               {deckCards.length > 0 && (
-                <Button variant="secondary" onClick={startPracticeAhead}>
-                  <RotateCw size={15} /> Practice Ahead
-                </Button>
+                <>
+                  <Button variant="secondary" onClick={() => startPracticeAhead(false)}>
+                    <RotateCw size={15} /> Practice Ahead
+                  </Button>
+                  <Button variant="secondary" onClick={() => startPracticeAhead(true)}>
+                    <Shuffle size={15} /> Shuffle
+                  </Button>
+                </>
               )}
               <Button onClick={openCreate}>
                 <Plus size={15} /> Add Flashcard

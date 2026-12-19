@@ -105,6 +105,13 @@ export function MyStudyLayout() {
       data-ms-theme={resolvedAttr}
       data-festival={state?.settings?.christmasTheme !== false ? 'christmas' : undefined}
     >
+      {/* Full-bleed viewport portal target for wallpaper & snowfall (outside any motion transform) */}
+      <div
+        id="ms-wallpaper-root"
+        className="fixed inset-0 pointer-events-none overflow-hidden"
+        style={{ zIndex: 0 }}
+      />
+
       {/* Delicate Christmas fairy lights along top edge */}
       {state?.settings?.christmasTheme !== false && (
         <div className="ms-xmas-lights" aria-hidden="true">
@@ -255,7 +262,7 @@ export function MyStudyLayout() {
       </aside>
 
       {/* ── Main Content Area ─────────────────────────────────────────────── */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="relative z-10 flex-1 min-w-0 flex flex-col">
         {/* Sticky translucent toolbar */}
         <header
           className={`sticky top-0 z-20 px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3 transition-all ${

@@ -9,7 +9,7 @@ import {
   DEFAULT_WEEKLY_GOALS,
 } from './defaults';
 
-const STORAGE_KEY = 'httptechnex_mystudy_v1';
+const STORAGE_KEY = 'httptechnex_mystudy_v2';
 const DB_NAME = 'httptechnex_mystudy_db';
 const DB_STORE = 'state';
 
@@ -114,7 +114,7 @@ export async function loadStudyState(userId = 'local') {
   // 2. Fallback to localStorage
   if (isBrowser()) {
     try {
-      const raw = window.localStorage.getItem(key) || window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(key);
       if (raw) return normalizeState(JSON.parse(raw));
     } catch {
       // Ignore malformed storage

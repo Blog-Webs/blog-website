@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { ProgressRing } from '../ui/ProgressRing';
 import { Button } from '../ui/Button';
@@ -53,12 +54,43 @@ export function PomodoroTimer({ onCompleteSession }) {
         ariaLabel="Timer mode"
       />
 
-      <div className={lowTime ? 'animate-pulse' : ''}>
+      <motion.div
+        animate={
+          lowTime
+            ? {
+                scale: [1, 1.06, 1],
+                filter: [
+                  'drop-shadow(0 0 8px rgba(255,59,48,0.4))',
+                  'drop-shadow(0 0 22px rgba(255,59,48,0.85))',
+                  'drop-shadow(0 0 8px rgba(255,59,48,0.4))',
+                ],
+              }
+            : running
+              ? {
+                  scale: [1, 1.03, 1],
+                  filter: [
+                    `drop-shadow(0 0 6px color-mix(in srgb, ${activeMode.color} 30%, transparent))`,
+                    `drop-shadow(0 0 18px color-mix(in srgb, ${activeMode.color} 60%, transparent))`,
+                    `drop-shadow(0 0 6px color-mix(in srgb, ${activeMode.color} 30%, transparent))`,
+                  ],
+                }
+              : {
+                  scale: [1, 1.018, 1],
+                  filter: `drop-shadow(0 0 10px color-mix(in srgb, ${activeMode.color} 22%, transparent))`,
+                }
+        }
+        transition={{
+          repeat: Infinity,
+          duration: lowTime ? 0.9 : running ? 2.2 : 3.6,
+          ease: 'easeInOut',
+        }}
+        className="rounded-full"
+      >
         <ProgressRing
           progress={pct}
           size={136}
           strokeWidth={10}
-          color={activeMode.color}
+          color={lowTime ? 'var(--red)' : activeMode.color}
         >
           <div>
             <div className="text-[28px] font-bold ms-tabular leading-none" style={{ color: 'var(--text)' }}>
@@ -69,7 +101,7 @@ export function PomodoroTimer({ onCompleteSession }) {
             </div>
           </div>
         </ProgressRing>
-      </div>
+      </motion.div>
 
       <div className="flex items-center gap-2">
         <Button

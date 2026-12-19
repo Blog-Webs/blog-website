@@ -6,7 +6,7 @@
 import { DEFAULT_TIMEZONE, getLocalDateKey } from './dateUtils.js';
 
 export const WALLPAPER_EPOCH_UTC_MS = Date.UTC(2024, 0, 1); // 2024-01-01
-export const WALLPAPER_CACHE_PREFIX = 'mystudy_wallpaper_v1_';
+export const WALLPAPER_CACHE_PREFIX = 'mystudy_wallpaper_v2_';
 
 export const WALLPAPER_CATEGORIES = [
   { id: 'mixed', label: 'Mixed' },

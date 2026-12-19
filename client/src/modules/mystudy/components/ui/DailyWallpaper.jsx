@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ExternalLink, Heart, RefreshCw } from 'lucide-react';
 import {
   LocalProvider,
@@ -90,7 +91,7 @@ export function DailyWallpaper({
     resolveDailyWallpaper({
       dateKey,
       category,
-      skipOffset,
+      skipOffset: skipOffset + 1,
       provider: PROVIDER_MAP[providerId] || UnsplashProvider,
       fallbackProvider: LocalProvider,
       width,
@@ -167,58 +168,65 @@ export function DailyWallpaper({
 
   const bgFallback = wallpaper.gradient || wallpaper.avgColor || '#101828';
   const showPhoto = Boolean(loadedUrl && loadedUrl === wallpaper.url);
+  const portalTarget =
+    typeof document !== 'undefined'
+      ? document.getElementById('ms-wallpaper-root') || document.body
+      : null;
 
-  return (
-    <>
-      {/* Decorative full-bleed background layer */}
+  const wallpaperLayer = (
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 w-screen h-[100dvh] pointer-events-none overflow-hidden"
+      style={{ zIndex: 0 }}
+    >
+      {/* Instant dominant-color / procedural gradient placeholder */}
       <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none overflow-hidden"
-        style={{ zIndex: 0 }}
-      >
-        {/* Instant dominant-color / procedural gradient placeholder */}
-        <div
-          className="absolute inset-[-12px]"
+        className="absolute inset-[-16px]"
+        style={{
+          background: bgFallback,
+          transform: reducedMotion ? 'none' : `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.04)`,
+          transition: reducedMotion ? 'none' : 'transform 260ms ease-out, background 800ms ease',
+          filter: blur > 0 ? `blur(${blur}px)` : undefined,
+        }}
+      />
+
+      {/* Remote photo with smooth crossfade */}
+      {wallpaper.url && (
+        <img
+          src={wallpaper.url}
+          alt=""
+          decoding="async"
+          loading="eager"
+          className="absolute inset-[-16px] w-[calc(100%+32px)] h-[calc(100%+32px)] object-cover"
           style={{
-            background: bgFallback,
-            transform: reducedMotion ? 'none' : `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.03)`,
-            transition: reducedMotion ? 'none' : 'transform 260ms ease-out, background 800ms ease',
+            opacity: showPhoto ? 1 : 0,
+            transform: reducedMotion ? 'none' : `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.04)`,
+            transition: reducedMotion
+              ? 'none'
+              : 'opacity 800ms ease, transform 260ms ease-out',
             filter: blur > 0 ? `blur(${blur}px)` : undefined,
           }}
         />
+      )}
 
-        {/* Remote photo with smooth crossfade */}
-        {wallpaper.url && (
-          <img
-            src={wallpaper.url}
-            alt=""
-            decoding="async"
-            loading="eager"
-            className="absolute inset-[-12px] w-[calc(100%+24px)] h-[calc(100%+24px)] object-cover"
-            style={{
-              opacity: showPhoto ? 1 : 0,
-              transform: reducedMotion ? 'none' : `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.03)`,
-              transition: reducedMotion
-                ? 'none'
-                : 'opacity 800ms ease, transform 260ms ease-out',
-              filter: blur > 0 ? `blur(${blur}px)` : undefined,
-            }}
-          />
-        )}
+      {/* Adaptive top/bottom dark scrim for >=4.5:1 contrast */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(180deg, rgba(0,0,0,${Math.min(0.82, dim + 0.14)}) 0%, rgba(0,0,0,${dim * 0.72}) 45%, rgba(0,0,0,${Math.min(0.86, dim + 0.18)}) 100%)`,
+        }}
+      />
+    </div>
+  );
 
-        {/* Adaptive top/bottom dark scrim for >=4.5:1 contrast */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(180deg, rgba(0,0,0,${Math.min(0.82, dim + 0.14)}) 0%, rgba(0,0,0,${dim * 0.72}) 45%, rgba(0,0,0,${Math.min(0.86, dim + 0.18)}) 100%)`,
-          }}
-        />
-      </div>
+  return (
+    <>
+      {portalTarget ? createPortal(wallpaperLayer, portalTarget) : wallpaperLayer}
 
-      {/* Bottom-left attribution & quick wallpaper actions */}
+      {/* Bottom-left attribution & quick wallpaper actions (in normal flow at dashboard bottom) */}
       {showControls && (
         <div
-          className="fixed bottom-4 left-4 hidden lg:flex items-center gap-2 z-20"
+          className="flex items-center justify-center gap-2 pt-2 pb-4"
           style={{ fontSize: '12px' }}
         >
           <span

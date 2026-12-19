@@ -70,15 +70,22 @@ export function StudyNotesEditor({
     if (initializedRef.current) return;
     initializedRef.current = true;
     if ((!initialBlocks || initialBlocks.length === 0) && initialMarkdown) {
-      editor
-        .tryParseMarkdownToBlocks(initialMarkdown)
-        .then((blocks) => {
-          if (blocks?.length) {
+      let cancelled = false;
+      (async () => {
+        try {
+          const blocks = await Promise.resolve(editor.tryParseMarkdownToBlocks(initialMarkdown));
+          if (!cancelled && Array.isArray(blocks) && blocks.length > 0) {
             editor.replaceBlocks(editor.document, blocks);
           }
-        })
-        .catch(() => {});
+        } catch {
+          // Ignore markdown parse failures on malformed drafts
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
     }
+    return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docKey]);
 
@@ -106,7 +113,7 @@ export function StudyNotesEditor({
     saveTimerRef.current = setTimeout(async () => {
       try {
         const blocks = editor.document;
-        const markdown = await editor.blocksToMarkdownLossy(blocks);
+        const markdown = await Promise.resolve(editor.blocksToMarkdownLossy(blocks));
         onSave?.({ blocks, markdown });
         setSavedLabel('Saved');
       } catch {
@@ -123,7 +130,7 @@ export function StudyNotesEditor({
 
   const handleExportMarkdown = async () => {
     try {
-      const md = await editor.blocksToMarkdownLossy(editor.document);
+      const md = await Promise.resolve(editor.blocksToMarkdownLossy(editor.document));
       const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

@@ -164,9 +164,7 @@ export function TodayDashboard() {
       <DailyWallpaper
         settings={wpSettings}
         onWallpaperResolved={handleWallpaperResolved}
-        onSkip={handleSkipWallpaper}
-        onToggleFavourite={handleToggleFavWallpaper}
-        isFavourite={isWpFav}
+        showControls={false}
       />
 
       <AmbientSnowfall
@@ -413,19 +411,37 @@ export function TodayDashboard() {
                   </span>
                   <div className="w-full flex-1 flex items-end justify-center">
                     <motion.div
-                      initial={{ scaleY: 0 }}
-                      animate={{ scaleY: 1 }}
-                      transition={{ duration: 0.55, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                      initial={{ scaleY: 0, opacity: 0.6 }}
+                      animate={
+                        day.minutes > 0
+                          ? { scaleY: 1, opacity: [0.85, 1, 0.85] }
+                          : { scaleY: 1, opacity: 1 }
+                      }
+                      whileHover={{ scaleX: 1.15, filter: 'brightness(1.15)' }}
+                      transition={{
+                        scaleY: { duration: 0.75, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] },
+                        opacity: {
+                          repeat: day.minutes > 0 ? Infinity : 0,
+                          duration: 2.6 + idx * 0.25,
+                          ease: 'easeInOut',
+                        },
+                      }}
                       style={{
                         height: `${heightPct}%`,
                         transformOrigin: 'bottom',
                         background: isToday
                           ? 'linear-gradient(180deg, var(--blue), var(--indigo))'
                           : day.minutes >= state.settings.streakThresholdMinutes
-                            ? 'var(--green)'
+                            ? 'linear-gradient(180deg, var(--green), color-mix(in srgb, var(--green) 70%, #065f46))'
                             : 'var(--fill-strong)',
+                        boxShadow:
+                          day.minutes > 0
+                            ? isToday
+                              ? '0 0 14px color-mix(in srgb, var(--blue) 45%, transparent)'
+                              : '0 0 12px color-mix(in srgb, var(--green) 35%, transparent)'
+                            : 'none',
                       }}
-                      className="w-full max-w-[34px] rounded-full"
+                      className="w-full max-w-[34px] rounded-full cursor-pointer"
                     />
                   </div>
                   <span
@@ -578,6 +594,74 @@ export function TodayDashboard() {
           onShowAnother={() => setQuoteOffset((o) => o + 1)}
           overWallpaper={wpSettings.enabled}
         />
+
+        {/* ── Wallpaper Attribution (strictly at dashboard bottom) ────────── */}
+        {wpSettings.enabled && activeWallpaper && (
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-4 text-[12px]">
+            <span
+              className="ms-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+              style={{ color: 'rgba(255,255,255,0.88)' }}
+            >
+              {activeWallpaper.provider === 'unsplash' && activeWallpaper.photographer ? (
+                <>
+                  <span>Photo by</span>
+                  <a
+                    href={activeWallpaper.photographerUrl || activeWallpaper.photoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 font-medium hover:text-white"
+                  >
+                    {activeWallpaper.photographer}
+                  </a>
+                  <span>on</span>
+                  <a
+                    href={activeWallpaper.photoUrl || 'https://unsplash.com'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 font-medium hover:text-white"
+                  >
+                    Unsplash
+                  </a>
+                </>
+              ) : activeWallpaper.provider === 'pexels' && activeWallpaper.photographer ? (
+                <>
+                  <span>Photo by</span>
+                  <a
+                    href={activeWallpaper.photographerUrl || activeWallpaper.photoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 font-medium hover:text-white"
+                  >
+                    {activeWallpaper.photographer}
+                  </a>
+                  <span>on Pexels</span>
+                </>
+              ) : (
+                <span>{activeWallpaper.title || 'Ambient Horizon'}</span>
+              )}
+            </span>
+            <button
+              type="button"
+              onClick={handleSkipWallpaper}
+              title="Skip today's wallpaper"
+              aria-label="Skip today's wallpaper"
+              className="ms-glass px-2.5 py-1.5 rounded-full cursor-pointer hover:scale-105 transition-transform"
+              style={{ color: 'rgba(255,255,255,0.88)' }}
+            >
+              ↻ Skip
+            </button>
+            <button
+              type="button"
+              onClick={() => handleToggleFavWallpaper(activeWallpaper)}
+              title={isWpFav ? 'Remove from favourite wallpapers' : 'Favourite this wallpaper'}
+              aria-label={isWpFav ? 'Remove from favourite wallpapers' : 'Favourite this wallpaper'}
+              className="ms-glass px-2.5 py-1.5 rounded-full cursor-pointer hover:scale-105 transition-transform"
+              style={{ color: isWpFav ? '#ff375f' : 'rgba(255,255,255,0.88)' }}
+            >
+              {isWpFav ? '♥ Saved' : '♡ Save'}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

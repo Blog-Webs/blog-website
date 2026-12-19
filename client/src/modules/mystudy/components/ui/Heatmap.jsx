@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { addDays, formatShortDate, getLocalDateKey, DEFAULT_TIMEZONE } from '../../data/dateUtils';
 
 const LEVEL_STYLES = [
@@ -47,8 +48,8 @@ export function Heatmap({
         <div className="inline-flex gap-[4px] min-w-max">
           {grid.map((col, wIdx) => (
             <div key={wIdx} className="flex flex-col gap-[4px]">
-              {col.map((cell) => (
-                <button
+              {col.map((cell, dIdx) => (
+                <motion.button
                   key={cell.date}
                   type="button"
                   onMouseEnter={() => setHovered(cell)}
@@ -57,8 +58,27 @@ export function Heatmap({
                   onBlur={() => setHovered(null)}
                   onClick={() => onSelectDay?.(cell.date)}
                   aria-label={`${formatShortDate(cell.date)}: ${cell.mins} minutes`}
-                  className="w-[12px] h-[12px] rounded-[3px] cursor-pointer transition-transform hover:scale-125"
-                  style={LEVEL_STYLES[cell.level]}
+                  initial={{ scale: 0.4, opacity: 0 }}
+                  animate={{
+                    scale: 1,
+                    opacity: cell.level > 0 ? [LEVEL_STYLES[cell.level].opacity * 0.85, LEVEL_STYLES[cell.level].opacity, LEVEL_STYLES[cell.level].opacity * 0.85] : 1,
+                  }}
+                  whileHover={{ scale: 1.35 }}
+                  transition={{
+                    scale: { duration: 0.3, delay: Math.min(0.6, (wIdx + dIdx) * 0.014) },
+                    opacity:
+                      cell.level > 0
+                        ? { repeat: Infinity, duration: 2.8, delay: dIdx * 0.18, ease: 'easeInOut' }
+                        : { duration: 0.25, delay: Math.min(0.6, (wIdx + dIdx) * 0.014) },
+                  }}
+                  className="w-[12px] h-[12px] rounded-[3px] cursor-pointer"
+                  style={{
+                    background: LEVEL_STYLES[cell.level].background,
+                    boxShadow:
+                      cell.level >= 2
+                        ? '0 0 6px color-mix(in srgb, var(--green) 45%, transparent)'
+                        : 'none',
+                  }}
                 />
               ))}
             </div>

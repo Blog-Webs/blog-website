@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Ultra-light, very slow ambient snowfall layer for /mystudy.
@@ -101,14 +102,21 @@ export function AmbientSnowfall({ enabled = true, overWallpaper = true }) {
 
   if (!enabled) return null;
 
-  return (
+  const canvasEl = (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none"
+      className="fixed inset-0 w-screen h-[100dvh] pointer-events-none"
       style={{ zIndex: 1 }}
     />
   );
+
+  const portalTarget =
+    typeof document !== 'undefined'
+      ? document.getElementById('ms-wallpaper-root') || null
+      : null;
+
+  return portalTarget ? createPortal(canvasEl, portalTarget) : canvasEl;
 }
 
 export default AmbientSnowfall;
