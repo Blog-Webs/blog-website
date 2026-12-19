@@ -2,7 +2,12 @@
 // Primary backend recommendation: Supabase (Postgres + Auth + RLS) for relational sync.
 // Includes full IndexedDB + localStorage offline fallback & JSON backup export/import.
 
-import { createInitialData, DEFAULT_SETTINGS } from './defaults';
+import {
+  createInitialData,
+  DEFAULT_PUBLIC_SHOWCASE,
+  DEFAULT_SETTINGS,
+  DEFAULT_WEEKLY_GOALS,
+} from './defaults';
 
 const STORAGE_KEY = 'httptechnex_mystudy_v1';
 const DB_NAME = 'httptechnex_mystudy_db';
@@ -69,7 +74,7 @@ export function normalizeState(raw) {
   const base = createInitialData();
   if (!raw || typeof raw !== 'object') return base;
   return {
-    version: 1,
+    version: 2,
     courses: Array.isArray(raw.courses) ? raw.courses : base.courses,
     topics: Array.isArray(raw.topics) ? raw.topics : base.topics,
     playlists: Array.isArray(raw.playlists) ? raw.playlists : [],
@@ -78,6 +83,25 @@ export function normalizeState(raw) {
     reminders: Array.isArray(raw.reminders) ? raw.reminders : [],
     settings: { ...DEFAULT_SETTINGS, ...(raw.settings || {}) },
     lastWatchedTopicId: raw.lastWatchedTopicId || null,
+    // v2 collections
+    videoNotes: Array.isArray(raw.videoNotes) ? raw.videoNotes : [],
+    doubts: Array.isArray(raw.doubts) ? raw.doubts : [],
+    flashcards: Array.isArray(raw.flashcards) ? raw.flashcards : base.flashcards,
+    reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
+    weeklyGoals: { ...DEFAULT_WEEKLY_GOALS, ...(raw.weeklyGoals || {}) },
+    manualFreezeDays: Array.isArray(raw.manualFreezeDays) ? raw.manualFreezeDays : [],
+    dailyIntentions: raw.dailyIntentions && typeof raw.dailyIntentions === 'object' ? raw.dailyIntentions : {},
+    dailyReflections: raw.dailyReflections && typeof raw.dailyReflections === 'object' ? raw.dailyReflections : {},
+    snippets: Array.isArray(raw.snippets) ? raw.snippets : base.snippets,
+    resources: Array.isArray(raw.resources) ? raw.resources : base.resources,
+    projects: Array.isArray(raw.projects) ? raw.projects : base.projects,
+    countdowns: Array.isArray(raw.countdowns) ? raw.countdowns : [],
+    badgeUnlockDates:
+      raw.badgeUnlockDates && typeof raw.badgeUnlockDates === 'object'
+        ? raw.badgeUnlockDates
+        : {},
+    captures: Array.isArray(raw.captures) ? raw.captures : [],
+    publicShowcase: { ...DEFAULT_PUBLIC_SHOWCASE, ...(raw.publicShowcase || {}) },
   };
 }
 

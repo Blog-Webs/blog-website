@@ -7,6 +7,13 @@ import {
 } from '../data/repository';
 import { computeStudyStats, getLocalDateKey } from '../data/dateUtils';
 import { createInitialData } from '../data/defaults';
+import {
+  computeEnhancedStreak,
+  computeLevelFromActivity,
+  computeWeeklyGoalProgress,
+  evaluateBadges,
+} from '../data/goals';
+import { getDueCards, scheduleSM2 } from '../data/srs';
 
 const MyStudyContext = createContext(null);
 
@@ -55,16 +62,59 @@ export function MyStudyProvider({ children }) {
     };
   }, []);
 
-  // Derived study stats (streak, heatmap, totals)
+  // Derived study stats (streak with freeze/rest days, heatmap, weekly goals, due flashcards, badges)
   const stats = useMemo(() => {
     if (!state) return null;
-    return computeStudyStats({
+    const base = computeStudyStats({
       sessions: state.studySessions,
       topics: state.topics,
       thresholdMinutes: state.settings.streakThresholdMinutes,
       timeZone: state.settings.timezone,
     });
+    const enhanced = computeEnhancedStreak({
+      sessions: state.studySessions,
+      thresholdMinutes: state.settings.streakThresholdMinutes,
+      timeZone: state.settings.timezone,
+      freezeEnabled: state.settings.freezeEnabled ?? true,
+      freezesPerWeek: state.settings.freezesPerWeek ?? 1,
+      restWeekdays: state.settings.restWeekdays || [0],
+      manualFreezeDays: state.manualFreezeDays || [],
+    });
+    const merged = {
+      ...base,
+      currentStreak: enhanced.currentStreak,
+      longestStreak: Math.max(base.longestStreak, enhanced.currentStreak),
+      freezeUsedDays: enhanced.freezeUsedDays,
+      freezeAppliedRecently: enhanced.freezeAppliedRecently,
+    };
+    const weekly = computeWeeklyGoalProgress({
+      sessions: state.studySessions,
+      topics: state.topics,
+      reviews: state.reviews || [],
+      goals: state.weeklyGoals,
+      timeZone: state.settings.timezone,
+    });
+    const dueCardsCount = getDueCards(state.flashcards || []).length;
+    const badges = evaluateBadges(state, merged);
+    const levelInfo = computeLevelFromActivity(badges, merged, (state.reviews || []).length);
+    return { ...merged, weekly, dueCardsCount, badges, levelInfo };
   }, [state]);
+
+  // Persist first-seen unlock timestamps for newly earned badges
+  useEffect(() => {
+    if (!hydrated || !state || !stats?.badges) return;
+    const currentMap = state.badgeUnlockDates || {};
+    const missing = stats.badges.filter((b) => b.unlocked && !currentMap[b.id]);
+    if (missing.length === 0) return;
+
+    const nowIso = new Date().toISOString();
+    const patch = {};
+    for (const b of missing) patch[b.id] = nowIso;
+    updateState((prev) => ({
+      ...prev,
+      badgeUnlockDates: { ...(prev.badgeUnlockDates || {}), ...patch },
+    }));
+  }, [hydrated, state, stats, updateState]);
 
   // ── Courses CRUD ──────────────────────────────────────────────────────────
   const addCourse = useCallback(
@@ -95,11 +145,33 @@ export function MyStudyProvider({ children }) {
 
   const deleteCourse = useCallback(
     (id) => {
+      let snapshot = null;
+      updateState((prev) => {
+        snapshot = {
+          course: prev.courses.find((c) => c.id === id) || null,
+          topics: prev.topics.filter((t) => t.courseId === id),
+          playlists: prev.playlists.filter((p) => p.courseId === id),
+        };
+        return {
+          ...prev,
+          courses: prev.courses.filter((c) => c.id !== id),
+          topics: prev.topics.filter((t) => t.courseId !== id),
+          playlists: prev.playlists.filter((p) => p.courseId !== id),
+        };
+      });
+      return snapshot;
+    },
+    [updateState]
+  );
+
+  const restoreCourse = useCallback(
+    (snapshot) => {
+      if (!snapshot?.course) return;
       updateState((prev) => ({
         ...prev,
-        courses: prev.courses.filter((c) => c.id !== id),
-        topics: prev.topics.filter((t) => t.courseId !== id),
-        playlists: prev.playlists.filter((p) => p.courseId !== id),
+        courses: [...prev.courses, snapshot.course],
+        topics: [...prev.topics, ...(snapshot.topics || [])],
+        playlists: [...prev.playlists, ...(snapshot.playlists || [])],
       }));
     },
     [updateState]
@@ -388,6 +460,386 @@ export function MyStudyProvider({ children }) {
     [updateState]
   );
 
+  // ── v2 Helpers: Video Notes, Doubts, Flashcards, Goals, Tools ─────────────
+  const addVideoNote = useCallback(
+    ({ topicId, videoId, seconds, text }) => {
+      const created = {
+        id: generateId('vn'),
+        topicId,
+        videoId: videoId || '',
+        seconds: Math.max(0, Math.floor(seconds || 0)),
+        text: text.trim(),
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, videoNotes: [...(prev.videoNotes || []), created] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const deleteVideoNote = useCallback(
+    (id) => {
+      updateState((prev) => ({
+        ...prev,
+        videoNotes: (prev.videoNotes || []).filter((n) => n.id !== id),
+      }));
+    },
+    [updateState]
+  );
+
+  const addDoubt = useCallback(
+    ({ courseId, topicId, videoId, seconds, text }) => {
+      const created = {
+        id: generateId('doubt'),
+        courseId,
+        topicId,
+        videoId: videoId || '',
+        seconds: Math.max(0, Math.floor(seconds || 0)),
+        text: text.trim(),
+        resolved: false,
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, doubts: [created, ...(prev.doubts || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const toggleDoubtResolved = useCallback(
+    (id) => {
+      updateState((prev) => ({
+        ...prev,
+        doubts: (prev.doubts || []).map((d) =>
+          d.id === id ? { ...d, resolved: !d.resolved } : d
+        ),
+      }));
+    },
+    [updateState]
+  );
+
+  const deleteDoubt = useCallback(
+    (id) => {
+      updateState((prev) => ({
+        ...prev,
+        doubts: (prev.doubts || []).filter((d) => d.id !== id),
+      }));
+    },
+    [updateState]
+  );
+
+  const addFlashcard = useCallback(
+    ({ front, back, courseId = '', topicId = '', tags = [] }) => {
+      const now = new Date().toISOString();
+      const created = {
+        id: generateId('fc'),
+        front: front.trim(),
+        back: back.trim(),
+        courseId,
+        topicId,
+        tags: Array.isArray(tags) ? tags : [],
+        ease: 2.5,
+        intervalDays: 0,
+        repetitions: 0,
+        dueAt: now,
+        createdAt: now,
+      };
+      updateState((prev) => ({ ...prev, flashcards: [created, ...(prev.flashcards || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const updateFlashcard = useCallback(
+    (id, patch) => {
+      updateState((prev) => ({
+        ...prev,
+        flashcards: (prev.flashcards || []).map((c) =>
+          c.id === id ? { ...c, ...patch } : c
+        ),
+      }));
+    },
+    [updateState]
+  );
+
+  const deleteFlashcard = useCallback(
+    (id) => {
+      let deletedSnapshot = null;
+      updateState((prev) => {
+        deletedSnapshot = (prev.flashcards || []).find((c) => c.id === id) || null;
+        return {
+          ...prev,
+          flashcards: (prev.flashcards || []).filter((c) => c.id !== id),
+        };
+      });
+      return deletedSnapshot;
+    },
+    [updateState]
+  );
+
+  const restoreFlashcard = useCallback(
+    (card) => {
+      if (!card) return;
+      updateState((prev) => ({
+        ...prev,
+        flashcards: [card, ...(prev.flashcards || [])],
+      }));
+    },
+    [updateState]
+  );
+
+  const resetFlashcardSchedule = useCallback(
+    (id) => {
+      const now = new Date().toISOString();
+      updateState((prev) => ({
+        ...prev,
+        flashcards: (prev.flashcards || []).map((c) =>
+          c.id === id
+            ? { ...c, ease: 2.5, intervalDays: 0, repetitions: 0, dueAt: now }
+            : c
+        ),
+      }));
+    },
+    [updateState]
+  );
+
+  const reviewFlashcard = useCallback(
+    (cardId, rating) => {
+      updateState((prev) => {
+        const now = new Date();
+        const dateKey = getLocalDateKey(now, prev.settings.timezone);
+        const nextCards = (prev.flashcards || []).map((c) => {
+          if (c.id !== cardId) return c;
+          return { ...c, ...scheduleSM2(c, rating, now) };
+        });
+        const review = {
+          id: generateId('rev'),
+          cardId,
+          rating,
+          date: dateKey,
+          reviewedAt: now.toISOString(),
+        };
+        return {
+          ...prev,
+          flashcards: nextCards,
+          reviews: [...(prev.reviews || []), review],
+          studySessions: [
+            ...prev.studySessions,
+            {
+              id: generateId('sess'),
+              date: dateKey,
+              minutes: 1,
+              topicId: null,
+              kind: 'review',
+              createdAt: now.toISOString(),
+            },
+          ],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const updateWeeklyGoals = useCallback(
+    (patch) => {
+      updateState((prev) => ({
+        ...prev,
+        weeklyGoals: { ...(prev.weeklyGoals || {}), ...patch },
+      }));
+    },
+    [updateState]
+  );
+
+  const setDailyIntention = useCallback(
+    (dateKey, text) => {
+      updateState((prev) => ({
+        ...prev,
+        dailyIntentions: { ...(prev.dailyIntentions || {}), [dateKey]: text },
+      }));
+    },
+    [updateState]
+  );
+
+  const setDailyReflection = useCallback(
+    (dateKey, { text, mood }) => {
+      updateState((prev) => ({
+        ...prev,
+        dailyReflections: {
+          ...(prev.dailyReflections || {}),
+          [dateKey]: { text, mood, updatedAt: new Date().toISOString() },
+        },
+      }));
+    },
+    [updateState]
+  );
+
+  const addSnippet = useCallback(
+    (snippet) => {
+      const created = {
+        id: generateId('snip'),
+        title: snippet.title.trim(),
+        language: snippet.language || 'javascript',
+        code: snippet.code,
+        tags: snippet.tags || [],
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, snippets: [created, ...(prev.snippets || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const deleteSnippet = useCallback(
+    (id) => {
+      updateState((prev) => ({ ...prev, snippets: (prev.snippets || []).filter((s) => s.id !== id) }));
+    },
+    [updateState]
+  );
+
+  const addResource = useCallback(
+    (res) => {
+      const created = {
+        id: generateId('res'),
+        courseId: res.courseId || '',
+        title: res.title.trim(),
+        url: res.url.trim(),
+        tags: res.tags || [],
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, resources: [created, ...(prev.resources || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const deleteResource = useCallback(
+    (id) => {
+      updateState((prev) => ({ ...prev, resources: (prev.resources || []).filter((r) => r.id !== id) }));
+    },
+    [updateState]
+  );
+
+  const addProject = useCallback(
+    (proj) => {
+      const created = {
+        id: generateId('proj'),
+        courseId: proj.courseId || '',
+        title: proj.title.trim(),
+        status: proj.status || 'todo',
+        githubUrl: proj.githubUrl || '',
+        notes: proj.notes || '',
+        checklist: proj.checklist || [],
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, projects: [created, ...(prev.projects || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const updateProject = useCallback(
+    (id, patch) => {
+      updateState((prev) => ({
+        ...prev,
+        projects: (prev.projects || []).map((p) => (p.id === id ? { ...p, ...patch } : p)),
+      }));
+    },
+    [updateState]
+  );
+
+  const deleteProject = useCallback(
+    (id) => {
+      updateState((prev) => ({ ...prev, projects: (prev.projects || []).filter((p) => p.id !== id) }));
+    },
+    [updateState]
+  );
+
+  const addCountdown = useCallback(
+    (cd) => {
+      const created = {
+        id: generateId('cd'),
+        title: cd.title.trim(),
+        date: cd.date,
+        courseId: cd.courseId || '',
+        note: (cd.note || '').trim(),
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, countdowns: [...(prev.countdowns || []), created] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const updateCountdown = useCallback(
+    (id, patch) => {
+      updateState((prev) => ({
+        ...prev,
+        countdowns: (prev.countdowns || []).map((c) =>
+          c.id === id ? { ...c, ...patch } : c
+        ),
+      }));
+    },
+    [updateState]
+  );
+
+  const deleteCountdown = useCallback(
+    (id) => {
+      let deletedSnapshot = null;
+      updateState((prev) => {
+        deletedSnapshot = (prev.countdowns || []).find((c) => c.id === id) || null;
+        return {
+          ...prev,
+          countdowns: (prev.countdowns || []).filter((c) => c.id !== id),
+        };
+      });
+      return deletedSnapshot;
+    },
+    [updateState]
+  );
+
+  const restoreCountdown = useCallback(
+    (cd) => {
+      if (!cd) return;
+      updateState((prev) => ({
+        ...prev,
+        countdowns: [...(prev.countdowns || []), cd],
+      }));
+    },
+    [updateState]
+  );
+
+  const addCapture = useCallback(
+    (cap) => {
+      const created = {
+        id: generateId('cap'),
+        kind: cap.kind || 'note',
+        content: cap.content.trim(),
+        url: cap.url || '',
+        done: false,
+        createdAt: new Date().toISOString(),
+      };
+      updateState((prev) => ({ ...prev, captures: [created, ...(prev.captures || [])] }));
+      return created;
+    },
+    [updateState]
+  );
+
+  const deleteCapture = useCallback(
+    (id) => {
+      updateState((prev) => ({ ...prev, captures: (prev.captures || []).filter((c) => c.id !== id) }));
+    },
+    [updateState]
+  );
+
+  const updatePublicShowcase = useCallback(
+    (patch) => {
+      updateState((prev) => ({
+        ...prev,
+        publicShowcase: { ...(prev.publicShowcase || {}), ...patch },
+      }));
+    },
+    [updateState]
+  );
+
   const replaceAllState = useCallback(
     async (nextState) => {
       setState(nextState);
@@ -411,6 +863,7 @@ export function MyStudyProvider({ children }) {
     addCourse,
     updateCourse,
     deleteCourse,
+    restoreCourse,
     addTopic,
     updateTopic,
     deleteTopic,
@@ -426,6 +879,34 @@ export function MyStudyProvider({ children }) {
     updateReminder,
     deleteReminder,
     updateSettings,
+    addVideoNote,
+    deleteVideoNote,
+    addDoubt,
+    toggleDoubtResolved,
+    deleteDoubt,
+    addFlashcard,
+    updateFlashcard,
+    deleteFlashcard,
+    restoreFlashcard,
+    resetFlashcardSchedule,
+    reviewFlashcard,
+    updateWeeklyGoals,
+    setDailyIntention,
+    setDailyReflection,
+    addSnippet,
+    deleteSnippet,
+    addResource,
+    deleteResource,
+    addProject,
+    updateProject,
+    deleteProject,
+    addCountdown,
+    updateCountdown,
+    deleteCountdown,
+    restoreCountdown,
+    addCapture,
+    deleteCapture,
+    updatePublicShowcase,
     replaceAllState,
     resetToStarterData,
   };

@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  BarChart3,
   Bell,
   BookOpen,
+  Brain,
   Calendar,
+  CalendarRange,
   FileText,
+  HelpCircle,
+  Kanban,
   ListVideo,
   Menu,
   Moon,
@@ -14,21 +19,31 @@ import {
   Search,
   Settings,
   Sun,
+  Trophy,
+  Wrench,
   Home,
   ArrowLeft,
 } from 'lucide-react';
 import { useMyStudy } from '../../context/MyStudyContext';
 import { spring } from '../../config/motion';
 import CommandPalette from './CommandPalette';
+import QuickCapture from './QuickCapture';
+import ShortcutsHelpModal from './ShortcutsHelpModal';
 import Sheet from '../ui/Sheet';
 import StreakFlame from '../ui/StreakFlame';
 
 const SIDEBAR_ITEMS = [
   { to: '/mystudy', label: 'Today', icon: Home, end: true },
   { to: '/mystudy/courses', label: 'Courses', icon: BookOpen },
+  { to: '/mystudy/kanban', label: 'Board', icon: Kanban },
+  { to: '/mystudy/flashcards', label: 'Flashcards', icon: Brain },
   { to: '/mystudy/playlists', label: 'Playlists', icon: ListVideo },
   { to: '/mystudy/notes', label: 'Notes', icon: FileText },
+  { to: '/mystudy/tools', label: 'Tools', icon: Wrench },
   { to: '/mystudy/calendar', label: 'Calendar', icon: Calendar },
+  { to: '/mystudy/recap', label: 'Weekly Recap', icon: CalendarRange },
+  { to: '/mystudy/analytics', label: 'Analytics', icon: BarChart3 },
+  { to: '/mystudy/badges', label: 'Badges', icon: Trophy },
   { to: '/mystudy/reminders', label: 'Reminders', icon: Bell },
 ];
 
@@ -45,6 +60,7 @@ export function MyStudyLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const themePref = state?.settings?.theme || 'system';
@@ -87,7 +103,16 @@ export function MyStudyLayout() {
     <div
       className="ms-scope flex min-h-screen"
       data-ms-theme={resolvedAttr}
+      data-festival={state?.settings?.christmasTheme !== false ? 'christmas' : undefined}
     >
+      {/* Delicate Christmas fairy lights along top edge */}
+      {state?.settings?.christmasTheme !== false && (
+        <div className="ms-xmas-lights" aria-hidden="true">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span key={i} className="ms-xmas-bulb" />
+          ))}
+        </div>
+      )}
       {/* ── Desktop macOS-Style Frosted Glass Sidebar ──────────────────────── */}
       <aside
         aria-label="MyStudy navigation"
@@ -173,6 +198,14 @@ export function MyStudyLayout() {
                       style={{ background: 'rgba(255, 149, 0, 0.16)', color: 'var(--orange)' }}
                     >
                       {pendingReminders}
+                    </span>
+                  )}
+                  {label === 'Flashcards' && (stats?.dueCardsCount || 0) > 0 && (
+                    <span
+                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full ms-tabular"
+                      style={{ background: 'rgba(0, 113, 227, 0.16)', color: 'var(--blue)' }}
+                    >
+                      {stats.dueCardsCount}
                     </span>
                   )}
                 </>
@@ -263,6 +296,17 @@ export function MyStudyLayout() {
               style={{ background: 'var(--fill)', color: 'var(--text)' }}
             >
               <Search size={17} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShortcutsOpen(true)}
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+              className="hidden sm:flex w-10 h-10 rounded-full items-center justify-center cursor-pointer transition-colors hover:bg-[var(--fill-strong)]"
+              style={{ background: 'var(--fill)', color: 'var(--text)' }}
+            >
+              <HelpCircle size={17} />
             </button>
 
             <button
@@ -388,6 +432,8 @@ export function MyStudyLayout() {
       </Sheet>
 
       <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <ShortcutsHelpModal isOpen={shortcutsOpen} onClose={setShortcutsOpen} />
+      <QuickCapture />
     </div>
   );
 }

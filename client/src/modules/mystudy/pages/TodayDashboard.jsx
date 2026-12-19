@@ -1,27 +1,122 @@
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Bell, CheckCircle2, Clock, Play } from 'lucide-react';
+import { ArrowRight, Bell, Brain, CheckCircle2, Clock, Play, Snowflake } from 'lucide-react';
 import { useMyStudy } from '../context/MyStudyContext';
-import { formatDuration, formatShortDate, getGreeting } from '../data/dateUtils';
+import { formatDuration, formatShortDate } from '../data/dateUtils';
+import { getDailyQuote } from '../data/quotes';
 import { getYouTubeThumbnail } from '../data/youtube';
 import { listItemVariants } from '../config/motion';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import { ActivityRings, ProgressRing } from '../components/ui/ProgressRing';
+import { TelegramEmoji } from '../components/ui/TelegramEmoji';
+import DailyWallpaper from '../components/ui/DailyWallpaper';
+import AmbientSnowfall from '../components/ui/AmbientSnowfall';
+import GreetingClock from '../components/ui/GreetingClock';
+import DailyQuote from '../components/ui/DailyQuote';
 import StreakFlame from '../components/ui/StreakFlame';
 import Heatmap from '../components/ui/Heatmap';
 import PomodoroTimer from '../components/timer/PomodoroTimer';
 import { useToast } from '../components/ui/Toast';
 
 export function TodayDashboard() {
-  const { state, stats, user, logStudySession, updateReminder } = useMyStudy();
+  const {
+    state,
+    stats,
+    user,
+    logStudySession,
+    updateReminder,
+    setDailyIntention,
+    setDailyReflection,
+    updateSettings,
+  } = useMyStudy();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [intentionDraft, setIntentionDraft] = useState('');
+  const [reflectionDraft, setReflectionDraft] = useState('');
+  const [mood, setMood] = useState(4);
+  const [cleanView, setCleanView] = useState(false);
+  const [activeWallpaper, setActiveWallpaper] = useState(null);
+  const [quoteOffset, setQuoteOffset] = useState(0);
+
+  // Keyboard shortcut: Shift+F toggles Clean View
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if (e.shiftKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        setCleanView((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const handleWallpaperResolved = useCallback((wp) => {
+    setActiveWallpaper(wp);
+  }, []);
 
   if (!state || !stats) return null;
 
   const firstName = user?.name?.split(' ')[0] || 'Scholar';
-  const greeting = getGreeting(state.settings.timezone);
+  const wpSettings = {
+    enabled: true,
+    category: 'mixed',
+    provider: 'unsplash',
+    dim: 0.44,
+    blur: 0,
+    mode: 'daily',
+    skipOffset: 0,
+    favourites: [],
+    ...(state.settings.wallpaper || {}),
+    timezone: state.settings.timezone,
+  };
+  const customQuotes = state.settings.customQuotes || [];
+  const favQuotes = state.settings.favouriteQuotes || [];
+  const todayQuote = getDailyQuote({
+    dateKey: stats.todayKey,
+    timeZone: state.settings.timezone,
+    customQuotes,
+    offset: quoteOffset,
+  });
+  const isWpFav = Boolean(
+    activeWallpaper && wpSettings.favourites.some((f) => f.id === activeWallpaper.id)
+  );
+  const isQuoteFav = Boolean(
+    todayQuote && favQuotes.some((q) => q.id === todayQuote.id || q.text === todayQuote.text)
+  );
+
+  const handleSkipWallpaper = () => {
+    updateSettings({
+      wallpaper: {
+        ...wpSettings,
+        mode: 'daily',
+        skipOffset: (wpSettings.skipOffset || 0) + 1,
+      },
+    });
+  };
+
+  const handleToggleFavWallpaper = (wp) => {
+    if (!wp) return;
+    const exists = wpSettings.favourites.some((f) => f.id === wp.id);
+    const nextFavs = exists
+      ? wpSettings.favourites.filter((f) => f.id !== wp.id)
+      : [{ id: wp.id, title: wp.title, url: wp.url, gradient: wp.gradient, avgColor: wp.avgColor, photographer: wp.photographer, photographerUrl: wp.photographerUrl, photoUrl: wp.photoUrl, provider: wp.provider }, ...wpSettings.favourites];
+    updateSettings({ wallpaper: { ...wpSettings, favourites: nextFavs } });
+    showToast({ type: 'success', message: exists ? 'Removed wallpaper from favourites' : 'Saved wallpaper to favourites!' });
+  };
+
+  const handleToggleFavQuote = (q) => {
+    if (!q) return;
+    const exists = favQuotes.some((f) => f.id === q.id || f.text === q.text);
+    const nextFavs = exists
+      ? favQuotes.filter((f) => f.id !== q.id && f.text !== q.text)
+      : [q, ...favQuotes];
+    updateSettings({ favouriteQuotes: nextFavs });
+    showToast({ type: 'success', message: exists ? 'Removed quote from favourites' : 'Saved quote to favourites!' });
+  };
 
   const lastTopic =
     state.topics.find((t) => t.id === state.lastWatchedTopicId) ||
@@ -65,23 +160,144 @@ export function TodayDashboard() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* ── Hero Greeting ────────────────────────────────────────────────── */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="pt-2"
-      >
-        <p className="text-[13px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-          {formatShortDate(stats.todayKey)} · {state.settings.timezone}
-        </p>
-        <h1
-          className="font-bold tracking-tight leading-[1.06] ms-hero-gradient"
-          style={{ fontSize: 'clamp(36px, 5.2vw, 60px)' }}
+    <div className="relative space-y-8">
+      <DailyWallpaper
+        settings={wpSettings}
+        onWallpaperResolved={handleWallpaperResolved}
+        onSkip={handleSkipWallpaper}
+        onToggleFavourite={handleToggleFavWallpaper}
+        isFavourite={isWpFav}
+      />
+
+      <AmbientSnowfall
+        enabled={state.settings.snowfall !== false}
+        overWallpaper={wpSettings.enabled}
+      />
+
+      <div className="relative z-10 space-y-8">
+        {/* ── Momentum Hero Clock + Greeting + Panda ─────────────────────── */}
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
         >
-          {greeting}, {firstName}.
-        </h1>
-      </motion.section>
+          <GreetingClock
+            firstName={firstName}
+            timeZone={state.settings.timezone}
+            focusText={state.dailyIntentions?.[stats.todayKey] || ''}
+            onSaveFocus={(val) => {
+              if (!val) return;
+              setDailyIntention(stats.todayKey, val);
+              showToast({ type: 'success', message: 'Focus saved for today!' });
+            }}
+            cleanView={cleanView}
+            onToggleCleanView={() => setCleanView((prev) => !prev)}
+            overWallpaper={wpSettings.enabled}
+          />
+
+          {!cleanView && (
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
+              {stats.dueCardsCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/mystudy/flashcards')}
+                  className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold cursor-pointer"
+                  style={{ color: wpSettings.enabled ? '#7ec0ff' : 'var(--blue)' }}
+                >
+                  <Brain size={14} />
+                  {stats.dueCardsCount} flashcards due today
+                </button>
+              )}
+              {stats.freezeAppliedRecently && (
+                <span
+                  className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold"
+                  style={{ color: wpSettings.enabled ? '#7ee6f5' : 'var(--teal)' }}
+                >
+                  <Snowflake size={14} />
+                  Freeze used
+                </span>
+              )}
+            </div>
+          )}
+        </motion.section>
+
+        {!cleanView && (
+          <>
+
+      {/* ── Daily Intention & Quick Reflection ───────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card className="p-5 space-y-2.5">
+          <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: 'var(--blue)' }}>
+            Daily Intention
+          </p>
+          {state.dailyIntentions?.[stats.todayKey] ? (
+            <p className="text-[15px] font-medium">
+              Today I will: {state.dailyIntentions[stats.todayKey]}
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!intentionDraft.trim()) return;
+                setDailyIntention(stats.todayKey, intentionDraft.trim());
+                setIntentionDraft('');
+                showToast({ type: 'success', message: 'Intention set for today!' });
+              }}
+              className="flex gap-2"
+            >
+              <input
+                value={intentionDraft}
+                onChange={(e) => setIntentionDraft(e.target.value)}
+                placeholder="Today I will…"
+                className="ms-input text-[14px]"
+              />
+              <Button type="submit" size="sm">Set</Button>
+            </form>
+          )}
+        </Card>
+
+        <Card className="p-5 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: 'var(--purple)' }}>
+              End-of-Day Reflection
+            </p>
+            <div className="flex items-center gap-1">
+              {[1, 2, 3, 4, 5].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMood(m)}
+                  aria-label={`Energy ${m} of 5`}
+                  className="w-6 h-6 rounded-full text-[11px] font-semibold cursor-pointer"
+                  style={{
+                    background: mood === m ? 'var(--purple)' : 'var(--fill)',
+                    color: mood === m ? '#fff' : 'var(--text-secondary)',
+                  }}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!reflectionDraft.trim()) return;
+              setDailyReflection(stats.todayKey, { text: reflectionDraft.trim(), mood });
+              setReflectionDraft('');
+              showToast({ type: 'success', message: 'Reflection saved!' });
+            }}
+            className="flex gap-2"
+          >
+            <input
+              value={reflectionDraft}
+              onChange={(e) => setReflectionDraft(e.target.value)}
+              placeholder={state.dailyReflections?.[stats.todayKey]?.text || 'What went well today?'}
+              className="ms-input text-[14px]"
+            />
+            <Button type="submit" size="sm" variant="secondary">Save</Button>
+          </form>
+        </Card>
+      </div>
 
       {/* ── Top Row: Continue Watching + Activity Rings + Streak ─────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -286,7 +502,7 @@ export function TodayDashboard() {
                       className="ms-squircle w-12 h-12 text-[22px]"
                       style={{ background: `color-mix(in srgb, ${course.color} 18%, transparent)` }}
                     >
-                      {course.emoji}
+                      <TelegramEmoji char={course.emoji} size={30} animated label={course.title} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-[16px] font-semibold truncate">{course.title}</h3>
@@ -349,6 +565,19 @@ export function TodayDashboard() {
             </ul>
           )}
         </Card>
+      </div>
+          </>
+        )}
+
+        {/* ── Daily Motivation Quote ──────────────────────────────────────── */}
+        <DailyQuote
+          quote={todayQuote}
+          wallpaper={activeWallpaper}
+          isFavourite={isQuoteFav}
+          onToggleFavourite={handleToggleFavQuote}
+          onShowAnother={() => setQuoteOffset((o) => o + 1)}
+          overWallpaper={wpSettings.enabled}
+        />
       </div>
     </div>
   );

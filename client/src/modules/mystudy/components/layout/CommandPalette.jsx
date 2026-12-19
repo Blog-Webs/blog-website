@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { BookOpen, FileText, PlayCircle, Search, Calendar, Bell, Settings } from 'lucide-react';
+import { BookOpen, Brain, Code2, ExternalLink, FileText, Flag, PlayCircle, Search, Calendar, Bell, Settings } from 'lucide-react';
 import { useMyStudy } from '../../context/MyStudyContext';
 import { spring } from '../../config/motion';
 
@@ -71,7 +71,47 @@ export function CommandPalette({ isOpen, onClose }) {
       searchText: `${n.title} ${n.markdown || ''} ${(n.tags || []).join(' ')}`.toLowerCase(),
     }));
 
-    const all = [...courses, ...topics, ...notes, ...quick];
+    const flashcards = (state.flashcards || []).map((c) => ({
+      id: c.id,
+      type: 'Card',
+      title: c.front,
+      subtitle: c.back,
+      path: '/mystudy/flashcards',
+      icon: Brain,
+      searchText: `${c.front} ${c.back} ${(c.tags || []).join(' ')}`.toLowerCase(),
+    }));
+
+    const snippets = (state.snippets || []).map((s) => ({
+      id: s.id,
+      type: 'Snippet',
+      title: s.title,
+      subtitle: s.language,
+      path: '/mystudy/tools',
+      icon: Code2,
+      searchText: `${s.title} ${s.language} ${s.code} ${(s.tags || []).join(' ')}`.toLowerCase(),
+    }));
+
+    const resources = (state.resources || []).map((r) => ({
+      id: r.id,
+      type: 'Resource',
+      title: r.title,
+      subtitle: r.url,
+      path: '/mystudy/tools',
+      icon: ExternalLink,
+      searchText: `${r.title} ${r.url} ${(r.tags || []).join(' ')}`.toLowerCase(),
+    }));
+
+    const doubts = (state.doubts || []).map((d) => ({
+      id: d.id,
+      type: 'Doubt',
+      title: d.text,
+      subtitle: d.resolved ? 'Resolved' : 'Open doubt',
+      path: '/mystudy/tools',
+      icon: Flag,
+      searchText: d.text.toLowerCase(),
+    }));
+
+    const all = [...courses, ...topics, ...notes, ...flashcards, ...snippets, ...resources, ...doubts, ...quick];
     if (!q) return all.slice(0, 10);
     return all
       .filter((item) => {

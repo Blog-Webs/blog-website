@@ -17,6 +17,13 @@ const NotesPage = lazy(() => import('../pages/NotesPage'));
 const CalendarPage = lazy(() => import('../pages/CalendarPage'));
 const RemindersPage = lazy(() => import('../pages/RemindersPage'));
 const SettingsPage = lazy(() => import('../pages/SettingsPage'));
+const FlashcardsPage = lazy(() => import('../pages/FlashcardsPage'));
+const WeeklyRecapPage = lazy(() => import('../pages/WeeklyRecapPage'));
+const AnalyticsPage = lazy(() => import('../pages/AnalyticsPage'));
+const ToolsPage = lazy(() => import('../pages/ToolsPage'));
+const MotivationPage = lazy(() => import('../pages/MotivationPage'));
+const KanbanPage = lazy(() => import('../pages/KanbanPage'));
+const PublicShowcasePage = lazy(() => import('../pages/PublicShowcasePage'));
 
 const PageSkeleton = () => (
   <div className="space-y-5 py-4">
@@ -66,6 +73,13 @@ export function MyStudyRoutes() {
                   <Route path="notes" element={<NotesPage />} />
                   <Route path="calendar" element={<CalendarPage />} />
                   <Route path="reminders" element={<RemindersPage />} />
+                  <Route path="flashcards" element={<FlashcardsPage />} />
+                  <Route path="recap" element={<WeeklyRecapPage />} />
+                  <Route path="analytics" element={<AnalyticsPage />} />
+                  <Route path="tools" element={<ToolsPage />} />
+                  <Route path="badges" element={<MotivationPage />} />
+                  <Route path="kanban" element={<KanbanPage />} />
+                  <Route path="public" element={<PublicShowcasePage />} />
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="*" element={<Navigate to="/mystudy" replace />} />
                 </Route>

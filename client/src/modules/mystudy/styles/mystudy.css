@@ -150,3 +150,208 @@
 .ms-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Telegram-like glossy animated emojis */
+.ms-tg-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.14));
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 180ms ease;
+}
+
+.ms-tg-emoji--native {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-tg-emoji--pop:hover {
+    transform: scale(1.16) rotate(-3deg);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+  }
+}
+
+/* Greeting + waving panda popup (panda peeks out from BEHIND the name pill) */
+.ms-greeting {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(32px, 5.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ms-greeting-name {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.14em;
+}
+
+.ms-panda-pop {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 78%;
+  width: clamp(56px, 8vw, 76px);
+  aspect-ratio: 460 / 400;
+  margin-left: calc(clamp(56px, 8vw, 76px) / -2);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(22px) scale(0.35);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ms-panda-pop.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.ms-panda-pop img,
+.ms-panda-pop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  overflow: visible;
+}
+
+.ms-panda-close {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 26px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ms-greeting:hover .ms-panda-close,
+.ms-panda-close:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .ms-panda-close {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-panda-pop {
+    transition: opacity 0.3s ease;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-panda-pop {
+    transition: opacity 0.3s ease;
+    transform: none;
+  }
+}
+
+/* ── Apple-style Christmas Festival Theme (scoped to /mystudy) ─────────────── */
+.ms-scope[data-festival="christmas"] {
+  --xmas-pine: #1f6f4a;
+  --xmas-cranberry: #c8323e;
+  --xmas-gold: #e5b84b;
+  --blue: #c8323e;
+  --green: #22a06b;
+}
+
+.ms-scope[data-festival="christmas"] .ms-hero-gradient {
+  background: linear-gradient(125deg, var(--xmas-cranberry) 0%, var(--xmas-gold) 52%, var(--xmas-pine) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ms-scope[data-festival="christmas"] .ms-card {
+  border: 1px solid rgba(229, 184, 75, 0.22);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-scope[data-festival="christmas"] .ms-card-interactive:hover {
+    border-color: rgba(229, 184, 75, 0.48);
+    box-shadow: var(--shadow-md), 0 0 22px rgba(229, 184, 75, 0.12);
+  }
+}
+
+.ms-scope[data-festival="christmas"] .ms-glass {
+  border-color: rgba(229, 184, 75, 0.2);
+}
+
+/* Delicate twinkling fairy-light string along the top edge */
+.ms-xmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.ms-xmas-bulb {
+  width: 6px;
+  height: 8px;
+  border-radius: 50% 50% 55% 55%;
+  margin-top: 2px;
+  opacity: 0.78;
+  animation: msTwinkle 3.2s ease-in-out infinite;
+}
+
+.ms-xmas-bulb:nth-child(4n + 1) {
+  background: #ffd166;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.85);
+  animation-delay: 0s;
+}
+.ms-xmas-bulb:nth-child(4n + 2) {
+  background: #ef476f;
+  box-shadow: 0 0 8px rgba(239, 71, 111, 0.85);
+  animation-delay: 0.8s;
+}
+.ms-xmas-bulb:nth-child(4n + 3) {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  animation-delay: 1.6s;
+}
+.ms-xmas-bulb:nth-child(4n + 4) {
+  background: #f8fafc;
+  box-shadow: 0 0 8px rgba(248, 250, 252, 0.85);
+  animation-delay: 2.4s;
+}
+
+@keyframes msTwinkle {
+  0%, 100% { opacity: 0.42; transform: scale(0.92); }
+  50% { opacity: 0.96; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-xmas-bulb {
+    animation: none;
+  }
+}

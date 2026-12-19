@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 460 400" role="img" aria-label="A friendly panda waving">
+  <defs>
+    <radialGradient id="pw-fur" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#fbfbfa"/>
+      <stop offset="100%" stop-color="#e6e6e8"/>
+    </radialGradient>
+    <radialGradient id="pw-eye" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#4a4a58"/>
+      <stop offset="100%" stop-color="#23232b"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .pw-shadow{transform-box:fill-box;transform-origin:center;animation:pw-shadow 2s ease-in-out infinite}
+    .pw-bob{animation:pw-bob 2s ease-in-out infinite}
+    .pw-head{transform-box:view-box;transform-origin:200px 215px;animation:pw-tilt 2s ease-in-out infinite}
+    .pw-wave{transform-box:view-box;transform-origin:300px 228px;animation:pw-wave .8s ease-in-out infinite}
+    .pw-paw{transform-box:view-box;transform-origin:350px 142px;animation:pw-flap .8s ease-in-out infinite;animation-delay:-.12s}
+    .pw-eye{transform-box:fill-box;transform-origin:center;animation:pw-blink 4s infinite}
+    .pw-spark{transform-box:fill-box;transform-origin:center;animation:pw-spark 2s ease-in-out infinite}
+    .pw-spark.b{animation-delay:-1s}
+    @keyframes pw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes pw-shadow{0%,100%{transform:scaleX(1);opacity:.14}50%{transform:scaleX(.94);opacity:.10}}
+    @keyframes pw-tilt{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+    @keyframes pw-wave{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(17deg)}}
+    @keyframes pw-flap{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+    @keyframes pw-blink{0%,38%,46%,88%,96%,100%{transform:scaleY(1)}42%,92%{transform:scaleY(.08)}}
+    @keyframes pw-spark{0%,100%{transform:scale(.4) rotate(0);opacity:0}50%{transform:scale(1) rotate(25deg);opacity:1}}
+    @media (prefers-reduced-motion:reduce){.pw-shadow,.pw-bob,.pw-head,.pw-wave,.pw-paw,.pw-eye,.pw-spark{animation:none}}
+  </style>
+
+  <ellipse class="pw-shadow" cx="200" cy="378" rx="122" ry="11" fill="#000" opacity=".14"/>
+
+  <g class="pw-bob">
+    <!-- body -->
+    <ellipse cx="200" cy="270" rx="108" ry="95" fill="url(#pw-fur)" stroke="#d6d6db" stroke-width="2"/>
+
+    <!-- left arm (resting) -->
+    <line x1="102" y1="236" x2="88" y2="302" stroke="#17171b" stroke-width="48" stroke-linecap="round"/>
+
+    <!-- feet -->
+    <g>
+      <ellipse cx="128" cy="342" rx="50" ry="33" fill="#17171b"/>
+      <ellipse cx="128" cy="348" rx="26" ry="16" fill="#d9a07e"/>
+      <circle cx="111" cy="329" r="5.5" fill="#d9a07e"/><circle cx="128" cy="324" r="5.5" fill="#d9a07e"/><circle cx="145" cy="329" r="5.5" fill="#d9a07e"/>
+    </g>
+    <g>
+      <ellipse cx="272" cy="342" rx="50" ry="33" fill="#17171b"/>
+      <ellipse cx="272" cy="348" rx="26" ry="16" fill="#d9a07e"/>
+      <circle cx="255" cy="329" r="5.5" fill="#d9a07e"/><circle cx="272" cy="324" r="5.5" fill="#d9a07e"/><circle cx="289" cy="329" r="5.5" fill="#d9a07e"/>
+    </g>
+
+    <!-- waving arm -->
+    <g class="pw-wave">
+      <line x1="300" y1="230" x2="348" y2="142" stroke="#17171b" stroke-width="50" stroke-linecap="round"/>
+      <g class="pw-paw">
+        <circle cx="352" cy="124" r="30" fill="#17171b"/>
+        <ellipse cx="352" cy="133" rx="14" ry="12" fill="#d9a07e"/>
+        <circle cx="339" cy="115" r="5" fill="#d9a07e"/><circle cx="352" cy="109" r="5" fill="#d9a07e"/><circle cx="365" cy="115" r="5" fill="#d9a07e"/>
+      </g>
+    </g>
+
+    <!-- head -->
+    <g class="pw-head">
+      <circle cx="118" cy="66" r="30" fill="#17171b"/><circle cx="118" cy="69" r="14" fill="#3b3b44"/>
+      <circle cx="282" cy="66" r="30" fill="#17171b"/><circle cx="282" cy="69" r="14" fill="#3b3b44"/>
+      <ellipse cx="200" cy="138" rx="98" ry="88" fill="url(#pw-fur)" stroke="#d6d6db" stroke-width="2"/>
+
+      <!-- eye patches -->
+      <ellipse cx="156" cy="138" rx="26" ry="33" transform="rotate(22 156 138)" fill="#17171b"/>
+      <ellipse cx="244" cy="138" rx="26" ry="33" transform="rotate(-22 244 138)" fill="#17171b"/>
+      <!-- eyes -->
+      <g class="pw-eye">
+        <circle cx="158" cy="136" r="11" fill="url(#pw-eye)"/>
+        <circle cx="162" cy="131" r="4" fill="#fff"/><circle cx="154" cy="141" r="2" fill="#fff"/>
+      </g>
+      <g class="pw-eye">
+        <circle cx="242" cy="136" r="11" fill="url(#pw-eye)"/>
+        <circle cx="246" cy="131" r="4" fill="#fff"/><circle cx="238" cy="141" r="2" fill="#fff"/>
+      </g>
+
+      <!-- cheeks -->
+      <ellipse cx="124" cy="176" rx="15" ry="9" fill="#ff9aa2" opacity=".45"/>
+      <ellipse cx="276" cy="176" rx="15" ry="9" fill="#ff9aa2" opacity=".45"/>
+
+      <!-- muzzle, nose, mouth -->
+      <ellipse cx="200" cy="172" rx="37" ry="27" fill="#f1efee"/>
+      <path d="M182 157 Q200 148 218 157 Q214 175 200 178 Q186 175 182 157Z" fill="#17171b"/>
+      <ellipse cx="193" cy="157" rx="6" ry="2.6" fill="#fff" opacity=".5"/>
+      <path d="M200 178 V185" stroke="#17171b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M184 185 Q200 210 216 185 Q200 191 184 185Z" fill="#8b3a40"/>
+      <ellipse cx="200" cy="195" rx="7" ry="3.6" fill="#ff8a96"/>
+    </g>
+  </g>
+
+  <!-- sparkles near the waving paw -->
+  <path class="pw-spark" d="M392 66 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffc83d"/>
+  <path class="pw-spark b" d="M30 84 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffc83d"/>
+</svg>

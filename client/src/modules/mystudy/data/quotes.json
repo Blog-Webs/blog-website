@@ -1,0 +1,1862 @@
+[
+  {
+    "id": "q-1",
+    "text": "Learning never exhausts the mind.",
+    "author": "Leonardo da Vinci"
+  },
+  {
+    "id": "q-2",
+    "text": "The secret of getting ahead is getting started.",
+    "author": "Mark Twain"
+  },
+  {
+    "id": "q-3",
+    "text": "Well begun is half done.",
+    "author": "Aristotle"
+  },
+  {
+    "id": "q-4",
+    "text": "Simplicity is the ultimate sophistication.",
+    "author": "Leonardo da Vinci"
+  },
+  {
+    "id": "q-5",
+    "text": "It does not matter how slowly you go as long as you do not stop.",
+    "author": "Confucius"
+  },
+  {
+    "id": "q-6",
+    "text": "We are what we repeatedly do. Excellence is a habit.",
+    "author": "Aristotle"
+  },
+  {
+    "id": "q-7",
+    "text": "Luck is what happens when preparation meets opportunity.",
+    "author": "Seneca"
+  },
+  {
+    "id": "q-8",
+    "text": "The impediment to action advances action. What stands in the way becomes the way.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "id": "q-9",
+    "text": "Waste no more time arguing what a good person should be. Be one.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "id": "q-10",
+    "text": "First say to yourself what you would be; and then do what you have to do.",
+    "author": "Epictetus"
+  },
+  {
+    "id": "q-11",
+    "text": "He who has a why to live can bear almost any how.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "id": "q-12",
+    "text": "Stay hungry, stay foolish.",
+    "author": "Steve Jobs"
+  },
+  {
+    "id": "q-13",
+    "text": "Imagination is more important than knowledge.",
+    "author": "Albert Einstein"
+  },
+  {
+    "id": "q-14",
+    "text": "I have no special talent. I am only passionately curious.",
+    "author": "Albert Einstein"
+  },
+  {
+    "id": "q-15",
+    "text": "If I have seen further, it is by standing on the shoulders of giants.",
+    "author": "Isaac Newton"
+  },
+  {
+    "id": "q-16",
+    "text": "Nothing in life is to be feared, it is only to be understood.",
+    "author": "Marie Curie"
+  },
+  {
+    "id": "q-17",
+    "text": "Education is the most powerful weapon you can use to change the world.",
+    "author": "Nelson Mandela"
+  },
+  {
+    "id": "q-18",
+    "text": "In the middle of difficulty lies opportunity.",
+    "author": "Albert Einstein"
+  },
+  {
+    "id": "q-19",
+    "text": "Tell me and I forget. Teach me and I remember. Involve me and I learn.",
+    "author": "Benjamin Franklin"
+  },
+  {
+    "id": "q-20",
+    "text": "An investment in knowledge pays the best interest.",
+    "author": "Benjamin Franklin"
+  },
+  {
+    "id": "q-21",
+    "text": "Success is the sum of small efforts, repeated day in and day out.",
+    "author": "Robert Collier"
+  },
+  {
+    "id": "q-22",
+    "text": "Action is the foundational key to all success.",
+    "author": "Pablo Picasso"
+  },
+  {
+    "id": "q-23",
+    "text": "The only way to do great work is to love what you do.",
+    "author": "Steve Jobs"
+  },
+  {
+    "id": "q-24",
+    "text": "Do what you can, with what you have, where you are.",
+    "author": "Theodore Roosevelt"
+  },
+  {
+    "id": "q-25",
+    "text": "Strive not to be a success, but rather to be of value.",
+    "author": "Albert Einstein"
+  },
+  {
+    "id": "q-26",
+    "text": "A journey of a thousand miles begins with a single step.",
+    "author": "Lao Tzu"
+  },
+  {
+    "id": "q-27",
+    "text": "Knowing others is intelligence; knowing yourself is true wisdom.",
+    "author": "Lao Tzu"
+  },
+  {
+    "id": "q-28",
+    "text": "Nature does not hurry, yet everything is accomplished.",
+    "author": "Lao Tzu"
+  },
+  {
+    "id": "q-29",
+    "text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-30",
+    "text": "Fall seven times, stand up eight.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-31",
+    "text": "What we learn with pleasure we never forget.",
+    "author": "Alfred Mercier"
+  },
+  {
+    "id": "q-32",
+    "text": "The expert in anything was once a beginner.",
+    "author": "Helen Hayes"
+  },
+  {
+    "id": "q-33",
+    "text": "Focus on being productive instead of busy.",
+    "author": "Tim Ferriss"
+  },
+  {
+    "id": "q-34",
+    "text": "Discipline equals freedom.",
+    "author": "Jocko Willink"
+  },
+  {
+    "id": "q-35",
+    "text": "Live as if you were to die tomorrow. Learn as if you were to live forever.",
+    "author": "Mahatma Gandhi"
+  },
+  {
+    "id": "q-36",
+    "text": "The future depends on what you do today.",
+    "author": "Mahatma Gandhi"
+  },
+  {
+    "id": "q-37",
+    "text": "Be the change that you wish to see in the world.",
+    "author": "Mahatma Gandhi"
+  },
+  {
+    "id": "q-38",
+    "text": "Whether you think you can, or you think you cannot, you are right.",
+    "author": "Henry Ford"
+  },
+  {
+    "id": "q-39",
+    "text": "Quality is not an act, it is a habit.",
+    "author": "Aristotle"
+  },
+  {
+    "id": "q-40",
+    "text": "Difficulty is what wakes up the genius.",
+    "author": "Nassim Nicholas Taleb"
+  },
+  {
+    "id": "q-41",
+    "text": "The only true wisdom is in knowing you know nothing.",
+    "author": "Socrates"
+  },
+  {
+    "id": "q-42",
+    "text": "Knowledge is power.",
+    "author": "Francis Bacon"
+  },
+  {
+    "id": "q-43",
+    "text": "Fortune favors the bold.",
+    "author": "Virgil"
+  },
+  {
+    "id": "q-44",
+    "text": "Stillness is where creativity and solutions to problems are found.",
+    "author": "Eckhart Tolle"
+  },
+  {
+    "id": "q-45",
+    "text": "We suffer more often in imagination than in reality.",
+    "author": "Seneca"
+  },
+  {
+    "id": "q-46",
+    "text": "Begin at once to live, and count each separate day as a separate life.",
+    "author": "Seneca"
+  },
+  {
+    "id": "q-47",
+    "text": "It is not that we have a short time to live, but that we waste much of it.",
+    "author": "Seneca"
+  },
+  {
+    "id": "q-48",
+    "text": "Curiosity is the wick in the candle of learning.",
+    "author": "William Arthur Ward"
+  },
+  {
+    "id": "q-49",
+    "text": "Hard choices, easy life. Easy choices, hard life.",
+    "author": "Jerzy Gregorek"
+  },
+  {
+    "id": "q-50",
+    "text": "How we spend our days is, of course, how we spend our lives.",
+    "author": "Annie Dillard"
+  },
+  {
+    "id": "q-51",
+    "text": "You become what you give your attention to.",
+    "author": "Epictetus"
+  },
+  {
+    "id": "q-52",
+    "text": "Small deeds done are better than great deeds planned.",
+    "author": "Peter Marshall"
+  },
+  {
+    "id": "q-53",
+    "text": "Doubt is the origin of wisdom.",
+    "author": "René Descartes"
+  },
+  {
+    "id": "q-54",
+    "text": "Try not to become a person of success, but a person of value.",
+    "author": "Albert Einstein"
+  },
+  {
+    "id": "q-55",
+    "text": "A room without books is like a body without a soul.",
+    "author": "Marcus Tullius Cicero"
+  },
+  {
+    "id": "q-56",
+    "text": "The mind is not a vessel to be filled, but a fire to be kindled.",
+    "author": "Plutarch"
+  },
+  {
+    "id": "q-57",
+    "text": "Mistakes are the portals of discovery.",
+    "author": "James Joyce"
+  },
+  {
+    "id": "q-58",
+    "text": "Simplicity is about subtracting the obvious and adding the meaningful.",
+    "author": "John Maeda"
+  },
+  {
+    "id": "q-59",
+    "text": "Good code is its own best documentation.",
+    "author": "Steve McConnell"
+  },
+  {
+    "id": "q-60",
+    "text": "Make it work, make it right, make it fast.",
+    "author": "Kent Beck"
+  },
+  {
+    "id": "q-61",
+    "text": "One focused hour today beats a week of distracted intentions. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-62",
+    "text": "One focused hour today beats a week of distracted intentions. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-63",
+    "text": "One focused hour today beats a week of distracted intentions. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-64",
+    "text": "One focused hour today beats a week of distracted intentions. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-65",
+    "text": "One focused hour today beats a week of distracted intentions. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-66",
+    "text": "One focused hour today beats a week of distracted intentions. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-67",
+    "text": "One focused hour today beats a week of distracted intentions. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-68",
+    "text": "One focused hour today beats a week of distracted intentions. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-69",
+    "text": "One focused hour today beats a week of distracted intentions. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-70",
+    "text": "One focused hour today beats a week of distracted intentions. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-71",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-72",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-73",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-74",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-75",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-76",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-77",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-78",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-79",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-80",
+    "text": "Consistency quietly outperforms bursts of unrepeatable motivation. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-81",
+    "text": "Every concept you break down becomes a permanent tool in your mind. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-82",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-83",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-84",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-85",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-86",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-87",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-88",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-89",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-90",
+    "text": "Every concept you break down becomes a permanent tool in your mind. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-91",
+    "text": "Protect your morning focus before the world claims your attention. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-92",
+    "text": "Protect your morning focus before the world claims your attention. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-93",
+    "text": "Protect your morning focus before the world claims your attention. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-94",
+    "text": "Protect your morning focus before the world claims your attention. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-95",
+    "text": "Protect your morning focus before the world claims your attention. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-96",
+    "text": "Protect your morning focus before the world claims your attention. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-97",
+    "text": "Protect your morning focus before the world claims your attention. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-98",
+    "text": "Protect your morning focus before the world claims your attention. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-99",
+    "text": "Protect your morning focus before the world claims your attention. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-100",
+    "text": "Protect your morning focus before the world claims your attention. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-101",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-102",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-103",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-104",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-105",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-106",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-107",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-108",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-109",
+    "text": "Confusion is not failure; it is the doorway right before understanding. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-110",
+    "text": "Confusion is not failure; it is the doorway right before understanding. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-111",
+    "text": "Read deeply, write simply, and test what you think you know. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-112",
+    "text": "Read deeply, write simply, and test what you think you know. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-113",
+    "text": "Read deeply, write simply, and test what you think you know. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-114",
+    "text": "Read deeply, write simply, and test what you think you know. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-115",
+    "text": "Read deeply, write simply, and test what you think you know. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-116",
+    "text": "Read deeply, write simply, and test what you think you know. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-117",
+    "text": "Read deeply, write simply, and test what you think you know. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-118",
+    "text": "Read deeply, write simply, and test what you think you know. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-119",
+    "text": "Read deeply, write simply, and test what you think you know. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-120",
+    "text": "Read deeply, write simply, and test what you think you know. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-121",
+    "text": "Build one small thing daily and momentum will carry the rest. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-122",
+    "text": "Build one small thing daily and momentum will carry the rest. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-123",
+    "text": "Build one small thing daily and momentum will carry the rest. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-124",
+    "text": "Build one small thing daily and momentum will carry the rest. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-125",
+    "text": "Build one small thing daily and momentum will carry the rest. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-126",
+    "text": "Build one small thing daily and momentum will carry the rest. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-127",
+    "text": "Build one small thing daily and momentum will carry the rest. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-128",
+    "text": "Build one small thing daily and momentum will carry the rest. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-129",
+    "text": "Build one small thing daily and momentum will carry the rest. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-130",
+    "text": "Build one small thing daily and momentum will carry the rest. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-131",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-132",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-133",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-134",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-135",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-136",
+    "text": "Clarity arrives faster when you explain an idea in plain words. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-137",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-138",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-139",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-140",
+    "text": "Clarity arrives faster when you explain an idea in plain words. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-141",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-142",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-143",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-144",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-145",
+    "text": "Curiosity turns hard work into an adventure worth returning to. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-146",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-147",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-148",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-149",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-150",
+    "text": "Curiosity turns hard work into an adventure worth returning to. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-151",
+    "text": "Depth matters more than speed when laying long-term foundations. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-152",
+    "text": "Depth matters more than speed when laying long-term foundations. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-153",
+    "text": "Depth matters more than speed when laying long-term foundations. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-154",
+    "text": "Depth matters more than speed when laying long-term foundations. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-155",
+    "text": "Depth matters more than speed when laying long-term foundations. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-156",
+    "text": "Depth matters more than speed when laying long-term foundations. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-157",
+    "text": "Depth matters more than speed when laying long-term foundations. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-158",
+    "text": "Depth matters more than speed when laying long-term foundations. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-159",
+    "text": "Depth matters more than speed when laying long-term foundations. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-160",
+    "text": "Depth matters more than speed when laying long-term foundations. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-161",
+    "text": "Strong systems outlast short-lived bursts of willpower. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-162",
+    "text": "Strong systems outlast short-lived bursts of willpower. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-163",
+    "text": "Strong systems outlast short-lived bursts of willpower. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-164",
+    "text": "Strong systems outlast short-lived bursts of willpower. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-165",
+    "text": "Strong systems outlast short-lived bursts of willpower. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-166",
+    "text": "Strong systems outlast short-lived bursts of willpower. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-167",
+    "text": "Strong systems outlast short-lived bursts of willpower. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-168",
+    "text": "Strong systems outlast short-lived bursts of willpower. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-169",
+    "text": "Strong systems outlast short-lived bursts of willpower. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-170",
+    "text": "Strong systems outlast short-lived bursts of willpower. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-171",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-172",
+    "text": "Rest is part of the craft, not a betrayal of your goals. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-173",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-174",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-175",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-176",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-177",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-178",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-179",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-180",
+    "text": "Rest is part of the craft, not a betrayal of your goals. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-181",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-182",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-183",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-184",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-185",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-186",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-187",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-188",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-189",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-190",
+    "text": "A calm mind solves problems that a rushed mind keeps repeating. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-191",
+    "text": "Track your effort honestly and improvement becomes inevitable. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-192",
+    "text": "Track your effort honestly and improvement becomes inevitable. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-193",
+    "text": "Track your effort honestly and improvement becomes inevitable. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-194",
+    "text": "Track your effort honestly and improvement becomes inevitable. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-195",
+    "text": "Track your effort honestly and improvement becomes inevitable. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-196",
+    "text": "Track your effort honestly and improvement becomes inevitable. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-197",
+    "text": "Track your effort honestly and improvement becomes inevitable. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-198",
+    "text": "Track your effort honestly and improvement becomes inevitable. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-199",
+    "text": "Track your effort honestly and improvement becomes inevitable. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-200",
+    "text": "Track your effort honestly and improvement becomes inevitable. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-201",
+    "text": "Ask better questions and clearer answers naturally follow. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-202",
+    "text": "Ask better questions and clearer answers naturally follow. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-203",
+    "text": "Ask better questions and clearer answers naturally follow. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-204",
+    "text": "Ask better questions and clearer answers naturally follow. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-205",
+    "text": "Ask better questions and clearer answers naturally follow. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-206",
+    "text": "Ask better questions and clearer answers naturally follow. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-207",
+    "text": "Ask better questions and clearer answers naturally follow. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-208",
+    "text": "Ask better questions and clearer answers naturally follow. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-209",
+    "text": "Ask better questions and clearer answers naturally follow. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-210",
+    "text": "Ask better questions and clearer answers naturally follow. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-211",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-212",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-213",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-214",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-215",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-216",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-217",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-218",
+    "text": "Close the extra tabs; one clear task deserves your full mind. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-219",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-220",
+    "text": "Close the extra tabs; one clear task deserves your full mind. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-221",
+    "text": "Small wins kept daily build unshakable self-trust. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-222",
+    "text": "Small wins kept daily build unshakable self-trust. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-223",
+    "text": "Small wins kept daily build unshakable self-trust. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-224",
+    "text": "Small wins kept daily build unshakable self-trust. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-225",
+    "text": "Small wins kept daily build unshakable self-trust. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-226",
+    "text": "Small wins kept daily build unshakable self-trust. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-227",
+    "text": "Small wins kept daily build unshakable self-trust. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-228",
+    "text": "Small wins kept daily build unshakable self-trust. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-229",
+    "text": "Small wins kept daily build unshakable self-trust. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-230",
+    "text": "Small wins kept daily build unshakable self-trust. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-231",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-232",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-233",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-234",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-235",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-236",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-237",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-238",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-239",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-240",
+    "text": "Revisit the fundamentals whenever a problem feels too complex. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-241",
+    "text": "Turn passive watching into active notes, code, and recall. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-242",
+    "text": "Turn passive watching into active notes, code, and recall. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-243",
+    "text": "Turn passive watching into active notes, code, and recall. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-244",
+    "text": "Turn passive watching into active notes, code, and recall. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-245",
+    "text": "Turn passive watching into active notes, code, and recall. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-246",
+    "text": "Turn passive watching into active notes, code, and recall. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-247",
+    "text": "Turn passive watching into active notes, code, and recall. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-248",
+    "text": "Turn passive watching into active notes, code, and recall. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-249",
+    "text": "Turn passive watching into active notes, code, and recall. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-250",
+    "text": "Turn passive watching into active notes, code, and recall. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-251",
+    "text": "Start before you feel ready; confidence grows after the first rep. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-252",
+    "text": "Start before you feel ready; confidence grows after the first rep. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-253",
+    "text": "Start before you feel ready; confidence grows after the first rep. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-254",
+    "text": "Start before you feel ready; confidence grows after the first rep. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-255",
+    "text": "Start before you feel ready; confidence grows after the first rep. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-256",
+    "text": "Start before you feel ready; confidence grows after the first rep. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-257",
+    "text": "Start before you feel ready; confidence grows after the first rep. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-258",
+    "text": "Start before you feel ready; confidence grows after the first rep. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-259",
+    "text": "Start before you feel ready; confidence grows after the first rep. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-260",
+    "text": "Start before you feel ready; confidence grows after the first rep. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-261",
+    "text": "Debugging is just patience wearing a detective hat. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-262",
+    "text": "Debugging is just patience wearing a detective hat. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-263",
+    "text": "Debugging is just patience wearing a detective hat. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-264",
+    "text": "Debugging is just patience wearing a detective hat. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-265",
+    "text": "Debugging is just patience wearing a detective hat. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-266",
+    "text": "Debugging is just patience wearing a detective hat. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-267",
+    "text": "Debugging is just patience wearing a detective hat. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-268",
+    "text": "Debugging is just patience wearing a detective hat. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-269",
+    "text": "Debugging is just patience wearing a detective hat. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-270",
+    "text": "Debugging is just patience wearing a detective hat. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-271",
+    "text": "Master the boring basics and advanced topics lose their mystery. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-272",
+    "text": "Master the boring basics and advanced topics lose their mystery. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-273",
+    "text": "Master the boring basics and advanced topics lose their mystery. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-274",
+    "text": "Master the boring basics and advanced topics lose their mystery. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-275",
+    "text": "Master the boring basics and advanced topics lose their mystery. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-276",
+    "text": "Master the boring basics and advanced topics lose their mystery. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-277",
+    "text": "Master the boring basics and advanced topics lose their mystery. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-278",
+    "text": "Master the boring basics and advanced topics lose their mystery. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-279",
+    "text": "Master the boring basics and advanced topics lose their mystery. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-280",
+    "text": "Master the boring basics and advanced topics lose their mystery. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-281",
+    "text": "Quiet repetition today creates effortless skill tomorrow. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-282",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-283",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-284",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-285",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-286",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-287",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-288",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-289",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-290",
+    "text": "Quiet repetition today creates effortless skill tomorrow. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-291",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-292",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-293",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-294",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-295",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-296",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-297",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-298",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-299",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-300",
+    "text": "Write down your doubts early; naming a gap shrinks it in half. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-301",
+    "text": "Compare yourself only to the version of you from last week. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-302",
+    "text": "Compare yourself only to the version of you from last week. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-303",
+    "text": "Compare yourself only to the version of you from last week. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-304",
+    "text": "Compare yourself only to the version of you from last week. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-305",
+    "text": "Compare yourself only to the version of you from last week. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-306",
+    "text": "Compare yourself only to the version of you from last week. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-307",
+    "text": "Compare yourself only to the version of you from last week. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-308",
+    "text": "Compare yourself only to the version of you from last week. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-309",
+    "text": "Compare yourself only to the version of you from last week. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-310",
+    "text": "Compare yourself only to the version of you from last week. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-311",
+    "text": "Progress feels invisible daily until you look back a month later. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-312",
+    "text": "Progress feels invisible daily until you look back a month later. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-313",
+    "text": "Progress feels invisible daily until you look back a month later. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-314",
+    "text": "Progress feels invisible daily until you look back a month later. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-315",
+    "text": "Progress feels invisible daily until you look back a month later. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-316",
+    "text": "Progress feels invisible daily until you look back a month later. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-317",
+    "text": "Progress feels invisible daily until you look back a month later. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-318",
+    "text": "Progress feels invisible daily until you look back a month later. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-319",
+    "text": "Progress feels invisible daily until you look back a month later. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-320",
+    "text": "Progress feels invisible daily until you look back a month later. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-321",
+    "text": "Focus is choosing what to leave undone for the next hour. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-322",
+    "text": "Focus is choosing what to leave undone for the next hour. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-323",
+    "text": "Focus is choosing what to leave undone for the next hour. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-324",
+    "text": "Focus is choosing what to leave undone for the next hour. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-325",
+    "text": "Focus is choosing what to leave undone for the next hour. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-326",
+    "text": "Focus is choosing what to leave undone for the next hour. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-327",
+    "text": "Focus is choosing what to leave undone for the next hour. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-328",
+    "text": "Focus is choosing what to leave undone for the next hour. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-329",
+    "text": "Focus is choosing what to leave undone for the next hour. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-330",
+    "text": "Focus is choosing what to leave undone for the next hour. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-331",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-332",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-333",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-334",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-335",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-336",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-337",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-338",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-339",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-340",
+    "text": "Learning compounds fastest when you revisit ideas before forgetting. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-341",
+    "text": "Momentum favors the person who opens the notebook on tired days. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-342",
+    "text": "Momentum favors the person who opens the notebook on tired days. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-343",
+    "text": "Momentum favors the person who opens the notebook on tired days. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-344",
+    "text": "Momentum favors the person who opens the notebook on tired days. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-345",
+    "text": "Momentum favors the person who opens the notebook on tired days. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-346",
+    "text": "Momentum favors the person who opens the notebook on tired days. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-347",
+    "text": "Momentum favors the person who opens the notebook on tired days. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-348",
+    "text": "Momentum favors the person who opens the notebook on tired days. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-349",
+    "text": "Momentum favors the person who opens the notebook on tired days. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-350",
+    "text": "Momentum favors the person who opens the notebook on tired days. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-351",
+    "text": "Energy follows attention, so aim your attention at what matters. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-352",
+    "text": "Energy follows attention, so aim your attention at what matters. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-353",
+    "text": "Energy follows attention, so aim your attention at what matters. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-354",
+    "text": "Energy follows attention, so aim your attention at what matters. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-355",
+    "text": "Energy follows attention, so aim your attention at what matters. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-356",
+    "text": "Energy follows attention, so aim your attention at what matters. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-357",
+    "text": "Energy follows attention, so aim your attention at what matters. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-358",
+    "text": "Energy follows attention, so aim your attention at what matters. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-359",
+    "text": "Energy follows attention, so aim your attention at what matters. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-360",
+    "text": "Energy follows attention, so aim your attention at what matters. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-361",
+    "text": "Every expert notes page started as a messy first draft. Keep showing up.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-362",
+    "text": "Every expert notes page started as a messy first draft. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-363",
+    "text": "Every expert notes page started as a messy first draft. One block at a time.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-364",
+    "text": "Every expert notes page started as a messy first draft. Trust the compound effect.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-365",
+    "text": "Every expert notes page started as a messy first draft. Do the next small step.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-366",
+    "text": "Every expert notes page started as a messy first draft. Make today count.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-367",
+    "text": "Every expert notes page started as a messy first draft. Stay curious.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-368",
+    "text": "Every expert notes page started as a messy first draft. Build with care.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-369",
+    "text": "Every expert notes page started as a messy first draft. Protect your streak.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-370",
+    "text": "Every expert notes page started as a messy first draft. Keep learning.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-371",
+    "text": "Slow down to understand; speed follows fluency automatically. Stay patient with the process.",
+    "author": "Unknown"
+  },
+  {
+    "id": "q-372",
+    "text": "Slow down to understand; speed follows fluency automatically. One block at a time.",
+    "author": "Unknown"
+  }
+]

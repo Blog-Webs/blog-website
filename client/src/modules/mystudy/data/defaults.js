@@ -24,6 +24,24 @@ export const DEFAULT_SETTINGS = {
   nudgeTime: '20:00',
   notificationsEnabled: false,
   autoMarkDoneOnEnd: true,
+  freezeEnabled: true,
+  freezesPerWeek: 1,
+  restWeekdays: [0], // 0 = Sunday planned rest day
+};
+
+export const DEFAULT_WEEKLY_GOALS = {
+  minutes: 300,
+  topics: 5,
+  cards: 50,
+};
+
+export const DEFAULT_PUBLIC_SHOWCASE = {
+  enabled: false,
+  displayName: '',
+  showStreak: true,
+  showCourses: true,
+  showProjects: false,
+  showBadges: true,
 };
 
 export function createInitialData() {
@@ -189,5 +207,89 @@ export function createInitialData() {
     ],
     settings: { ...DEFAULT_SETTINGS },
     lastWatchedTopicId: 'topic-sd-2',
+    // v2 extended collections
+    videoNotes: [],
+    doubts: [],
+    flashcards: [
+      {
+        id: 'fc-sample-1',
+        courseId: 'course-system-design',
+        topicId: 'topic-sd-2',
+        front: 'What is the difference between L4 and L7 load balancing?',
+        back: 'L4 routes at the transport layer (TCP/UDP, IP & port) without inspecting payloads. L7 routes at the application layer (HTTP headers, URL paths, cookies) for smart routing.',
+        tags: ['scalability', 'networking'],
+        ease: 2.5,
+        intervalDays: 0,
+        repetitions: 0,
+        dueAt: now,
+        createdAt: now,
+      },
+      {
+        id: 'fc-sample-2',
+        courseId: 'course-networking',
+        topicId: 'topic-net-1',
+        front: 'List the three steps of the TCP handshake.',
+        back: '1. SYN (client -> server)  2. SYN-ACK (server -> client)  3. ACK (client -> server).',
+        tags: ['tcp'],
+        ease: 2.5,
+        intervalDays: 0,
+        repetitions: 0,
+        dueAt: now,
+        createdAt: now,
+      },
+    ],
+    reviews: [],
+    weeklyGoals: { ...DEFAULT_WEEKLY_GOALS },
+    manualFreezeDays: [],
+    dailyIntentions: {},
+    dailyReflections: {},
+    snippets: [
+      {
+        id: 'snip-1',
+        title: 'Consistent Hash Ring Lookup',
+        language: 'javascript',
+        code: 'function pickNode(ring, hash) {\n  return ring.find(n => n.hash >= hash) || ring[0];\n}',
+        tags: ['system-design', 'caching'],
+        createdAt: now,
+      },
+    ],
+    resources: [
+      {
+        id: 'res-1',
+        courseId: 'course-system-design',
+        title: 'System Design Primer (GitHub)',
+        url: 'https://github.com/donnemartin/system-design-primer',
+        tags: ['github', 'architecture'],
+        createdAt: now,
+      },
+    ],
+    projects: [
+      {
+        id: 'proj-1',
+        courseId: 'course-system-design',
+        title: 'URL Shortener Service',
+        status: 'learning',
+        githubUrl: '',
+        notes: 'Base62 encoding + Redis caching + rate limiting',
+        checklist: [
+          { id: 'chk-1', text: 'Design DB schema', done: true },
+          { id: 'chk-2', text: 'Implement redirect endpoint', done: false },
+        ],
+        createdAt: now,
+      },
+    ],
+    countdowns: [
+      {
+        id: 'cd-sample-1',
+        title: 'System Design Mock Interview',
+        date: addDays(today, 18),
+        courseId: 'course-system-design',
+        note: 'Revise caching, consistent hashing, and sharding tradeoffs.',
+        createdAt: now,
+      },
+    ],
+    badgeUnlockDates: {},
+    captures: [],
+    publicShowcase: { ...DEFAULT_PUBLIC_SHOWCASE },
   };
 }

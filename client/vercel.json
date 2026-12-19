@@ -2,7 +2,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|ads.txt|robots.txt|sitemap.xml|favicon.png|favicon.svg|mystudy-manifest.webmanifest|mystudy-sw.js).*)",
+      "source": "/((?!api/|assets/|ads.txt|robots.txt|sitemap.xml|favicon.png|favicon.svg|mystudy-manifest.webmanifest|mystudy-sw.js).*)",
       "destination": "/index.html"
     }
   ],

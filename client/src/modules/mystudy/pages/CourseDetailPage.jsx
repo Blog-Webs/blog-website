@@ -20,6 +20,7 @@ import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import Sheet from '../components/ui/Sheet';
 import { ProgressRing } from '../components/ui/ProgressRing';
+import { TelegramEmoji } from '../components/ui/TelegramEmoji';
 import { useToast } from '../components/ui/Toast';
 
 export function CourseDetailPage() {
@@ -136,7 +137,7 @@ export function CourseDetailPage() {
             className="ms-squircle w-16 h-16 text-[32px]"
             style={{ background: `color-mix(in srgb, ${course.color} 20%, transparent)` }}
           >
-            {course.emoji}
+            <TelegramEmoji char={course.emoji} size={40} animated label={course.title} />
           </div>
           <div>
             <h1 className="text-[28px] sm:text-[34px] font-bold tracking-tight leading-tight">
