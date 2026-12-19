@@ -138,6 +138,7 @@ const Header = () => {
           {/* "Blog" label — previously "Blog", now clearly labelled "Blogs" */}
           <NavLink to="/blog" className={navLinkClass}>Blogs</NavLink>
           <NavLink to="/student-os" className={navLinkClass}>Workspace</NavLink>
+          <NavLink to="/portfolio" className={navLinkClass}>Portfolio</NavLink>
           <NavLink to="/contact" className={navLinkClass}>Contact</NavLink>
         </nav>
 
@@ -272,6 +273,7 @@ const Header = () => {
           <NavLink to="/learn" className={navLinkClass} onClick={() => setMobileOpen(false)}>Learn</NavLink>
           <NavLink to="/blog" className={navLinkClass} onClick={() => setMobileOpen(false)}>Blogs</NavLink>
           <NavLink to="/student-os" className={navLinkClass} onClick={() => setMobileOpen(false)}>Workspace</NavLink>
+          <NavLink to="/portfolio" className={navLinkClass} onClick={() => setMobileOpen(false)}>Portfolio</NavLink>
           <NavLink to="/contact" className={navLinkClass} onClick={() => setMobileOpen(false)}>Contact</NavLink>
           {!user && (
             <div className="pt-2">

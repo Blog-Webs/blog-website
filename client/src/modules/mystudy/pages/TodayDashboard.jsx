@@ -1,0 +1,357 @@
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
+import { ArrowRight, Bell, CheckCircle2, Clock, Play } from 'lucide-react';
+import { useMyStudy } from '../context/MyStudyContext';
+import { formatDuration, formatShortDate, getGreeting } from '../data/dateUtils';
+import { getYouTubeThumbnail } from '../data/youtube';
+import { listItemVariants } from '../config/motion';
+import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
+import { ActivityRings, ProgressRing } from '../components/ui/ProgressRing';
+import StreakFlame from '../components/ui/StreakFlame';
+import Heatmap from '../components/ui/Heatmap';
+import PomodoroTimer from '../components/timer/PomodoroTimer';
+import { useToast } from '../components/ui/Toast';
+
+export function TodayDashboard() {
+  const { state, stats, user, logStudySession, updateReminder } = useMyStudy();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
+  if (!state || !stats) return null;
+
+  const firstName = user?.name?.split(' ')[0] || 'Scholar';
+  const greeting = getGreeting(state.settings.timezone);
+
+  const lastTopic =
+    state.topics.find((t) => t.id === state.lastWatchedTopicId) ||
+    state.topics.find((t) => t.status === 'in_progress') ||
+    state.topics[0];
+  const lastCourse = lastTopic
+    ? state.courses.find((c) => c.id === lastTopic.courseId)
+    : null;
+
+  const dailyGoalPct = Math.min(
+    100,
+    Math.round((stats.todayMinutes / Math.max(1, state.settings.dailyGoalMinutes)) * 100)
+  );
+  const topicsPct =
+    state.topics.length > 0
+      ? Math.round((stats.topicsCompleted / state.topics.length) * 100)
+      : 0;
+  const weekGoalPct = Math.min(100, Math.round((stats.currentStreak / 7) * 100));
+
+  const maxWeekMins = Math.max(
+    state.settings.dailyGoalMinutes,
+    ...stats.last7Days.map((d) => d.minutes),
+    30
+  );
+
+  const upcomingReminders = state.reminders
+    .filter((r) => !r.done)
+    .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+    .slice(0, 4);
+
+  const handlePomodoroComplete = (mins) => {
+    logStudySession({
+      minutes: mins,
+      topicId: lastTopic?.id || null,
+      kind: 'focus',
+    });
+    showToast({
+      type: 'success',
+      message: `Focus complete! +${mins} study minutes logged.`,
+    });
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* ── Hero Greeting ────────────────────────────────────────────────── */}
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="pt-2"
+      >
+        <p className="text-[13px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+          {formatShortDate(stats.todayKey)} · {state.settings.timezone}
+        </p>
+        <h1
+          className="font-bold tracking-tight leading-[1.06] ms-hero-gradient"
+          style={{ fontSize: 'clamp(36px, 5.2vw, 60px)' }}
+        >
+          {greeting}, {firstName}.
+        </h1>
+      </motion.section>
+
+      {/* ── Top Row: Continue Watching + Activity Rings + Streak ─────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Continue where you left off */}
+        <Card className="lg:col-span-7 p-6 flex flex-col justify-between gap-5" interactive onClick={() => lastTopic && navigate(`/mystudy/course/${lastTopic.courseId}/lesson/${lastTopic.id}`)}>
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <span
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold px-2.5 py-1 rounded-full mb-3"
+                style={{ background: 'var(--fill)', color: 'var(--blue)' }}
+              >
+                <Play size={12} fill="currentColor" />
+                Continue where you left off
+              </span>
+              <h2 className="text-[22px] sm:text-[26px] font-semibold leading-snug">
+                {lastTopic ? lastTopic.name : 'Add your first lesson'}
+              </h2>
+              <p className="text-[14px] mt-1" style={{ color: 'var(--text-secondary)' }}>
+                {lastCourse ? `${lastCourse.emoji} ${lastCourse.title}` : 'Create a course to begin'}
+                {lastTopic?.lastTimestamp > 0 && ` · Resume at ${formatDuration(lastTopic.lastTimestamp)}`}
+              </p>
+            </div>
+
+            {lastTopic?.videoId && (
+              <img
+                src={getYouTubeThumbnail(lastTopic.videoId)}
+                alt={lastTopic.name}
+                className="w-28 sm:w-36 aspect-video rounded-[14px] object-cover shrink-0 hidden sm:block"
+                style={{ boxShadow: 'var(--shadow-sm)' }}
+              />
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-4 pt-3" style={{ borderTop: '1px solid var(--separator)' }}>
+            <div className="flex items-center gap-2 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+              <Clock size={14} />
+              <span className="ms-tabular">
+                {stats.todayMinutes} / {state.settings.dailyGoalMinutes} min today
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[14px] font-semibold" style={{ color: 'var(--blue)' }}>
+              Open Lesson <ArrowRight size={15} />
+            </span>
+          </div>
+        </Card>
+
+        {/* Activity Rings + Streak Card */}
+        <Card className="lg:col-span-5 p-6 flex flex-col justify-between gap-5">
+          <div className="flex items-center gap-5">
+            <ActivityRings
+              size={128}
+              strokeWidth={11}
+              rings={[
+                { value: dailyGoalPct, color: 'var(--blue)', label: 'Daily goal' },
+                { value: topicsPct, color: 'var(--green)', label: 'Topics done' },
+                { value: weekGoalPct, color: 'var(--orange)', label: '7-day streak' },
+              ]}
+            />
+            <div className="space-y-2.5 min-w-0 text-[13px]">
+              <div>
+                <p className="font-semibold ms-tabular" style={{ color: 'var(--blue)' }}>
+                  {dailyGoalPct}% Daily Goal
+                </p>
+                <p style={{ color: 'var(--text-secondary)' }}>
+                  {stats.todayMinutes}/{state.settings.dailyGoalMinutes} min
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold ms-tabular" style={{ color: 'var(--green)' }}>
+                  {stats.topicsCompleted}/{state.topics.length} Lessons
+                </p>
+                <p style={{ color: 'var(--text-secondary)' }}>Completed</p>
+              </div>
+              <div>
+                <p className="font-semibold ms-tabular" style={{ color: 'var(--orange)' }}>
+                  {stats.totalHours} hrs
+                </p>
+                <p style={{ color: 'var(--text-secondary)' }}>Total studied</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-4" style={{ borderTop: '1px solid var(--separator)' }}>
+            <StreakFlame streak={stats.currentStreak} studiedToday={stats.studiedToday} />
+          </div>
+        </Card>
+      </div>
+
+      {/* ── Middle Row: Weekly Chart + Pomodoro Timer ─────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Weekly Minutes Bar Chart */}
+        <Card className="lg:col-span-8 p-6">
+          <div className="flex items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 className="text-[20px] font-semibold">This Week</h2>
+              <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                Daily study minutes vs your {state.settings.dailyGoalMinutes}-min goal
+              </p>
+            </div>
+            <span className="text-[13px] font-semibold ms-tabular" style={{ color: 'var(--green)' }}>
+              Best streak: {stats.longestStreak}d
+            </span>
+          </div>
+
+          <div className="grid grid-cols-7 gap-3 items-end h-[168px]">
+            {stats.last7Days.map((day, idx) => {
+              const heightPct = Math.max(6, Math.round((day.minutes / maxWeekMins) * 100));
+              const isToday = day.date === stats.todayKey;
+              return (
+                <div key={day.date} className="flex flex-col items-center gap-2 h-full justify-end">
+                  <span className="text-[11px] font-medium ms-tabular" style={{ color: 'var(--text-tertiary)' }}>
+                    {day.minutes > 0 ? `${day.minutes}m` : ''}
+                  </span>
+                  <div className="w-full flex-1 flex items-end justify-center">
+                    <motion.div
+                      initial={{ scaleY: 0 }}
+                      animate={{ scaleY: 1 }}
+                      transition={{ duration: 0.55, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                      style={{
+                        height: `${heightPct}%`,
+                        transformOrigin: 'bottom',
+                        background: isToday
+                          ? 'linear-gradient(180deg, var(--blue), var(--indigo))'
+                          : day.minutes >= state.settings.streakThresholdMinutes
+                            ? 'var(--green)'
+                            : 'var(--fill-strong)',
+                      }}
+                      className="w-full max-w-[34px] rounded-full"
+                    />
+                  </div>
+                  <span
+                    className="text-[12px] font-medium"
+                    style={{ color: isToday ? 'var(--blue)' : 'var(--text-secondary)' }}
+                  >
+                    {day.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+
+        {/* Pomodoro Focus Timer */}
+        <Card className="lg:col-span-4 p-6 flex flex-col justify-between">
+          <div className="mb-3">
+            <h2 className="text-[20px] font-semibold">Focus Timer</h2>
+            <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+              25/5 Pomodoro logs automatically
+            </p>
+          </div>
+          <PomodoroTimer onCompleteSession={handlePomodoroComplete} />
+        </Card>
+      </div>
+
+      {/* ── Yearly Activity Heatmap ───────────────────────────────────────── */}
+      <Card className="p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-[20px] font-semibold">Study Activity</h2>
+          <Button variant="ghost" size="sm" onClick={() => navigate('/mystudy/calendar')}>
+            Open Calendar <ArrowRight size={14} />
+          </Button>
+        </div>
+        <Heatmap
+          minutesByDay={stats.minutesByDay}
+          weeks={28}
+          timeZone={state.settings.timezone}
+          onSelectDay={(date) => navigate(`/mystudy/calendar?day=${date}`)}
+        />
+      </Card>
+
+      {/* ── Bottom Row: Course Progress + Upcoming Reminders ─────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-8 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[20px] font-semibold">Your Courses</h2>
+            <Button variant="ghost" size="sm" onClick={() => navigate('/mystudy/courses')}>
+              See All <ArrowRight size={14} />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {state.courses.slice(0, 4).map((course, idx) => {
+              const cTopics = state.topics.filter((t) => t.courseId === course.id);
+              const done = cTopics.filter((t) => t.status === 'done').length;
+              const pct = cTopics.length ? Math.round((done / cTopics.length) * 100) : 0;
+
+              return (
+                <motion.div
+                  key={course.id}
+                  variants={listItemVariants}
+                  initial="hidden"
+                  animate="visible"
+                  custom={idx}
+                >
+                  <Card
+                    interactive
+                    tintColor={course.color}
+                    onClick={() => navigate(`/mystudy/course/${course.id}`)}
+                    className="p-5 flex items-center gap-4"
+                  >
+                    <div
+                      className="ms-squircle w-12 h-12 text-[22px]"
+                      style={{ background: `color-mix(in srgb, ${course.color} 18%, transparent)` }}
+                    >
+                      {course.emoji}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-[16px] font-semibold truncate">{course.title}</h3>
+                      <p className="text-[13px] ms-tabular" style={{ color: 'var(--text-secondary)' }}>
+                        {done} of {cTopics.length} lessons
+                      </p>
+                    </div>
+                    <ProgressRing progress={pct} size={46} strokeWidth={4.5} color={course.color}>
+                      <span className="text-[11px] font-semibold">{pct}%</span>
+                    </ProgressRing>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Upcoming Reminders */}
+        <Card className="lg:col-span-4 p-6 flex flex-col">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[20px] font-semibold flex items-center gap-2">
+              <Bell size={18} style={{ color: 'var(--orange)' }} />
+              Reminders
+            </h2>
+            <Button variant="ghost" size="sm" onClick={() => navigate('/mystudy/reminders')}>
+              Manage
+            </Button>
+          </div>
+
+          {upcomingReminders.length === 0 ? (
+            <p className="text-[14px] py-6 text-center" style={{ color: 'var(--text-secondary)' }}>
+              All caught up. Add a daily study nudge in Reminders.
+            </p>
+          ) : (
+            <ul className="space-y-2.5 flex-1">
+              {upcomingReminders.map((rem) => (
+                <li
+                  key={rem.id}
+                  className="flex items-start gap-3 p-3 rounded-[14px]"
+                  style={{ background: 'var(--fill)' }}
+                >
+                  <button
+                    type="button"
+                    aria-label={`Mark reminder "${rem.title}" done`}
+                    onClick={() => updateReminder(rem.id, { done: true })}
+                    className="mt-0.5 cursor-pointer"
+                    style={{ color: 'var(--text-tertiary)' }}
+                  >
+                    <CheckCircle2 size={18} />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14px] font-medium leading-snug">{rem.title}</p>
+                    <p className="text-[12px] ms-tabular mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                      {formatShortDate(rem.date)} · {rem.time}
+                      {rem.repeat !== 'none' ? ` · ${rem.repeat}` : ''}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+export default TodayDashboard;

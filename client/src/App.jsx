@@ -37,6 +37,10 @@ const AdminDomainsPage = lazy(() => import('./modules/admin/pages/AdminDomainsPa
 const AdminStudentOSUsers = lazy(() => import('./modules/admin/pages/AdminStudentOSUsers'));
 // StudentOS — completely isolated module
 const StudentOSRoutes = lazy(() => import('./modules/StudentOS/routes/StudentOSRoutes'));
+// Personal Developer Portfolio — isolated module
+const PortfolioPage = lazy(() => import('./modules/portfolio/pages/PortfolioPage'));
+// MyStudy — private personal study tracker & learning hub (isolated module)
+const MyStudyRoutes = lazy(() => import('./modules/mystudy/routes/MyStudyRoutes'));
 
 const PageFallback = () => (
   <div className="min-h-[50vh] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
@@ -91,6 +95,13 @@ function App() {
 
         {/* StudentOS — AI Academic Hub, completely isolated from the main site */}
         <Route path="/student-os/*" element={<StudentOSRoutes />} />
+
+        {/* Personal Developer Portfolio — standalone Liquid Glass experience */}
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/tanish" element={<Navigate to="/portfolio" replace />} />
+
+        {/* MyStudy — private personal study tracker & YouTube course hub */}
+        <Route path="/mystudy/*" element={<MyStudyRoutes />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

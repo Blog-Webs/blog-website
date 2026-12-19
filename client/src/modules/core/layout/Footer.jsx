@@ -72,6 +72,12 @@ const Footer = () => {
                     Support
                   </Link>
                 </li>
+                <li>
+                  <Link to="/portfolio" className="text-[13px] text-gray-500 hover:text-white transition-colors flex items-center gap-2 group">
+                    <span className="w-1 h-1 rounded-full bg-gray-700 group-hover:bg-[#3B82F6] transition-colors" />
+                    Developer Portfolio
+                  </Link>
+                </li>
               </ul>
             </div>
 

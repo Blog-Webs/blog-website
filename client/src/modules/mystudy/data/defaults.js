@@ -1,0 +1,193 @@
+import { addDays, DEFAULT_TIMEZONE, getLocalDateKey } from './dateUtils';
+
+export const COURSE_COLORS = [
+  { id: 'blue',   name: 'Blue',   value: '#0071e3' },
+  { id: 'indigo', name: 'Indigo', value: '#5856d6' },
+  { id: 'purple', name: 'Purple', value: '#af52de' },
+  { id: 'teal',   name: 'Teal',   value: '#30b0c7' },
+  { id: 'green',  name: 'Green',  value: '#34c759' },
+  { id: 'orange', name: 'Orange', value: '#ff9500' },
+  { id: 'pink',   name: 'Pink',   value: '#ff2d55' },
+  { id: 'red',    name: 'Red',    value: '#ff3b30' },
+];
+
+export const COURSE_EMOJIS = [
+  '🌐', '⚡', '⚛️', '☕', '🧠', '🗄️', '☁️', '🐳',
+  '📚', '🎯', '🚀', '🔐', '📊', '🛠️', '💡', '🔥',
+];
+
+export const DEFAULT_SETTINGS = {
+  dailyGoalMinutes: 60,
+  streakThresholdMinutes: 10,
+  timezone: DEFAULT_TIMEZONE,
+  theme: 'system', // 'light' | 'dark' | 'system'
+  nudgeTime: '20:00',
+  notificationsEnabled: false,
+  autoMarkDoneOnEnd: true,
+};
+
+export function createInitialData() {
+  const today = getLocalDateKey(new Date(), DEFAULT_TIMEZONE);
+  const now = new Date().toISOString();
+
+  return {
+    version: 1,
+    courses: [
+      {
+        id: 'course-system-design',
+        title: 'System Design',
+        emoji: '⚡',
+        color: '#0071e3',
+        targetDate: addDays(today, 30),
+        createdAt: now,
+      },
+      {
+        id: 'course-networking',
+        title: 'Computer Networking',
+        emoji: '🌐',
+        color: '#30b0c7',
+        targetDate: addDays(today, 21),
+        createdAt: now,
+      },
+      {
+        id: 'course-spring-boot',
+        title: 'Spring Boot & Microservices',
+        emoji: '☕',
+        color: '#ff9500',
+        targetDate: addDays(today, 45),
+        createdAt: now,
+      },
+    ],
+    topics: [
+      {
+        id: 'topic-sd-1',
+        courseId: 'course-system-design',
+        name: 'Scalability & Load Balancing Fundamentals',
+        videoUrl: '',
+        videoId: '',
+        status: 'done',
+        order: 0,
+        lastTimestamp: 0,
+        timeSpentSeconds: 1800,
+        dueDate: addDays(today, -2),
+        tags: ['scalability', 'fundamentals'],
+        notesBlocks: null,
+        notesMarkdown: '# Scalability Fundamentals\n\n- Vertical vs horizontal scaling\n- L4 vs L7 load balancers\n- Health checks & sticky sessions',
+        updatedAt: now,
+      },
+      {
+        id: 'topic-sd-2',
+        courseId: 'course-system-design',
+        name: 'Consistent Hashing & Caching Strategies',
+        videoUrl: '',
+        videoId: '',
+        status: 'in_progress',
+        order: 1,
+        lastTimestamp: 0,
+        timeSpentSeconds: 900,
+        dueDate: addDays(today, 2),
+        tags: ['caching', 'redis'],
+        notesBlocks: null,
+        notesMarkdown: '# Caching\n\n- Cache-aside vs write-through\n- Eviction policies: LRU, LFU, TTL',
+        updatedAt: now,
+      },
+      {
+        id: 'topic-sd-3',
+        courseId: 'course-system-design',
+        name: 'Database Sharding & Replication',
+        videoUrl: '',
+        videoId: '',
+        status: 'not_started',
+        order: 2,
+        lastTimestamp: 0,
+        timeSpentSeconds: 0,
+        dueDate: addDays(today, 7),
+        tags: ['databases'],
+        notesBlocks: null,
+        notesMarkdown: '',
+        updatedAt: now,
+      },
+      {
+        id: 'topic-net-1',
+        courseId: 'course-networking',
+        name: 'OSI Model & TCP/IP Handshake',
+        videoUrl: '',
+        videoId: '',
+        status: 'done',
+        order: 0,
+        lastTimestamp: 0,
+        timeSpentSeconds: 1200,
+        dueDate: addDays(today, -1),
+        tags: ['tcp', 'osi'],
+        notesBlocks: null,
+        notesMarkdown: '# TCP 3-Way Handshake\n\n1. SYN\n2. SYN-ACK\n3. ACK',
+        updatedAt: now,
+      },
+      {
+        id: 'topic-net-2',
+        courseId: 'course-networking',
+        name: 'HTTP/2, HTTP/3 & TLS 1.3',
+        videoUrl: '',
+        videoId: '',
+        status: 'not_started',
+        order: 1,
+        lastTimestamp: 0,
+        timeSpentSeconds: 0,
+        dueDate: addDays(today, 5),
+        tags: ['http', 'security'],
+        notesBlocks: null,
+        notesMarkdown: '',
+        updatedAt: now,
+      },
+      {
+        id: 'topic-sb-1',
+        courseId: 'course-spring-boot',
+        name: 'Spring IoC Container & Dependency Injection',
+        videoUrl: '',
+        videoId: '',
+        status: 'not_started',
+        order: 0,
+        lastTimestamp: 0,
+        timeSpentSeconds: 0,
+        dueDate: addDays(today, 10),
+        tags: ['spring', 'java'],
+        notesBlocks: null,
+        notesMarkdown: '',
+        updatedAt: now,
+      },
+    ],
+    playlists: [],
+    notes: [
+      {
+        id: 'note-welcome',
+        title: 'MyStudy Scratchpad',
+        tags: ['meta', 'guide'],
+        pinned: true,
+        blocks: null,
+        markdown:
+          '# Welcome to MyStudy\n\nUse `/` inside the editor for headings, lists, checkboxes, code blocks, quotes, tables, dividers, and image URLs.\n\n- [ ] Add your first YouTube lecture URL to a course\n- [ ] Set your daily goal in Settings\n- [ ] Press Cmd/Ctrl+K to search everything',
+        updatedAt: now,
+      },
+    ],
+    studySessions: [
+      { id: 'sess-1', date: addDays(today, -3), minutes: 35, topicId: 'topic-sd-1', kind: 'video', createdAt: now },
+      { id: 'sess-2', date: addDays(today, -2), minutes: 25, topicId: 'topic-sd-1', kind: 'topic_done', createdAt: now },
+      { id: 'sess-3', date: addDays(today, -1), minutes: 45, topicId: 'topic-net-1', kind: 'topic_done', createdAt: now },
+      { id: 'sess-4', date: today, minutes: 25, topicId: 'topic-sd-2', kind: 'focus', createdAt: now },
+    ],
+    reminders: [
+      {
+        id: 'rem-1',
+        title: 'Study System Design for 30 mins',
+        date: today,
+        time: '20:00',
+        repeat: 'daily', // 'none' | 'daily' | 'weekly'
+        done: false,
+        courseId: 'course-system-design',
+        createdAt: now,
+      },
+    ],
+    settings: { ...DEFAULT_SETTINGS },
+    lastWatchedTopicId: 'topic-sd-2',
+  };
+}

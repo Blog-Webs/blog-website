@@ -1,0 +1,152 @@
+/* Scoped component and layout helpers for /mystudy */
+
+.ms-scope {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ms-scope h1,
+.ms-scope h2,
+.ms-scope h3 {
+  text-wrap: balance;
+}
+
+.ms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.ms-card {
+  background: var(--bg-elevated);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-apple),
+              box-shadow var(--dur-base) var(--ease-apple);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.ms-card-interactive:active {
+  transform: scale(0.985);
+}
+
+.ms-squircle {
+  border-radius: 22.37%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ms-input {
+  width: 100%;
+  background: var(--fill);
+  color: var(--text);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 44px;
+  outline: none;
+  transition: box-shadow var(--dur-fast) var(--ease-apple),
+              background-color var(--dur-fast) var(--ease-apple);
+}
+
+.ms-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.ms-input:focus-visible {
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.25);
+}
+
+.ms-scope :is(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.ms-safe-bottom {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.ms-hero-gradient {
+  background: linear-gradient(125deg, var(--text) 0%, var(--blue) 60%, var(--indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shimmer skeleton */
+@keyframes msShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ms-skeleton {
+  background: linear-gradient(90deg, var(--fill) 25%, var(--fill-strong) 50%, var(--fill) 75%);
+  background-size: 200% 100%;
+  animation: msShimmer 1.4s ease-in-out infinite;
+  border-radius: var(--r-sm);
+}
+
+/* Streak breathing animation */
+@keyframes msBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.ms-breathe {
+  animation: msBreathe 2.4s ease-in-out infinite;
+}
+
+/* Reduced motion (mandatory) */
+@media (prefers-reduced-motion: reduce) {
+  .ms-scope *,
+  .ms-scope *::before,
+  .ms-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth BlockNote paper theme integration */
+.ms-editor-shell .bn-container {
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+}
+
+.ms-editor-shell .bn-editor {
+  background: transparent !important;
+  padding-inline: 8px !important;
+  min-height: 260px;
+}
+
+/* Custom thin scrollbars inside /mystudy */
+.ms-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ms-scroll::-webkit-scrollbar-thumb {
+  background: var(--fill-strong);
+  border-radius: 999px;
+}
+.ms-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

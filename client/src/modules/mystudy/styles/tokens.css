@@ -1,0 +1,121 @@
+/* Apple-Style Design Tokens for /mystudy (scoped to .ms-scope to avoid affecting existing site pages) */
+/* No Apple font files or trademarks bundled — uses native system stack with Inter fallback */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.ms-scope {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Light theme (system neutral palette) */
+  --bg:             #f5f5f7;
+  --bg-elevated:    #ffffff;
+  --bg-grouped:     #f2f2f7;
+  --fill:           rgba(120, 120, 128, 0.12);
+  --fill-strong:    rgba(120, 120, 128, 0.20);
+  --separator:      rgba(60, 60, 67, 0.12);
+  --text:           #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary:  #86868b;
+
+  --blue:   #0071e3;   /* primary action */
+  --green:  #34c759;   /* done, streak */
+  --orange: #ff9500;   /* streak flame, warnings */
+  --red:    #ff3b30;
+  --purple: #af52de;
+  --teal:   #30b0c7;
+  --pink:   #ff2d55;
+  --indigo: #5856d6;
+
+  /* Glass */
+  --glass-bg:     rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur:   saturate(180%) blur(24px);
+
+  /* Radius */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;   /* cards */
+  --r-xl: 28px;   /* sheets, hero */
+  --r-pill: 999px;
+
+  /* Shadows (soft, layered, never harsh) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.10), 0 4px 10px rgba(0, 0, 0, 0.05);
+
+  /* Spacing: 8pt grid */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* Motion */
+  --ease-apple:  cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 200ms var(--ease-apple), color 200ms var(--ease-apple);
+}
+
+.ms-scope[data-ms-theme="dark"] {
+  --bg:             #000000;
+  --bg-elevated:    #1c1c1e;
+  --bg-grouped:     #0a0a0c;
+  --fill:           rgba(120, 120, 128, 0.24);
+  --fill-strong:    rgba(120, 120, 128, 0.36);
+  --separator:      rgba(84, 84, 88, 0.45);
+  --text:           #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary:  #6e6e73;
+
+  --blue:   #0a84ff;
+  --green:  #30d158;
+  --orange: #ff9f0a;
+  --red:    #ff453a;
+  --purple: #bf5af2;
+  --teal:   #40c8e0;
+  --pink:   #ff375f;
+  --indigo: #5e5ce6;
+
+  --glass-bg:     rgba(28, 28, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ms-scope:not([data-ms-theme="light"]) {
+    --bg:             #000000;
+    --bg-elevated:    #1c1c1e;
+    --bg-grouped:     #0a0a0c;
+    --fill:           rgba(120, 120, 128, 0.24);
+    --fill-strong:    rgba(120, 120, 128, 0.36);
+    --separator:      rgba(84, 84, 88, 0.45);
+    --text:           #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary:  #6e6e73;
+
+    --blue:   #0a84ff;
+    --green:  #30d158;
+    --orange: #ff9f0a;
+    --red:    #ff453a;
+    --purple: #bf5af2;
+    --teal:   #40c8e0;
+    --pink:   #ff375f;
+    --indigo: #5e5ce6;
+
+    --glass-bg:     rgba(28, 28, 30, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.6);
+  }
+}

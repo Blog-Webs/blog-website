@@ -1,0 +1,22 @@
+{
+  "name": "MyStudy — Personal Learning Hub",
+  "short_name": "MyStudy",
+  "description": "Private study tracker, YouTube course player, notes, streaks, and reminders.",
+  "start_url": "/mystudy",
+  "scope": "/mystudy",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#0071e3",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

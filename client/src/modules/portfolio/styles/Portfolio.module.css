@@ -1,0 +1,288 @@
+/* Scoped CSS Module for Tanish Dewase's Apple-Inspired Liquid Glass Portfolio */
+/* Isolated completely from global application styles */
+
+.portfolioRoot {
+  --sf-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --sf-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --sf-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Balanced Apple Dark & Light Palette */
+  --dark-bg: #000000;
+  --dark-elevated: #0a0a0c;
+  --dark-card: rgba(28, 28, 32, 0.56);
+  --dark-border: rgba(255, 255, 255, 0.12);
+  --dark-specular: rgba(255, 255, 255, 0.22);
+
+  --light-bg: #f5f5f7;
+  --light-elevated: #ffffff;
+  --light-card: rgba(255, 255, 255, 0.72);
+  --light-border: rgba(15, 23, 42, 0.08);
+  --light-ink: #1d1d1f;
+  --light-muted: #6e6e73;
+
+  --apple-blue: #0071e3;
+  --apple-blue-light: #2997ff;
+  --apple-cyan: #5ac8fa;
+  --apple-indigo: #5e5ce6;
+
+  font-family: var(--sf-text);
+  background-color: var(--dark-bg);
+  color: #f5f5f7;
+  min-height: 100vh;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.portfolioRoot h1,
+.portfolioRoot h2,
+.portfolioRoot h3,
+.portfolioRoot h4 {
+  font-family: var(--sf-display);
+  letter-spacing: -0.025em;
+}
+
+.monoTag {
+  font-family: var(--sf-mono);
+}
+
+/* ── Liquid Glass Surfaces ─────────────────────────────────────────────────── */
+
+.glassNavDark {
+  background: rgba(16, 16, 20, 0.62);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.glassNavLight {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 34px rgba(15, 23, 42, 0.08);
+}
+
+.glassCardDark {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: saturate(165%) blur(24px);
+  -webkit-backdrop-filter: saturate(165%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.42);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glassCardDark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 28px 64px rgba(0, 0, 0, 0.56);
+}
+
+.glassCardLight {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px rgba(15, 23, 42, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glassCardLight:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 113, 227, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 22px 48px rgba(15, 23, 42, 0.1);
+}
+
+.glassButtonPrimary {
+  background: linear-gradient(180deg, #2997ff 0%, #0071e3 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 26px rgba(0, 113, 227, 0.32);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.glassButtonPrimary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 32px rgba(0, 113, 227, 0.42);
+}
+
+.glassButtonSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.glassButtonSecondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.glassButtonLight {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #1d1d1f;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.glassButtonLight:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* ── Ambient Floating Gradients ────────────────────────────────────────────── */
+
+@keyframes ambientDriftOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambientDriftTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.08);
+  }
+}
+
+.orbOne {
+  animation: ambientDriftOne 14s ease-in-out infinite;
+}
+
+.orbTwo {
+  animation: ambientDriftTwo 18s ease-in-out infinite;
+}
+
+/* ── Scroll Reveal Animations ──────────────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroTitleGradient {
+  background: linear-gradient(180deg, #ffffff 0%, #c7d2fe 58%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Section Surfaces ──────────────────────────────────────────────────────── */
+
+.sectionDark {
+  background-color: #000000;
+  color: #f5f5f7;
+}
+
+.sectionElevatedDark {
+  background: radial-gradient(circle at 50% 0%, #111827 0%, #050507 65%, #000000 100%);
+  color: #f5f5f7;
+}
+
+.sectionLight {
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* ── Print Resume Sheet ────────────────────────────────────────────────────── */
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .printSheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ── Reduced Motion Accessibility ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolioRoot {
+    scroll-behavior: auto;
+  }
+  .orbOne,
+  .orbTwo {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .glassCardDark:hover,
+  .glassCardLight:hover,
+  .glassButtonPrimary:hover,
+  .glassButtonSecondary:hover,
+  .glassButtonLight:hover {
+    transform: none !important;
+  }
+}
