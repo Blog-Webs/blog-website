@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/mystudy.css';
 import { ToastProvider } from '../components/ui/Toast';
 import { MyStudyAuthGate } from '../components/auth/MyStudyAuthGate';
+import { MyStudyErrorBoundary } from '../components/ui/MyStudyErrorBoundary';
 import { MyStudyProvider } from '../context/MyStudyContext';
 import MyStudyLayout from '../components/layout/MyStudyLayout';
 
@@ -60,33 +61,35 @@ export function MyStudyRoutes() {
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
-        <MyStudyAuthGate>
-          <MyStudyProvider>
-            <Suspense fallback={<div className="ms-scope p-8"><PageSkeleton /></div>}>
-              <Routes>
-                <Route element={<MyStudyLayout />}>
-                  <Route index element={<TodayDashboard />} />
-                  <Route path="courses" element={<CoursesPage />} />
-                  <Route path="course/:courseId" element={<CourseDetailPage />} />
-                  <Route path="course/:courseId/lesson/:topicId" element={<LessonPlayerPage />} />
-                  <Route path="playlists" element={<PlaylistsPage />} />
-                  <Route path="notes" element={<NotesPage />} />
-                  <Route path="calendar" element={<CalendarPage />} />
-                  <Route path="reminders" element={<RemindersPage />} />
-                  <Route path="flashcards" element={<FlashcardsPage />} />
-                  <Route path="recap" element={<WeeklyRecapPage />} />
-                  <Route path="analytics" element={<AnalyticsPage />} />
-                  <Route path="tools" element={<ToolsPage />} />
-                  <Route path="badges" element={<MotivationPage />} />
-                  <Route path="kanban" element={<KanbanPage />} />
-                  <Route path="public" element={<PublicShowcasePage />} />
-                  <Route path="settings" element={<SettingsPage />} />
-                  <Route path="*" element={<Navigate to="/mystudy" replace />} />
-                </Route>
-              </Routes>
-            </Suspense>
-          </MyStudyProvider>
-        </MyStudyAuthGate>
+        <MyStudyErrorBoundary>
+          <MyStudyAuthGate>
+            <MyStudyProvider>
+              <Suspense fallback={<div className="ms-scope p-8"><PageSkeleton /></div>}>
+                <Routes>
+                  <Route element={<MyStudyLayout />}>
+                    <Route index element={<TodayDashboard />} />
+                    <Route path="courses" element={<CoursesPage />} />
+                    <Route path="course/:courseId" element={<CourseDetailPage />} />
+                    <Route path="course/:courseId/lesson/:topicId" element={<LessonPlayerPage />} />
+                    <Route path="playlists" element={<PlaylistsPage />} />
+                    <Route path="notes" element={<NotesPage />} />
+                    <Route path="calendar" element={<CalendarPage />} />
+                    <Route path="reminders" element={<RemindersPage />} />
+                    <Route path="flashcards" element={<FlashcardsPage />} />
+                    <Route path="recap" element={<WeeklyRecapPage />} />
+                    <Route path="analytics" element={<AnalyticsPage />} />
+                    <Route path="tools" element={<ToolsPage />} />
+                    <Route path="badges" element={<MotivationPage />} />
+                    <Route path="kanban" element={<KanbanPage />} />
+                    <Route path="public" element={<PublicShowcasePage />} />
+                    <Route path="settings" element={<SettingsPage />} />
+                    <Route path="*" element={<Navigate to="/mystudy" replace />} />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </MyStudyProvider>
+          </MyStudyAuthGate>
+        </MyStudyErrorBoundary>
       </ToastProvider>
     </MotionConfig>
   );

@@ -1,19 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 import { getGreeting } from '../../data/dateUtils';
 import PandaMascot from './PandaMascot';
 
 /**
- * Momentum-style live clock + greeting hero with optional clean-view toggle
- * and the animated panda mascot peeking above the user's name.
+ * Momentum-style live clock + greeting hero with the animated panda mascot
+ * peeking above the user's name. Nothing sits above the clock.
  */
 export function GreetingClock({
   firstName = 'Scholar',
   timeZone = 'Asia/Kolkata',
   focusText = '',
   onSaveFocus,
-  cleanView = false,
-  onToggleCleanView,
   overWallpaper = false,
 }) {
   const [now, setNow] = useState(() => new Date());
@@ -43,33 +40,12 @@ export function GreetingClock({
   };
 
   return (
-    <div
-      className={`relative text-center flex flex-col items-center gap-3 ${
-        cleanView ? 'py-16 sm:py-24' : 'pt-6 sm:pt-10 pb-2'
-      }`}
-    >
-      {/* Clean View Toggle Button */}
-      {onToggleCleanView && (
-        <button
-          type="button"
-          onClick={onToggleCleanView}
-          aria-label={cleanView ? 'Exit clean view (Shift+F)' : 'Enter clean view (Shift+F)'}
-          title={cleanView ? 'Exit clean view (Shift+F)' : 'Clean view (Shift+F)'}
-          className="ms-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium cursor-pointer transition-transform hover:scale-105 mb-2"
-          style={{
-            color: overWallpaper ? 'rgba(255,255,255,0.9)' : 'var(--text-secondary)',
-          }}
-        >
-          {cleanView ? <Eye size={13} /> : <EyeOff size={13} />}
-          <span>{cleanView ? 'Show dashboard' : 'Clean view'}</span>
-        </button>
-      )}
-
+    <div className="relative text-center flex flex-col items-center gap-3 pt-4 sm:pt-8 pb-2">
       {/* Big Centred Clock */}
       <div
         className="font-bold tracking-tight leading-none ms-tabular select-none"
         style={{
-          fontSize: cleanView ? 'clamp(64px, 12vw, 132px)' : 'clamp(52px, 9vw, 96px)',
+          fontSize: 'clamp(52px, 9vw, 96px)',
           color: overWallpaper ? '#ffffff' : 'var(--text)',
           textShadow: overWallpaper ? '0 6px 28px rgba(0,0,0,0.38)' : 'none',
         }}
@@ -77,7 +53,7 @@ export function GreetingClock({
         {timeString}
       </div>
 
-      {/* Greeting + Name (no rounded pill) + Small Animated Panda popping from name */}
+      {/* Greeting + Name (no rounded pill) + Small Animated Panda */}
       <h1
         className="ms-greeting mt-10 sm:mt-12"
         style={{

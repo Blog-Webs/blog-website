@@ -1,8 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../../core/context/AuthContext';
 import {
+  fetchCloudStudyState,
   generateId,
+  hasStudyData,
   loadStudyState,
+  readSyncStudyState,
+  saveCloudStudyState,
   saveStudyState,
 } from '../data/repository';
 import { computeStudyStats, getLocalDateKey } from '../data/dateUtils';
@@ -21,44 +25,98 @@ export function MyStudyProvider({ children }) {
   const { user } = useAuth();
   const userId = user?._id || user?.id || user?.email || 'local';
 
-  const [state, setState] = useState(null);
+  const [state, setState] = useState(() => readSyncStudyState(userId));
   const [hydrated, setHydrated] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('saved'); // 'saved' | 'saving'
+  const [saveStatus, setSaveStatus] = useState('saved'); // 'saved' | 'saving' | 'synced'
   const saveTimerRef = useRef(null);
+  const cloudTimerRef = useRef(null);
+  const stateRef = useRef(null);
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  // Load local immediately, then reconcile with cloud account state (latest edit wins)
+  const syncFromCloud = useCallback(async (localSnapshot) => {
+    if (!user) return;
+    const cloud = await fetchCloudStudyState();
+    if (!cloud) return;
+
+    const localTs = localSnapshot?.updatedAt ? Date.parse(localSnapshot.updatedAt) : 0;
+    const cloudTs = cloud.updatedAt ? Date.parse(cloud.updatedAt) : 0;
+
+    if (cloud.state && (cloudTs > localTs || (!hasStudyData(localSnapshot) && hasStudyData(cloud.state)))) {
+      const merged = { ...cloud.state, updatedAt: cloud.updatedAt || new Date().toISOString() };
+      setState(merged);
+      await saveStudyState(merged, userId);
+      setSaveStatus('synced');
+    } else if (!cloud.state && hasStudyData(localSnapshot)) {
+      const stamped = { ...localSnapshot, updatedAt: localSnapshot.updatedAt || new Date().toISOString() };
+      const ok = await saveCloudStudyState(stamped);
+      if (ok) setSaveStatus('synced');
+    } else if (localSnapshot && localTs > cloudTs) {
+      const ok = await saveCloudStudyState(localSnapshot);
+      if (ok) setSaveStatus('synced');
+    }
+  }, [user, userId]);
 
   useEffect(() => {
     let active = true;
     loadStudyState(userId).then((loaded) => {
-      if (active) {
-        setState(loaded);
-        setHydrated(true);
+      if (!active) return;
+      setState(loaded);
+      setHydrated(true);
+      if (user) {
+        syncFromCloud(loaded);
       }
     });
     return () => {
       active = false;
     };
-  }, [userId]);
+  }, [userId, user, syncFromCloud]);
+
+  // Re-sync when user returns to this tab/window on another device
+  useEffect(() => {
+    if (!user) return undefined;
+    const onFocus = () => {
+      if (stateRef.current) syncFromCloud(stateRef.current);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [user, syncFromCloud]);
 
   const updateState = useCallback(
     (updater) => {
       setState((prev) => {
         if (!prev) return prev;
-        const next = typeof updater === 'function' ? updater(prev) : updater;
+        const rawNext = typeof updater === 'function' ? updater(prev) : updater;
+        const next = { ...rawNext, updatedAt: new Date().toISOString() };
         setSaveStatus('saving');
+
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         saveTimerRef.current = setTimeout(async () => {
           await saveStudyState(next, userId);
-          setSaveStatus('saved');
+          setSaveStatus((s) => (s === 'synced' ? 'synced' : 'saved'));
         }, 250);
+
+        if (user) {
+          if (cloudTimerRef.current) clearTimeout(cloudTimerRef.current);
+          cloudTimerRef.current = setTimeout(async () => {
+            const ok = await saveCloudStudyState(next);
+            if (ok) setSaveStatus('synced');
+          }, 900);
+        }
+
         return next;
       });
     },
-    [userId]
+    [user, userId]
   );
 
   useEffect(() => {
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      if (cloudTimerRef.current) clearTimeout(cloudTimerRef.current);
     };
   }, []);
 

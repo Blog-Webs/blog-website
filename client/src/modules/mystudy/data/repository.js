@@ -2,6 +2,7 @@
 // Primary backend recommendation: Supabase (Postgres + Auth + RLS) for relational sync.
 // Includes full IndexedDB + localStorage offline fallback & JSON backup export/import.
 
+import api, { getToken } from '../../core/api/client';
 import {
   createInitialData,
   DEFAULT_PUBLIC_SHOWCASE,
@@ -105,6 +106,23 @@ export function normalizeState(raw) {
   };
 }
 
+/**
+ * Synchronous initial read from localStorage so React renders immediately on
+ * first paint with zero blank/null flash. Falls back to an empty workspace.
+ */
+export function readSyncStudyState(userId = 'local') {
+  if (isBrowser()) {
+    try {
+      const key = `${STORAGE_KEY}:${userId}`;
+      const raw = window.localStorage.getItem(key);
+      if (raw) return normalizeState(JSON.parse(raw));
+    } catch {
+      // Ignore malformed storage
+    }
+  }
+  return createInitialData();
+}
+
 export async function loadStudyState(userId = 'local') {
   const key = `${STORAGE_KEY}:${userId}`;
   // 1. Try IndexedDB first (larger quota for rich BlockNote docs)
@@ -125,6 +143,51 @@ export async function loadStudyState(userId = 'local') {
   const initial = createInitialData();
   await saveStudyState(initial, userId);
   return initial;
+}
+
+export function hasStudyData(state) {
+  if (!state) return false;
+  return Boolean(
+    (state.courses?.length || 0) > 0 ||
+    (state.topics?.length || 0) > 0 ||
+    (state.notes?.length || 0) > 0 ||
+    (state.flashcards?.length || 0) > 0 ||
+    (state.studySessions?.length || 0) > 0 ||
+    (state.playlists?.length || 0) > 0 ||
+    (state.reminders?.length || 0) > 0
+  );
+}
+
+/**
+ * Fetch authenticated user's synced workspace from MongoDB (/api/mystudy/state).
+ * Uses cache-busting param to bypass axios 30s GET cache.
+ */
+export async function fetchCloudStudyState() {
+  if (!getToken()) return null;
+  try {
+    const { data } = await api.get('/mystudy/state', { params: { _t: Date.now() } });
+    if (!data?.state) return { state: null, updatedAt: null };
+    return {
+      state: normalizeState(data.state),
+      updatedAt: data.updatedAt || null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Push authenticated user's workspace to MongoDB (/api/mystudy/state).
+ */
+export async function saveCloudStudyState(state) {
+  if (!getToken() || !state) return false;
+  try {
+    const updatedAt = state.updatedAt || new Date().toISOString();
+    await api.put('/mystudy/state', { state, updatedAt });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function saveStudyState(state, userId = 'local') {

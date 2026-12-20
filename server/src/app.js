@@ -119,6 +119,10 @@ app.use('/api/coding', codingRoutes);
 const roadmapRoutes = require('./modules/roadmap/routes/index');
 app.use('/api/roadmap', roadmapRoutes);
 
+// ── MyStudy Cross-Device Account Sync (new, additive) ────────────────────────
+const mystudyRoutes = require('./modules/mystudy/mystudyRoutes');
+app.use('/api/mystudy', mystudyRoutes);
+
 // 404 handler
 app.use('/api', (req, res) => {
   res.status(404).json({ message: 'API route not found.' });

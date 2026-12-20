@@ -48,8 +48,25 @@ export function LessonPlayerPage() {
   } = useMyStudy();
   const { showToast } = useToast();
 
-  const [showSidebar, setShowSidebar] = useState(true);
-  const [theatreMode, setTheatreMode] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(false);
+  const [theatreMode, setTheatreMode] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('mystudy_theatre') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleTheatreMode = useCallback(() => {
+    setTheatreMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('mystudy_theatre', next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
   const [showUrlEditor, setShowUrlEditor] = useState(false);
   const [urlDraft, setUrlDraft] = useState('');
   const [editingTitle, setEditingTitle] = useState(false);
@@ -102,7 +119,7 @@ export function LessonPlayerPage() {
       if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
       if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        setTheatreMode((m) => !m);
+        toggleTheatreMode();
       } else if (e.key === '[' && prevTopic) {
         navigate(`/mystudy/course/${courseId}/lesson/${prevTopic.id}`);
       } else if (e.key === ']' && nextTopic) {
@@ -111,7 +128,7 @@ export function LessonPlayerPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [courseId, prevTopic, nextTopic, navigate]);
+  }, [courseId, prevTopic, nextTopic, navigate, toggleTheatreMode]);
 
   const isDark =
     state?.settings?.theme === 'dark' ||
@@ -281,11 +298,11 @@ export function LessonPlayerPage() {
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => setTheatreMode((m) => !m)}
-            title="Focus / Theatre mode (T)"
+            onClick={toggleTheatreMode}
+            title="Theatre mode (T)"
           >
             <Focus size={14} />
-            <span className="hidden sm:inline">{theatreMode ? 'Exit Focus' : 'Focus'}</span>
+            <span className="hidden sm:inline">{theatreMode ? 'Exit Theatre' : 'Theatre'}</span>
           </Button>
 
           <Button
@@ -505,15 +522,15 @@ export function LessonPlayerPage() {
           </aside>
         )}
 
-        {/* Video Left + Notes Right */}
+        {/* Video Hero (~72% width, max 1100px) Left + Notes Right */}
         <div
           className={`grid grid-cols-1 gap-5 ${
-            theatreMode ? '' : 'lg:grid-cols-12'
+            theatreMode ? '' : 'lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)]'
           }`}
         >
-          <div className={`${theatreMode ? 'w-full' : 'lg:col-span-7'} space-y-4`}>
+          <div className={`${theatreMode ? 'w-full' : 'w-full max-w-[1100px]'} space-y-4`}>
             <Suspense
-              fallback={<div className="aspect-video rounded-[28px] ms-skeleton" />}
+              fallback={<div className="aspect-video w-full rounded-[28px] ms-skeleton" />}
             >
               <YouTubePlayer
                 ref={playerRef}
@@ -522,7 +539,7 @@ export function LessonPlayerPage() {
                 startSeconds={topic.lastTimestamp}
                 autoMarkDone={state.settings.autoMarkDoneOnEnd}
                 theatreMode={theatreMode}
-                onToggleTheatre={() => setTheatreMode((m) => !m)}
+                onToggleTheatre={toggleTheatreMode}
                 onProgress={handleProgress}
                 onAddTimestampNote={(sec) => {
                   setTimestampReq({ id: Date.now(), label: formatDuration(sec) });
@@ -601,7 +618,7 @@ export function LessonPlayerPage() {
             />
           </div>
 
-          <div className={theatreMode ? 'w-full' : 'lg:col-span-5'}>
+          <div className={theatreMode ? 'w-full' : 'min-w-0'}>
             <Suspense
               fallback={<div className="h-[380px] rounded-[22px] ms-skeleton" />}
             >

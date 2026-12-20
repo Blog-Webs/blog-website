@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Bell, Brain, CheckCircle2, Clock, Play, Snowflake } from 'lucide-react';
@@ -36,23 +36,8 @@ export function TodayDashboard() {
   const [intentionDraft, setIntentionDraft] = useState('');
   const [reflectionDraft, setReflectionDraft] = useState('');
   const [mood, setMood] = useState(4);
-  const [cleanView, setCleanView] = useState(false);
   const [activeWallpaper, setActiveWallpaper] = useState(null);
   const [quoteOffset, setQuoteOffset] = useState(0);
-
-  // Keyboard shortcut: Shift+F toggles Clean View
-  useEffect(() => {
-    const onKey = (e) => {
-      const tag = e.target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
-      if (e.shiftKey && e.key.toLowerCase() === 'f') {
-        e.preventDefault();
-        setCleanView((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
 
   const handleWallpaperResolved = useCallback((wp) => {
     setActiveWallpaper(wp);
@@ -187,39 +172,32 @@ export function TodayDashboard() {
               setDailyIntention(stats.todayKey, val);
               showToast({ type: 'success', message: 'Focus saved for today!' });
             }}
-            cleanView={cleanView}
-            onToggleCleanView={() => setCleanView((prev) => !prev)}
             overWallpaper={wpSettings.enabled}
           />
 
-          {!cleanView && (
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
-              {stats.dueCardsCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => navigate('/mystudy/flashcards')}
-                  className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold cursor-pointer"
-                  style={{ color: wpSettings.enabled ? '#7ec0ff' : 'var(--blue)' }}
-                >
-                  <Brain size={14} />
-                  {stats.dueCardsCount} flashcards due today
-                </button>
-              )}
-              {stats.freezeAppliedRecently && (
-                <span
-                  className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold"
-                  style={{ color: wpSettings.enabled ? '#7ee6f5' : 'var(--teal)' }}
-                >
-                  <Snowflake size={14} />
-                  Freeze used
-                </span>
-              )}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
+            {stats.dueCardsCount > 0 && (
+              <button
+                type="button"
+                onClick={() => navigate('/mystudy/flashcards')}
+                className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold cursor-pointer"
+                style={{ color: wpSettings.enabled ? '#7ec0ff' : 'var(--blue)' }}
+              >
+                <Brain size={14} />
+                {stats.dueCardsCount} flashcards due today
+              </button>
+            )}
+            {stats.freezeAppliedRecently && (
+              <span
+                className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold"
+                style={{ color: wpSettings.enabled ? '#7ee6f5' : 'var(--teal)' }}
+              >
+                <Snowflake size={14} />
+                Freeze used
+              </span>
+            )}
+          </div>
         </motion.section>
-
-        {!cleanView && (
-          <>
 
       {/* ── Daily Intention & Quick Reflection ───────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -582,8 +560,6 @@ export function TodayDashboard() {
           )}
         </Card>
       </div>
-          </>
-        )}
 
         {/* ── Daily Motivation Quote ──────────────────────────────────────── */}
         <DailyQuote

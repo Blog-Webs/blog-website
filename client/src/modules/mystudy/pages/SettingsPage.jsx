@@ -128,7 +128,7 @@ export function SettingsPage() {
 
       <ListGroup
         title="Daily Wallpaper & Quotes"
-        footer="Uses Unsplash/Pexels via /api/wallpaper proxy when configured, otherwise bundled offline aurora horizons. Press Shift+F on Today for Clean view."
+        footer="Uses Unsplash/Pexels via /api/wallpaper proxy when configured, otherwise bundled offline aurora horizons."
       >
         <ListRow
           title="Enable Daily Wallpaper"

@@ -2,35 +2,42 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, ArrowLeft, Sparkles } from 'lucide-react';
 import { useAuth } from '../../../core/context/AuthContext';
+import { getToken } from '../../../core/api/client';
 import GoogleSignInButton from '../../../core/components/ui/GoogleSignInButton';
 import Button from '../ui/Button';
 
 /**
- * Protects /mystudy behind authentication.
- * Uses the existing Google Sign-In flow. When no Google Client ID is configured
- * in local dev, allows entering private local-only workspace mode.
+ * Protects /mystudy behind authentication WITHOUT blocking cold first paint.
+ * If a cached JWT token exists while AuthContext verifies /api/auth/me in the
+ * background, renders children optimistically; redirects to login only if
+ * verification fails.
  */
 export function MyStudyAuthGate({ children }) {
   const { user, loading } = useAuth();
   const [localSession, setLocalSession] = useState(
     () => typeof window !== 'undefined' && window.sessionStorage.getItem('mystudy_local_unlock') === '1'
   );
+  const hasCachedToken = typeof window !== 'undefined' && Boolean(getToken());
 
+  // Never block first paint when a cached token exists — verify in background
+  if (user || localSession || (loading && hasCachedToken)) {
+    return children;
+  }
+
+  // Only show a minimal shell skeleton briefly if there is no cached token AND still loading
   if (loading) {
     return (
-      <div className="ms-scope flex items-center justify-center min-h-screen px-6">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 rounded-full mx-auto ms-skeleton" />
-          <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-            Loading MyStudy…
-          </p>
+      <div className="ms-scope flex min-h-screen">
+        <div className="hidden lg:block w-[240px] shrink-0 ms-glass" />
+        <div className="flex-1 p-8 space-y-5">
+          <div className="h-10 w-56 ms-skeleton" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="h-44 rounded-[22px] ms-skeleton" />
+            <div className="h-44 rounded-[22px] ms-skeleton" />
+          </div>
         </div>
       </div>
     );
-  }
-
-  if (user || localSession) {
-    return children;
   }
 
   const unlockLocal = () => {

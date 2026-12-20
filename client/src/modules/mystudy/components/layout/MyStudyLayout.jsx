@@ -290,7 +290,11 @@ export function MyStudyLayout() {
                   background: saveStatus === 'saving' ? 'var(--orange)' : 'var(--green)',
                 }}
               />
-              {saveStatus === 'saving' ? 'Saving…' : 'Saved locally'}
+              {saveStatus === 'saving'
+                ? 'Saving…'
+                : saveStatus === 'synced'
+                  ? 'Synced to account'
+                  : 'Saved locally'}
             </span>
           </div>
 
@@ -329,7 +333,11 @@ export function MyStudyLayout() {
         </header>
 
         {/* Route Content with smooth fade + 12px slide up */}
-        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 lg:pb-12">
+        <main
+          className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 lg:pb-12 ${
+            location.pathname.includes('/lesson/') ? 'max-w-[1440px]' : 'max-w-[1200px]'
+          }`}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
