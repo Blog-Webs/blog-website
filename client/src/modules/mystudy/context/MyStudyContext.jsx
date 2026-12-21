@@ -36,27 +36,32 @@ export function MyStudyProvider({ children }) {
     stateRef.current = state;
   }, [state]);
 
-  // Load local immediately, then reconcile with cloud account state (latest edit wins)
+  // Load local immediately, then reconcile with cloud account state.
+  // Safety rule: an EMPTY local workspace must NEVER overwrite a non-empty cloud workspace.
   const syncFromCloud = useCallback(async (localSnapshot) => {
     if (!user) return;
     const cloud = await fetchCloudStudyState();
     if (!cloud) return;
 
+    const localHas = hasStudyData(localSnapshot);
+    const cloudHas = hasStudyData(cloud.state);
     const localTs = localSnapshot?.updatedAt ? Date.parse(localSnapshot.updatedAt) : 0;
     const cloudTs = cloud.updatedAt ? Date.parse(cloud.updatedAt) : 0;
 
-    if (cloud.state && (cloudTs > localTs || (!hasStudyData(localSnapshot) && hasStudyData(cloud.state)))) {
+    if (cloud.state && ((cloudHas && !localHas) || (cloudTs > localTs && (cloudHas || !localHas)))) {
       const merged = { ...cloud.state, updatedAt: cloud.updatedAt || new Date().toISOString() };
       setState(merged);
       await saveStudyState(merged, userId);
       setSaveStatus('synced');
-    } else if (!cloud.state && hasStudyData(localSnapshot)) {
+    } else if (!cloud.state && localHas) {
       const stamped = { ...localSnapshot, updatedAt: localSnapshot.updatedAt || new Date().toISOString() };
       const ok = await saveCloudStudyState(stamped);
-      if (ok) setSaveStatus('synced');
-    } else if (localSnapshot && localTs > cloudTs) {
+      setSaveStatus(ok ? 'synced' : 'error');
+    } else if (localSnapshot && localHas && localTs > cloudTs) {
       const ok = await saveCloudStudyState(localSnapshot);
-      if (ok) setSaveStatus('synced');
+      setSaveStatus(ok ? 'synced' : 'error');
+    } else if (cloud.state) {
+      setSaveStatus('synced');
     }
   }, [user, userId]);
 
@@ -75,14 +80,25 @@ export function MyStudyProvider({ children }) {
     };
   }, [userId, user, syncFromCloud]);
 
-  // Re-sync when user returns to this tab/window on another device
+  // Re-sync when user returns to this tab/window or periodically every 30s
   useEffect(() => {
     if (!user) return undefined;
     const onFocus = () => {
       if (stateRef.current) syncFromCloud(stateRef.current);
     };
+    const onVisibility = () => {
+      if (!document.hidden && stateRef.current) syncFromCloud(stateRef.current);
+    };
+    const interval = window.setInterval(() => {
+      if (!document.hidden && stateRef.current) syncFromCloud(stateRef.current);
+    }, 30000);
     window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.clearInterval(interval);
+    };
   }, [user, syncFromCloud]);
 
   const updateState = useCallback(
@@ -103,7 +119,7 @@ export function MyStudyProvider({ children }) {
           if (cloudTimerRef.current) clearTimeout(cloudTimerRef.current);
           cloudTimerRef.current = setTimeout(async () => {
             const ok = await saveCloudStudyState(next);
-            if (ok) setSaveStatus('synced');
+            setSaveStatus(ok ? 'synced' : 'error');
           }, 900);
         }
 

@@ -154,7 +154,12 @@ export function hasStudyData(state) {
     (state.flashcards?.length || 0) > 0 ||
     (state.studySessions?.length || 0) > 0 ||
     (state.playlists?.length || 0) > 0 ||
-    (state.reminders?.length || 0) > 0
+    (state.reminders?.length || 0) > 0 ||
+    (state.snippets?.length || 0) > 0 ||
+    (state.resources?.length || 0) > 0 ||
+    (state.projects?.length || 0) > 0 ||
+    (state.countdowns?.length || 0) > 0 ||
+    (state.captures?.length || 0) > 0
   );
 }
 
@@ -171,7 +176,8 @@ export async function fetchCloudStudyState() {
       state: normalizeState(data.state),
       updatedAt: data.updatedAt || null,
     };
-  } catch {
+  } catch (err) {
+    console.warn('[MyStudy Sync] Failed to fetch cloud state:', err?.response?.status || err?.message);
     return null;
   }
 }
@@ -185,7 +191,8 @@ export async function saveCloudStudyState(state) {
     const updatedAt = state.updatedAt || new Date().toISOString();
     await api.put('/mystudy/state', { state, updatedAt });
     return true;
-  } catch {
+  } catch (err) {
+    console.warn('[MyStudy Sync] Failed to save cloud state:', err?.response?.status || err?.message);
     return false;
   }
 }

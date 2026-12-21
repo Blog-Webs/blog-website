@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   BarChart3,
   Bell,
@@ -31,6 +31,7 @@ import QuickCapture from './QuickCapture';
 import ShortcutsHelpModal from './ShortcutsHelpModal';
 import Sheet from '../ui/Sheet';
 import StreakFlame from '../ui/StreakFlame';
+import mystudyLogo from '../../assets/mystudy-logo.svg';
 
 const SIDEBAR_ITEMS = [
   { to: '/mystudy', label: 'Today', icon: Home, end: true },
@@ -135,12 +136,13 @@ export function MyStudyLayout() {
         <div className="flex items-center justify-between px-4 h-16 shrink-0">
           {!collapsed && (
             <Link to="/mystudy" className="flex items-center gap-2.5 min-w-0">
-              <div
-                className="ms-squircle w-8 h-8 text-[15px] font-bold text-white"
-                style={{ background: 'linear-gradient(145deg, var(--blue), var(--indigo))' }}
-              >
-                M
-              </div>
+              <img
+                src={mystudyLogo}
+                alt="MyStudy logo"
+                className="w-8 h-8 rounded-[9px] shrink-0 object-contain"
+                style={{ boxShadow: '0 2px 8px rgba(94, 92, 230, 0.35)' }}
+                draggable={false}
+              />
               <span className="text-[16px] font-semibold tracking-tight truncate" style={{ color: 'var(--text)' }}>
                 MyStudy
               </span>
@@ -287,14 +289,21 @@ export function MyStudyLayout() {
               <span
                 className="w-1.5 h-1.5 rounded-full"
                 style={{
-                  background: saveStatus === 'saving' ? 'var(--orange)' : 'var(--green)',
+                  background:
+                    saveStatus === 'saving'
+                      ? 'var(--orange)'
+                      : saveStatus === 'error'
+                        ? 'var(--red)'
+                        : 'var(--green)',
                 }}
               />
               {saveStatus === 'saving'
                 ? 'Saving…'
-                : saveStatus === 'synced'
-                  ? 'Synced to account'
-                  : 'Saved locally'}
+                : saveStatus === 'error'
+                  ? 'Sync failed'
+                  : saveStatus === 'synced'
+                    ? 'Synced to account'
+                    : 'Saved locally'}
             </span>
           </div>
 
@@ -332,23 +341,32 @@ export function MyStudyLayout() {
           </div>
         </header>
 
-        {/* Route Content with smooth fade + 12px slide up */}
+        {/* Route Content with smooth fade + slide up (no AnimatePresence mode="wait" deadlock with React.lazy) */}
         <main
           className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 lg:pb-12 ${
             location.pathname.includes('/lesson/') ? 'max-w-[1440px]' : 'max-w-[1200px]'
           }`}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0.01, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+          >
+            <Suspense
+              fallback={
+                <div className="space-y-5 py-4">
+                  <div className="h-10 w-64 ms-skeleton" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="h-44 rounded-[22px] ms-skeleton" />
+                    <div className="h-44 rounded-[22px] ms-skeleton" />
+                  </div>
+                </div>
+              }
             >
               <Outlet />
-            </motion.div>
-          </AnimatePresence>
+            </Suspense>
+          </motion.div>
         </main>
       </div>
 

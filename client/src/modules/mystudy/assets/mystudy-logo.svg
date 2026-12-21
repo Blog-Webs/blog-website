@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MyStudy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cff"/>
+      <stop offset=".5" stop-color="#5e5ce6"/>
+      <stop offset="1" stop-color="#0a84ff"/>
+    </linearGradient>
+    <linearGradient id="play" x1="236" y1="112" x2="300" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd45a"/>
+      <stop offset="1" stop-color="#ff9f0a"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="25%" cy="12%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="115" fill="url(#gloss)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="113.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+  <g transform="translate(0,4)">
+    <ellipse cx="256" cy="384" rx="140" ry="14" fill="#000" opacity=".22" filter="url(#blur)"/>
+    <g stroke="#ffffff" stroke-width="10" stroke-linejoin="round" fill="#ffffff">
+      <path d="M250 372 C214 342 158 334 104 348 L104 188 C158 174 214 182 250 214 Z" opacity=".98"/>
+      <path d="M262 372 C298 342 354 334 408 348 L408 188 C354 174 298 182 262 214 Z" opacity=".88"/>
+    </g>
+    <g fill="none" stroke="#5e5ce6" stroke-width="8" stroke-linecap="round" opacity=".22">
+      <path d="M134 226 C170 218 206 226 232 246"/>
+      <path d="M134 266 C170 258 206 266 232 286"/>
+      <path d="M378 226 C342 218 306 226 280 246"/>
+      <path d="M378 266 C342 258 306 266 280 286"/>
+    </g>
+    <path d="M236 112 L236 188 L300 150 Z" fill="url(#play)" stroke="url(#play)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M340 104 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#ffd45a"/>
+    <path d="M170 128 l3.5 10 10 3.5 -10 3.5 -3.5 10 -3.5 -10 -10 -3.5 10 -3.5z" fill="#ffd45a" opacity=".85"/>
+  </g>
+</svg>
