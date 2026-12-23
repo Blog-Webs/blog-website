@@ -21,6 +21,7 @@ import {
 import { useMyStudy } from '../context/MyStudyContext';
 import { formatShortDate } from '../data/dateUtils';
 import {
+  AVATAR_CATEGORIES,
   compressAvatarFile,
   DEFAULT_PROFILE,
   exportProfileCardPng,
@@ -31,13 +32,13 @@ import {
 } from '../data/profile';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
-import SegmentedControl from '../components/ui/SegmentedControl';
 import Sheet from '../components/ui/Sheet';
 import Toggle from '../components/ui/Toggle';
 import Heatmap from '../components/ui/Heatmap';
 import { ProgressRing } from '../components/ui/ProgressRing';
 import { TelegramEmoji } from '../components/ui/TelegramEmoji';
 import { BadgeArt } from '../components/ui/BadgeArt';
+import { MemojiAvatar } from '../components/ui/MemojiAvatar';
 import { useToast } from '../components/ui/Toast';
 
 export function ProfilePage() {
@@ -45,8 +46,8 @@ export function ProfilePage() {
   const { showToast } = useToast();
   const fileRef = useRef(null);
 
-  const [badgeFilter, setBadgeFilter] = useState('all'); // 'all' | 'earned' | 'locked'
   const [badgeCategory, setBadgeCategory] = useState('All');
+  const [avatarCategory, setAvatarCategory] = useState('All');
   const [selectedBadge, setSelectedBadge] = useState(null);
   const [editOpen, setEditOpen] = useState(false);
 
@@ -79,20 +80,15 @@ export function ProfilePage() {
   );
 
   const categories = useMemo(() => {
-    const set = new Set(badges.map((b) => b.category).filter(Boolean));
+    const set = new Set(unlockedBadges.map((b) => b.category).filter(Boolean));
     return ['All', ...Array.from(set)];
-  }, [badges]);
+  }, [unlockedBadges]);
 
   const filteredBadges = useMemo(() => {
-    return badges
-      .filter((b) => {
-        if (badgeFilter === 'earned' && !b.unlocked) return false;
-        if (badgeFilter === 'locked' && b.unlocked) return false;
-        if (badgeCategory !== 'All' && b.category !== badgeCategory) return false;
-        return true;
-      })
-      .sort((a, b) => Number(b.unlocked) - Number(a.unlocked));
-  }, [badges, badgeFilter, badgeCategory]);
+    return unlockedBadges
+      .filter((b) => badgeCategory === 'All' || b.category === badgeCategory)
+      .sort((a, b) => (b.unlockedAt || '').localeCompare(a.unlockedAt || ''));
+  }, [unlockedBadges, badgeCategory]);
 
   // Recent activity timeline from earned badges & done topics
   const timeline = useMemo(() => {
@@ -264,6 +260,12 @@ export function ProfilePage() {
                   alt={profile.displayName}
                   className="w-20 h-20 rounded-[22px] object-cover shrink-0"
                   style={{ boxShadow: 'var(--shadow-md)' }}
+                />
+              ) : presetObj.kind === 'memoji' ? (
+                <MemojiAvatar
+                  id={presetObj.id}
+                  size={80}
+                  className="rounded-[22px] shadow-md"
                 />
               ) : (
                 <div
@@ -452,18 +454,7 @@ export function ProfilePage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <SegmentedControl
-                layoutId="ms-profile-badge-filter"
-                size="sm"
-                value={badgeFilter}
-                onChange={setBadgeFilter}
-                options={[
-                  { value: 'all', label: 'All' },
-                  { value: 'earned', label: `Earned (${unlockedBadges.length})` },
-                  { value: 'locked', label: `Locked (${badges.length - unlockedBadges.length})` },
-                ]}
-              />
+            {unlockedBadges.length > 0 && categories.length > 2 && (
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => (
                   <button
@@ -480,56 +471,61 @@ export function ProfilePage() {
                   </button>
                 ))}
               </div>
-            </div>
+            )}
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {filteredBadges.map((b) => {
-                const tier = getBadgeTier(b.rarity);
-                const pinned = pinnedIds.includes(b.id);
-                return (
-                  <motion.button
-                    key={b.id}
-                    type="button"
-                    whileHover={{ y: -2 }}
-                    onClick={() => setSelectedBadge(b)}
-                    className="rounded-[18px] p-3.5 text-center space-y-2 cursor-pointer transition-shadow"
-                    style={{
-                      background: 'var(--fill)',
-                      boxShadow: pinned ? `0 0 0 2px ${tier.color}` : 'none',
-                      opacity: b.unlocked ? 1 : 0.72,
-                    }}
-                  >
-                    <div className="mx-auto flex justify-center">
-                      <BadgeArt
-                        id={b.id}
-                        rarity={b.rarity}
-                        size={52}
-                        unlocked={b.unlocked}
-                        label={b.title}
-                      />
-                    </div>
-                    <p className="text-[12px] font-semibold truncate">{b.title}</p>
-                    {b.unlocked ? (
+            {unlockedBadges.length === 0 ? (
+              <div
+                className="rounded-[18px] p-6 text-center space-y-2.5"
+                style={{ background: 'var(--fill)' }}
+              >
+                <Award size={28} className="mx-auto" style={{ color: 'var(--text-tertiary)' }} />
+                <p className="text-[14px] font-semibold">No badges earned yet</p>
+                <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                  Keep studying to unlock your first badge. You can view all available badges on the Badges page.
+                </p>
+                <Link
+                  to="/mystudy/badges"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold pt-1"
+                  style={{ color: 'var(--blue)' }}
+                >
+                  Browse all badges <ArrowRight size={14} />
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {filteredBadges.map((b) => {
+                  const tier = getBadgeTier(b.rarity);
+                  const pinned = pinnedIds.includes(b.id);
+                  return (
+                    <motion.button
+                      key={b.id}
+                      type="button"
+                      whileHover={{ y: -2 }}
+                      onClick={() => setSelectedBadge(b)}
+                      className="rounded-[18px] p-3.5 text-center space-y-2 cursor-pointer transition-shadow"
+                      style={{
+                        background: 'var(--fill)',
+                        boxShadow: pinned ? `0 0 0 2px ${tier.color}` : 'none',
+                      }}
+                    >
+                      <div className="mx-auto flex justify-center">
+                        <BadgeArt
+                          id={b.id}
+                          rarity={b.rarity}
+                          size={52}
+                          unlocked
+                          label={b.title}
+                        />
+                      </div>
+                      <p className="text-[12px] font-semibold truncate">{b.title}</p>
                       <p className="text-[10px] font-semibold uppercase" style={{ color: tier.color }}>
                         {tier.label}
                       </p>
-                    ) : (
-                      <div className="space-y-1">
-                        <div className="h-1 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
-                          <div
-                            className="h-full rounded-full"
-                            style={{ width: `${b.pct}%`, background: 'var(--blue)' }}
-                          />
-                        </div>
-                        <p className="text-[10px] ms-tabular" style={{ color: 'var(--text-tertiary)' }}>
-                          {b.currentClamped}/{b.target}
-                        </p>
-                      </div>
-                    )}
-                  </motion.button>
-                );
-              })}
-            </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            )}
           </Card>
 
           {/* Activity Heatmap Card */}
@@ -671,31 +667,65 @@ export function ProfilePage() {
       >
         <form onSubmit={handleSaveProfile} className="space-y-4">
           {/* Avatar chooser */}
-          <div className="space-y-2">
-            <p className="text-[13px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              Avatar
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              {PRESET_AVATARS.map((p) => {
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[13px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                Avatar
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {AVATAR_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setAvatarCategory(cat)}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
+                    style={{
+                      background: avatarCategory === cat ? 'var(--text)' : 'var(--fill)',
+                      color: avatarCategory === cat ? 'var(--bg-elevated)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
+              {PRESET_AVATARS.filter((p) => avatarCategory === 'All' || p.category === avatarCategory).map((p) => {
                 const active = draft.avatarType === 'preset' && draft.avatarPreset === p.id;
                 return (
                   <button
                     key={p.id}
                     type="button"
                     onClick={() => setDraft((d) => ({ ...d, avatarType: 'preset', avatarPreset: p.id }))}
-                    className="ms-squircle w-11 h-11 cursor-pointer"
-                    style={{
-                      background: p.bg,
-                      boxShadow: active ? '0 0 0 2.5px var(--text)' : 'none',
-                    }}
+                    className="group relative flex flex-col items-center gap-1 cursor-pointer"
                     title={p.label}
                   >
-                    <TelegramEmoji char={p.emoji} size={24} animated={false} interactive={false} />
+                    <div
+                      className="rounded-[15px] overflow-hidden transition-transform group-hover:scale-105"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        boxShadow: active ? '0 0 0 2.5px var(--blue)' : 'none',
+                      }}
+                    >
+                      {p.kind === 'memoji' ? (
+                        <MemojiAvatar id={p.id} size={48} />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center" style={{ background: p.bg }}>
+                          <TelegramEmoji char={p.emoji} size={26} animated={false} interactive={false} />
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-[10px] font-medium truncate max-w-[52px]" style={{ color: active ? 'var(--blue)' : 'var(--text-tertiary)' }}>
+                      {p.label}
+                    </span>
                   </button>
                 );
               })}
+            </div>
+            <div className="pt-1">
               <Button type="button" size="sm" variant="secondary" onClick={() => fileRef.current?.click()}>
-                <Upload size={13} /> Upload
+                <Upload size={13} /> Upload Custom Photo
               </Button>
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
             </div>

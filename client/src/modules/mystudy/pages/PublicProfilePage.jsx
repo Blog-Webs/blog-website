@@ -8,6 +8,7 @@ import Button from '../components/ui/Button';
 import Heatmap from '../components/ui/Heatmap';
 import { ProgressRing } from '../components/ui/ProgressRing';
 import { TelegramEmoji } from '../components/ui/TelegramEmoji';
+import { MemojiAvatar } from '../components/ui/MemojiAvatar';
 
 /**
  * Read-only public profile page (/u/:username).
@@ -84,6 +85,8 @@ export function PublicProfilePage() {
                   alt={data.displayName || data.username}
                   className="w-20 h-20 rounded-[22px] object-cover"
                 />
+              ) : preset.kind === 'memoji' ? (
+                <MemojiAvatar id={preset.id} size={80} className="rounded-[22px]" />
               ) : (
                 <div className="ms-squircle w-20 h-20" style={{ background: preset.bg }}>
                   <TelegramEmoji char={preset.emoji} size={46} animated interactive={false} />

@@ -6,13 +6,28 @@ export const RESERVED_USERNAMES = new Set([
   'profile', 'public', 'settings', 'signup', 'studentos', 'u', 'www',
 ]);
 
+export const AVATAR_CATEGORIES = ['All', 'People', 'Animals', 'Fantasy & Sci-Fi', 'Icons'];
+
 export const PRESET_AVATARS = [
-  { id: 'panda', label: 'Panda', emoji: '🐼', bg: 'linear-gradient(135deg, #0ea5e9, #6366f1)' },
-  { id: 'rocket', label: 'Rocket', emoji: '🚀', bg: 'linear-gradient(135deg, #f97316, #ec4899)' },
-  { id: 'brain', label: 'Brain', emoji: '🧠', bg: 'linear-gradient(135deg, #8b5cf6, #06b6d4)' },
-  { id: 'flame', label: 'Flame', emoji: '🔥', bg: 'linear-gradient(135deg, #ef4444, #f59e0b)' },
-  { id: 'grad', label: 'Scholar', emoji: '🎓', bg: 'linear-gradient(135deg, #10b981, #0ea5e9)' },
-  { id: 'laptop', label: 'Builder', emoji: '💻', bg: 'linear-gradient(135deg, #334155, #0f172a)' },
+  // People
+  { id: 'memo-coder', label: 'Coder', category: 'People', kind: 'memoji', emoji: '👨‍💻', bg: 'linear-gradient(135deg, #e6ece4, #cbd5c0)' },
+  { id: 'memo-scholar', label: 'Scholar', category: 'People', kind: 'memoji', emoji: '🎓', bg: 'linear-gradient(135deg, #fdeee4, #f5d8c8)' },
+  { id: 'memo-spark', label: 'Spark', category: 'People', kind: 'memoji', emoji: '😊', bg: 'linear-gradient(135deg, #dcfce7, #bae6fd)' },
+  { id: 'memo-nova', label: 'Nova', category: 'People', kind: 'memoji', emoji: '😎', bg: 'linear-gradient(135deg, #ede9fe, #ddd6fe)' },
+  { id: 'memo-luna', label: 'Luna', category: 'People', kind: 'memoji', emoji: '🎧', bg: 'linear-gradient(135deg, #fce7f3, #e0e7ff)' },
+  // Animals
+  { id: 'memo-panda', label: 'Panda', category: 'Animals', kind: 'memoji', emoji: '🐼', bg: 'linear-gradient(135deg, #e0ecff, #c7d2fe)' },
+  { id: 'memo-puppy', label: 'Puppy', category: 'Animals', kind: 'memoji', emoji: '🐶', bg: 'linear-gradient(135deg, #fef3c7, #fde68a)' },
+  { id: 'memo-fox', label: 'Fox', category: 'Animals', kind: 'memoji', emoji: '🦊', bg: 'linear-gradient(135deg, #ffedd5, #fecdd3)' },
+  { id: 'memo-cat', label: 'Cat', category: 'Animals', kind: 'memoji', emoji: '🐱', bg: 'linear-gradient(135deg, #f3e8ff, #fce7f3)' },
+  { id: 'memo-owl', label: 'Owl', category: 'Animals', kind: 'memoji', emoji: '🦉', bg: 'linear-gradient(135deg, #fef3c7, #e7e5e4)' },
+  { id: 'memo-shark', label: 'Shark', category: 'Animals', kind: 'memoji', emoji: '🦈', bg: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' },
+  // Fantasy & Sci-Fi
+  { id: 'memo-unicorn', label: 'Unicorn', category: 'Fantasy & Sci-Fi', kind: 'memoji', emoji: '🦄', bg: 'linear-gradient(135deg, #fce7f3, #e9d5ff)' },
+  { id: 'memo-bot', label: 'Bot', category: 'Fantasy & Sci-Fi', kind: 'memoji', emoji: '🤖', bg: 'linear-gradient(135deg, #e0f2fe, #e0e7ff)' },
+  // Icons
+  { id: 'rocket', label: 'Rocket', category: 'Icons', emoji: '🚀', bg: 'linear-gradient(135deg, #f97316, #ec4899)' },
+  { id: 'brain', label: 'Brain', category: 'Icons', emoji: '🧠', bg: 'linear-gradient(135deg, #8b5cf6, #06b6d4)' },
 ];
 
 export const DEFAULT_PROFILE = {
@@ -21,7 +36,7 @@ export const DEFAULT_PROFILE = {
   bio: '',
   location: '',
   avatarType: 'preset', // 'preset' | 'upload'
-  avatarPreset: 'panda',
+  avatarPreset: 'memo-panda',
   avatarDataUrl: '',
   links: { github: '', linkedin: '', portfolio: '' },
   pinnedBadgeIds: [],
