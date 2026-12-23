@@ -9,6 +9,7 @@ import {
   DEFAULT_SETTINGS,
   DEFAULT_WEEKLY_GOALS,
 } from './defaults';
+import { DEFAULT_PROFILE } from './profile';
 
 const STORAGE_KEY = 'httptechnex_mystudy_v2';
 const DB_NAME = 'httptechnex_mystudy_db';
@@ -102,6 +103,12 @@ export function normalizeState(raw) {
         ? raw.badgeUnlockDates
         : {},
     captures: Array.isArray(raw.captures) ? raw.captures : [],
+    profile: {
+      ...DEFAULT_PROFILE,
+      ...(raw.profile || {}),
+      links: { ...DEFAULT_PROFILE.links, ...(raw.profile?.links || {}) },
+      publicFields: { ...DEFAULT_PROFILE.publicFields, ...(raw.profile?.publicFields || {}) },
+    },
     publicShowcase: { ...DEFAULT_PUBLIC_SHOWCASE, ...(raw.publicShowcase || {}) },
   };
 }

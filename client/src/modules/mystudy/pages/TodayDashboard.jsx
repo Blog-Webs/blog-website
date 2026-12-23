@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Bell, Brain, CheckCircle2, Clock, Play, Snowflake } from 'lucide-react';
+import { ArrowRight, Bell, Brain, CheckCircle2, Clock, Play } from 'lucide-react';
 import { useMyStudy } from '../context/MyStudyContext';
 import { formatDuration, formatShortDate } from '../data/dateUtils';
 import { getDailyQuote } from '../data/quotes';
@@ -186,15 +186,6 @@ export function TodayDashboard() {
                 <Brain size={14} />
                 {stats.dueCardsCount} flashcards due today
               </button>
-            )}
-            {stats.freezeAppliedRecently && (
-              <span
-                className="ms-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold"
-                style={{ color: wpSettings.enabled ? '#7ee6f5' : 'var(--teal)' }}
-              >
-                <Snowflake size={14} />
-                Freeze used
-              </span>
             )}
           </div>
         </motion.section>

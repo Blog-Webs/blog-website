@@ -914,6 +914,20 @@ export function MyStudyProvider({ children }) {
     [updateState]
   );
 
+  const updateProfile = useCallback(
+    (patch) => {
+      updateState((prev) => ({
+        ...prev,
+        profile: {
+          ...(prev.profile || {}),
+          ...patch,
+          joinedAt: prev.profile?.joinedAt || new Date().toISOString(),
+        },
+      }));
+    },
+    [updateState]
+  );
+
   const replaceAllState = useCallback(
     async (nextState) => {
       setState(nextState);
@@ -981,6 +995,7 @@ export function MyStudyProvider({ children }) {
     addCapture,
     deleteCapture,
     updatePublicShowcase,
+    updateProfile,
     replaceAllState,
     resetToStarterData,
   };

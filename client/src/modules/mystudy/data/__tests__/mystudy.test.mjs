@@ -10,6 +10,7 @@ import {
   resolveDailyWallpaper,
 } from '../wallpaperProviders.js';
 import { BUNDLED_QUOTES, getDailyQuote } from '../quotes.js';
+import { getBadgeTier, validateUrl, validateUsername } from '../profile.js';
 
 test('SM-2: Good progression 1 -> 6 -> scaled by ease', () => {
   const now = new Date('2026-12-19T12:00:00Z');
@@ -122,4 +123,29 @@ test('Quotes: bundles 365+ quotes and selects deterministically by date', () => 
   const qNext = getDailyQuote({ dateKey: '2026-12-20' });
   assert.equal(q1.id, q2.id);
   assert.notEqual(q1.id, qNext.id);
+});
+
+test('Profile: validateUsername accepts valid handles and rejects invalid or reserved ones', () => {
+  assert.equal(validateUsername('tanish_01').ok, true);
+  assert.equal(validateUsername('ab').ok, false);
+  assert.equal(validateUsername('bad-handle!').ok, false);
+  assert.equal(validateUsername('admin').ok, false);
+  assert.equal(validateUsername('mystudy').ok, false);
+  assert.equal(validateUsername('').ok, true); // empty clears username
+});
+
+test('Profile: validateUrl accepts http/https and rejects javascript URLs', () => {
+  assert.equal(validateUrl('https://github.com/thetanish1').ok, true);
+  assert.equal(validateUrl('http://example.com').ok, true);
+  assert.equal(validateUrl('javascript:alert(1)').ok, false);
+  assert.equal(validateUrl('not-a-url').ok, false);
+  assert.equal(validateUrl('').ok, true);
+});
+
+test('Profile: getBadgeTier maps rarities to bronze/silver/gold/special', () => {
+  assert.equal(getBadgeTier('Common').id, 'bronze');
+  assert.equal(getBadgeTier('Rare').id, 'silver');
+  assert.equal(getBadgeTier('Epic').id, 'gold');
+  assert.equal(getBadgeTier('Legendary').id, 'special');
+  assert.equal(getBadgeTier('Unknown').id, 'bronze');
 });

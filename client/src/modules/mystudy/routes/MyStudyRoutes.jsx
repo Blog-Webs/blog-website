@@ -25,6 +25,7 @@ const ToolsPage = lazy(() => import('../pages/ToolsPage'));
 const MotivationPage = lazy(() => import('../pages/MotivationPage'));
 const KanbanPage = lazy(() => import('../pages/KanbanPage'));
 const PublicShowcasePage = lazy(() => import('../pages/PublicShowcasePage'));
+const ProfilePage = lazy(() => import('../pages/ProfilePage'));
 
 const PageSkeleton = () => (
   <div className="space-y-5 py-4">
@@ -80,6 +81,7 @@ export function MyStudyRoutes() {
                     <Route path="analytics" element={<AnalyticsPage />} />
                     <Route path="tools" element={<ToolsPage />} />
                     <Route path="badges" element={<MotivationPage />} />
+                    <Route path="profile" element={<ProfilePage />} />
                     <Route path="kanban" element={<KanbanPage />} />
                     <Route path="public" element={<PublicShowcasePage />} />
                     <Route path="settings" element={<SettingsPage />} />

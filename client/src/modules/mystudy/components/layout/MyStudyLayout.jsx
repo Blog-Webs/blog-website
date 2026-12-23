@@ -20,6 +20,7 @@ import {
   Settings,
   Sun,
   Trophy,
+  User,
   Wrench,
   Home,
   ArrowLeft,
@@ -45,6 +46,7 @@ const SIDEBAR_ITEMS = [
   { to: '/mystudy/recap', label: 'Weekly Recap', icon: CalendarRange },
   { to: '/mystudy/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/mystudy/badges', label: 'Badges', icon: Trophy },
+  { to: '/mystudy/profile', label: 'Profile', icon: User },
   { to: '/mystudy/reminders', label: 'Reminders', icon: Bell },
 ];
 
@@ -215,6 +217,14 @@ export function MyStudyLayout() {
                       style={{ background: 'rgba(0, 113, 227, 0.16)', color: 'var(--blue)' }}
                     >
                       {stats.dueCardsCount}
+                    </span>
+                  )}
+                  {label === 'Profile' && (stats?.badges?.filter((b) => b.unlocked).length || 0) > 0 && (
+                    <span
+                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full ms-tabular"
+                      style={{ background: 'rgba(94, 92, 230, 0.16)', color: 'var(--purple)' }}
+                    >
+                      {stats.badges.filter((b) => b.unlocked).length}
                     </span>
                   )}
                 </>
@@ -420,6 +430,20 @@ export function MyStudyLayout() {
         title="More"
       >
         <div className="space-y-2">
+          <NavLink
+            to="/mystudy/profile"
+            onClick={() => setMoreOpen(false)}
+            className="flex items-center gap-3 px-4 py-3.5 rounded-[16px] text-[15px] font-medium"
+            style={{ background: 'var(--fill)', color: 'var(--text)' }}
+          >
+            <User size={19} style={{ color: 'var(--purple)' }} />
+            <span className="flex-1">Profile</span>
+            {(stats?.badges?.filter((b) => b.unlocked).length || 0) > 0 && (
+              <span className="text-[12px] font-semibold px-2 py-0.5 rounded-full" style={{ background: 'rgba(94, 92, 230, 0.18)', color: 'var(--purple)' }}>
+                {stats.badges.filter((b) => b.unlocked).length}
+              </span>
+            )}
+          </NavLink>
           <NavLink
             to="/mystudy/playlists"
             onClick={() => setMoreOpen(false)}

@@ -1,4 +1,5 @@
 import { DEFAULT_TIMEZONE } from './dateUtils';
+import { DEFAULT_PROFILE } from './profile';
 
 export const COURSE_COLORS = [
   { id: 'blue',   name: 'Blue',   value: '#0071e3' },
@@ -75,6 +76,7 @@ export function createInitialData() {
     countdowns: [],
     badgeUnlockDates: {},
     captures: [],
+    profile: { ...DEFAULT_PROFILE },
     publicShowcase: { ...DEFAULT_PUBLIC_SHOWCASE },
   };
 }

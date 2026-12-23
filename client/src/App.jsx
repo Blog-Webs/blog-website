@@ -41,6 +41,7 @@ const StudentOSRoutes = lazy(() => import('./modules/StudentOS/routes/StudentOSR
 const PortfolioPage = lazy(() => import('./modules/portfolio/pages/PortfolioPage'));
 // MyStudy — private personal study tracker & learning hub (isolated module)
 const MyStudyRoutes = lazy(() => import('./modules/mystudy/routes/MyStudyRoutes'));
+const PublicProfilePage = lazy(() => import('./modules/mystudy/pages/PublicProfilePage'));
 
 const PageFallback = () => (
   <div className="min-h-[50vh] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
@@ -102,6 +103,7 @@ function App() {
 
         {/* MyStudy — private personal study tracker & YouTube course hub */}
         <Route path="/mystudy/*" element={<MyStudyRoutes />} />
+        <Route path="/u/:username" element={<PublicProfilePage />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

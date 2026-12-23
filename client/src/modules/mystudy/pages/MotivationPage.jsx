@@ -22,7 +22,7 @@ import SegmentedControl from '../components/ui/SegmentedControl';
 import Sheet from '../components/ui/Sheet';
 import Toggle from '../components/ui/Toggle';
 import { ProgressRing } from '../components/ui/ProgressRing';
-import { TelegramEmoji } from '../components/ui/TelegramEmoji';
+import { BadgeArt } from '../components/ui/BadgeArt';
 import { useToast } from '../components/ui/Toast';
 
 const RARITY_STYLES = {
@@ -312,13 +312,15 @@ export function MotivationPage() {
                     <motion.div
                       whileHover={{ scale: 1.08 }}
                       transition={spring.bouncy}
-                      className="ms-squircle w-13 h-13 text-[26px]"
-                      style={{
-                        background: badge.unlocked ? 'rgba(255, 149, 0, 0.18)' : 'var(--fill)',
-                        filter: badge.unlocked ? 'none' : 'grayscale(0.65)',
-                      }}
+                      className="shrink-0"
                     >
-                      <TelegramEmoji char={badge.emoji} size={32} animated={badge.unlocked} label={badge.title} />
+                      <BadgeArt
+                        id={badge.id}
+                        rarity={badge.rarity}
+                        size={58}
+                        unlocked={badge.unlocked}
+                        label={badge.title}
+                      />
                     </motion.div>
 
                     <div className="flex flex-col items-end gap-1">
@@ -550,14 +552,15 @@ export function MotivationPage() {
               initial={{ scale: 0.85 }}
               animate={{ scale: 1 }}
               transition={spring.bouncy}
-              className="ms-squircle w-20 h-20 mx-auto text-[40px]"
-              style={{
-                background: selectedBadge.unlocked
-                  ? 'rgba(255, 149, 0, 0.2)'
-                  : 'var(--fill)',
-              }}
+              className="mx-auto flex justify-center"
             >
-              <TelegramEmoji char={selectedBadge.emoji} size={48} animated={selectedBadge.unlocked} label={selectedBadge.title} />
+              <BadgeArt
+                id={selectedBadge.id}
+                rarity={selectedBadge.rarity}
+                size={104}
+                unlocked={selectedBadge.unlocked}
+                label={selectedBadge.title}
+              />
             </motion.div>
 
             <p className="text-[15px]" style={{ color: 'var(--text-secondary)' }}>
