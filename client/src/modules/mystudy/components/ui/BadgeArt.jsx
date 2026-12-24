@@ -35,16 +35,34 @@ function Rays({ cx = 120, cy = 120, inner = 34, outer = 48, count = 8 }) {
 function BadgeGlyph({ id }) {
   switch (id) {
     case 'streak-3':
+    case 'streak-14':
+    case 'streak-50':
+    case 'streak-200':
+    case 'streak-365':
       return (
         <g>
           <path
             d="M120 72 C136 92 152 108 152 132 A32 32 0 0 1 88 132 C88 112 102 98 109 88 C111 98 118 102 121 96 C125 88 122 79 120 72 Z"
             fill="#fff"
           />
-          <path
-            d="M120 116 C129 126 134 134 134 142 A14 14 0 0 1 106 142 C106 134 112 126 120 116 Z"
-            fill="rgba(0,0,0,0.18)"
-          />
+          {id !== 'streak-3' ? (
+            <text
+              x="120"
+              y="142"
+              textAnchor="middle"
+              fill={id === 'streak-365' ? '#0a84ff' : id === 'streak-200' ? '#b45309' : '#1d1d1f'}
+              fontSize="26"
+              fontWeight="800"
+              fontFamily="-apple-system, Inter, sans-serif"
+            >
+              {id.replace('streak-', '')}
+            </text>
+          ) : (
+            <path
+              d="M120 116 C129 126 134 134 134 142 A14 14 0 0 1 106 142 C106 134 112 126 120 116 Z"
+              fill="rgba(0,0,0,0.18)"
+            />
+          )}
         </g>
       );
     case 'streak-7':
@@ -142,6 +160,7 @@ function BadgeGlyph({ id }) {
           <circle cx="120" cy="120" r="9" fill="rgba(0,0,0,0.2)" stroke="none" />
         </g>
       );
+    case 'first-note':
     case 'notes-3':
       return (
         <g {...STROKE_PROPS}>
@@ -149,6 +168,40 @@ function BadgeGlyph({ id }) {
           <line x1="100" y1="102" x2="140" y2="102" />
           <line x1="100" y1="122" x2="140" y2="122" />
           <line x1="100" y1="142" x2="126" y2="142" />
+        </g>
+      );
+    case 'early-bird':
+      return (
+        <g {...STROKE_PROPS}>
+          <circle cx="120" cy="116" r="24" fill="rgba(255,255,255,0.28)" />
+          <path d="M68 148 H172" />
+          <line x1="120" y1="68" x2="120" y2="82" />
+          <line x1="82" y1="84" x2="92" y2="94" />
+          <line x1="158" y1="84" x2="148" y2="94" />
+        </g>
+      );
+    case 'night-owl':
+      return (
+        <g>
+          <path
+            d="M148 136 A46 46 0 1 1 104 72 A36 36 0 0 0 148 136 Z"
+            fill="#fff"
+          />
+          <circle cx="152" cy="92" r="6" fill="rgba(255,255,255,0.85)" />
+        </g>
+      );
+    case 'comeback':
+      return (
+        <g {...STROKE_PROPS}>
+          <path d="M78 128 A44 44 0 1 1 128 164" />
+          <polyline points="72,102 78,128 104,120" />
+        </g>
+      );
+    case 'playlist-done':
+      return (
+        <g {...STROKE_PROPS}>
+          <rect x="74" y="80" width="92" height="80" rx="16" fill="rgba(255,255,255,0.18)" />
+          <polygon points="108,100 108,140 144,120" fill="#fff" stroke="none" />
         </g>
       );
     case 'snippets-5':
@@ -253,6 +306,84 @@ export function BadgeArt({
 
       {/* Center vector glyph */}
       <BadgeGlyph id={id} />
+    </svg>
+  );
+}
+
+export function MonthlyBadgeArt({
+  monthShort = 'JAN',
+  year = new Date().getFullYear(),
+  size = 62,
+  unlocked = true,
+  className = '',
+}) {
+  const uid = useId().replace(/:/g, '');
+  const [c1, c2] = unlocked ? ['#8f8dff', '#0a84ff'] : ['#636366', '#3a3a3c'];
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 240"
+      width={size}
+      height={size}
+      role="img"
+      aria-label={`${monthShort} ${year} Monthly Badge`}
+      className={className}
+      style={{
+        display: 'block',
+        flexShrink: 0,
+        opacity: unlocked ? 1 : 0.65,
+        filter: unlocked ? 'drop-shadow(0 6px 14px rgba(10,132,255,0.28))' : 'grayscale(0.75)',
+      }}
+    >
+      <defs>
+        <linearGradient id={`mb-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={c1} />
+          <stop offset="100%" stopColor={c2} />
+        </linearGradient>
+        <radialGradient id={`mgloss-${uid}`} cx="32%" cy="22%" r="64%">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <polygon
+        points="120,16 212,68 212,172 120,224 28,172 28,68"
+        fill={`url(#mb-${uid})`}
+        stroke="rgba(255,255,255,0.45)"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="120,34 194,76 194,164 120,206 46,164 46,76"
+        fill="rgba(0,0,0,0.08)"
+        stroke="rgba(255,255,255,0.32)"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <circle cx="120" cy="120" r="96" fill={`url(#mgloss-${uid})`} />
+      <text
+        x="120"
+        y="116"
+        textAnchor="middle"
+        fill="#fff"
+        fontSize="52"
+        fontWeight="800"
+        letterSpacing="2"
+        fontFamily="-apple-system, Inter, sans-serif"
+      >
+        {monthShort}
+      </text>
+      <text
+        x="120"
+        y="156"
+        textAnchor="middle"
+        fill="rgba(255,255,255,0.88)"
+        fontSize="28"
+        fontWeight="700"
+        fontFamily="-apple-system, Inter, sans-serif"
+      >
+        {year}
+      </text>
     </svg>
   );
 }
